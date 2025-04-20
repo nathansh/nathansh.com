@@ -42,6 +42,8 @@ import {
   SiGithub,
   SiGitlab,
   SiVitest,
+  SiIterm2,
+  SiVim,
 } from 'react-icons/si';
 
 import { VscVscode } from 'react-icons/vsc';
@@ -202,6 +204,14 @@ const tools: Record<ToolType, Tool[]> = {
     {
       name: 'Vercel',
       icon: RiVercelLine,
+    },
+    {
+      name: 'iTerm2',
+      icon: SiIterm2,
+    },
+    {
+      name: 'Vim',
+      icon: SiVim,
     },
     {
       name: 'Figma',
