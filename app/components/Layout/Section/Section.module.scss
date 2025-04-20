@@ -1,0 +1,33 @@
+@use '../../../style/variables.scss';
+
+.section {
+  max-width: variables.$page-max-width;
+  margin: 0 auto;
+  padding: 3.5rem 3rem;
+
+  @media (max-width: variables.$breakpoint-medium) {
+    padding: 2rem;
+  }
+
+  @media (max-width: variables.$breakpoint-small) {
+    padding: 1rem;
+  }
+}
+
+.narrow {
+  max-width: calc(variables.$page-content-width-small + 6rem);
+}
+
+.noPadding {
+  padding: 0;
+}
+
+.noPaddingX {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.noPaddingY {
+  padding-top: 0;
+  padding-bottom: 0;
+}

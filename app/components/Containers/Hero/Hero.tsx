@@ -1,7 +1,7 @@
 import styles from './Hero.module.scss';
 import clsx from 'clsx';
 
-import Container from '@/components/Layout/Container';
+import Container from '@/components/Layout/Section';
 import Avatar from '@/components/UI/Avatar';
 import Intro from '@/components/UI/Intro';
 
