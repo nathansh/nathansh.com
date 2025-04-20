@@ -1,0 +1,30 @@
+.title {
+  font-size: 3rem;
+  margin-bottom: 2.5rem;
+
+  &:before {
+    content: '>';
+    color: var(--dracula-comment);
+  }
+}
+
+.execute {
+  color: var(--dracula-foreground);
+  margin: 0 0.5rem;
+
+  :global(.light) & {
+    color: var(--dracula-comment);
+  }
+}
+
+.tagline {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--color-header);
+  line-height: 1.5rem;
+
+  :global(.light) & {
+    color: var(--dracula-green);
+    filter: brightness(60%);
+  }
+}

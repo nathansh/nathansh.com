@@ -1,0 +1,8 @@
+@use '../../../style/variables.scss';
+
+.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background-color: variables.$color-dracula-pink;
+}

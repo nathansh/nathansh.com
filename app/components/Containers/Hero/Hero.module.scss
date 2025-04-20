@@ -1,0 +1,22 @@
+@use '../../../style/variables.scss';
+
+.hero {
+  padding: 13rem 0 6.25rem;
+  color: var(--color-highlight);
+  max-width: 55rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  justify-content: space-between;
+
+  @media (min-width: variables.$breakpoint-medium) {
+    width: 75%;
+    margin: 0 auto;
+    flex-direction: row;
+  }
+}
+
+.avatar {
+  flex-shrink: 0;
+}

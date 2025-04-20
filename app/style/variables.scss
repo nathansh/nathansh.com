@@ -1,0 +1,51 @@
+// Source theme colors
+$color-dracula-background: #20212c;
+$color-dracula-surface: #1e1e1e;
+$color-dracula-foreground: #f8f8f2;
+$color-dracula-comment: #6272a4;
+$color-dracula-cyan: #8be9fd;
+$color-dracula-green: #50fa7b;
+$color-dracula-orange: #ffb86c;
+$color-dracula-pink: #ff79c6;
+$color-dracula-purple: #bd93f9;
+$color-dracula-red: #ff5555;
+$color-dracula-yellow: #f1fa8c;
+
+// Colour usage, from css variables to allow theme switching
+$color-background: var(--color-background);
+$color-foreground: var(--color-foreground);
+$color-header: var(--color-header);
+$color-highlight: var(--color-highlight);
+
+// Breakpoints
+$breakpoint-small: 37.5rem;
+$breakpoint-medium: 48rem;
+$breakpoint-large: 64rem;
+
+// Page dimensions
+$page-max-width: 80rem;
+$page-content-width: 73.75rem;
+$page-content-width-small: 48.75rem;
+
+@mixin global-variables {
+  :root {
+    // Dracula theme
+    --dracula-background: #{$color-dracula-background};
+    --dracula-surface: #{$color-dracula-surface};
+    --dracula-foreground: #{$color-dracula-foreground};
+    --dracula-comment: #{$color-dracula-comment};
+    --dracula-cyan: #{$color-dracula-cyan};
+    --dracula-green: #{$color-dracula-green};
+    --dracula-orange: #{$color-dracula-orange};
+    --dracula-pink: #{$color-dracula-pink};
+    --dracula-purple: #{$color-dracula-purple};
+    --dracula-red: #{$color-dracula-red};
+    --dracula-yellow: #{$color-dracula-yellow};
+
+    // Colour usage
+    --color-background: var(--dracula-background);
+    --color-foreground: var(--dracula-foreground);
+    --color-header: var(--dracula-cyan);
+    --color-highlight: var(--dracula-pink);
+  }
+}

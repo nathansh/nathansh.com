@@ -1,0 +1,36 @@
+@use './variables.scss';
+@include variables.global-variables;
+
+html {
+  font-size: 16px; /* Base font size */
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-color: variables.$color-background;
+  color: variables.$color-foreground;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 400;
+}

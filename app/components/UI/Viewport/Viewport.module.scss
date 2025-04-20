@@ -1,0 +1,20 @@
+$viewport-border-width: 10px;
+
+.viewport {
+  padding: $viewport-border-width;
+
+  &:before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    border: $viewport-border-width solid var(--color-highlight);
+    pointer-events: none;
+
+    @media (max-width: var(--breakpoint-small)) {
+      border-width: calc($viewport-border-width / 2);
+    }
+  }
+}
