@@ -1,6 +1,7 @@
 // Source theme colors
 $color-dracula-background: #20212c;
-$color-dracula-surface: #1e1e1e;
+$color-dracula-surface: #282a36;
+$color-dracula-current-line: #44475a;
 $color-dracula-foreground: #f8f8f2;
 $color-dracula-comment: #6272a4;
 $color-dracula-cyan: #8be9fd;
@@ -27,11 +28,14 @@ $page-max-width: 80rem;
 $page-content-width: 73.75rem;
 $page-content-width-small: 48.75rem;
 
+$z-index-top: 10;
+
 @mixin global-variables {
   :root {
     // Dracula theme
     --dracula-background: #{$color-dracula-background};
     --dracula-surface: #{$color-dracula-surface};
+    --dracula-current-line: #{$color-dracula-current-line};
     --dracula-foreground: #{$color-dracula-foreground};
     --dracula-comment: #{$color-dracula-comment};
     --dracula-cyan: #{$color-dracula-cyan};

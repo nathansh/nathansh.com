@@ -1,0 +1,27 @@
+@use '@/style/variables';
+
+.codePad {
+  background-color: var(--dracula-surface);
+  color: var(--dracula-foreground);
+  padding: 1rem;
+  border-radius: 1.3rem;
+  font-size: 1rem;
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.2);
+
+  @media (max-width: variables.$breakpoint-small) {
+    font-size: 0.85rem;
+    padding: 0.5rem;
+    margin: 0 0.25rem;
+  }
+
+  :global(.linenumber) {
+    opacity: 0.5;
+    margin-right: 0.75rem;
+
+    @media (max-width: variables.$breakpoint-small) {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+}

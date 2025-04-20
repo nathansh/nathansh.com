@@ -1,3 +1,5 @@
+@use '@/style/variables';
+
 $viewport-border-width: 10px;
 
 .viewport {
@@ -8,12 +10,13 @@ $viewport-border-width: 10px;
     position: fixed;
     top: 0;
     left: 0;
+    z-index: variables.$z-index-top;
     width: 100vw;
     height: 100vh;
     border: $viewport-border-width solid var(--color-highlight);
     pointer-events: none;
 
-    @media (max-width: var(--breakpoint-small)) {
+    @media (max-width: variables.$breakpoint-small) {
       border-width: calc($viewport-border-width / 2);
     }
   }
