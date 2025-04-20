@@ -1,0 +1,9 @@
+@use '../../../style/variables';
+
+.footer {
+  text-align: center;
+
+  @media (max-width: variables.$breakpoint-medium) {
+    text-align: left;
+  }
+}
