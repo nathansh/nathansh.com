@@ -2,7 +2,7 @@ import Hero from '@/components/Containers/Hero';
 import Profile from '@/components/Containers/Profile';
 import Experience from '@/components/Containers/Experience';
 import Tools from '@/components/Containers/Tools';
-
+import Contact from '@/components/Containers/Contact';
 const Home = () => {
   return (
     <main>
@@ -10,6 +10,7 @@ const Home = () => {
       <Profile />
       <Experience />
       <Tools />
+      <Contact />
     </main>
   );
 };
