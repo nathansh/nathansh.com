@@ -3,7 +3,7 @@
 .section {
   max-width: variables.$page-max-width;
   margin: 0 auto;
-  padding: 3.5rem 3rem;
+  padding: 3rem 3rem;
 
   @media (max-width: variables.$breakpoint-medium) {
     padding: 2rem;

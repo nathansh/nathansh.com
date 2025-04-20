@@ -1,13 +1,15 @@
 import Hero from '@/components/Containers/Hero';
 import Profile from '@/components/Containers/Profile';
+import Experience from '@/components/Containers/Experience';
 
-export default function Home() {
+const Home = () => {
   return (
     <main>
       <Hero />
       <Profile />
+      <Experience />
     </main>
   );
-}
+};
 
-Home.displayName = 'Home';
+export default Home;

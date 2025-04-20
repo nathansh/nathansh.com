@@ -1,0 +1,15 @@
+@use '../../../../style/variables.scss';
+
+.sectionHeader {
+  font-size: 2rem;
+  color: variables.$color-dracula-cyan;
+  position: relative;
+  margin-bottom: 1.25rem;
+
+  &::before {
+    content: '>';
+    position: absolute;
+    left: -2.5rem;
+    color: variables.$color-dracula-current-line;
+  }
+}
