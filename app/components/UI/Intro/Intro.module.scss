@@ -1,6 +1,13 @@
+@use '../../../style/variables.scss';
+
 .title {
   font-size: 3rem;
   margin-bottom: 2.5rem;
+
+  @media (max-width: variables.$breakpoint-medium) {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
 
   &:before {
     content: '>';
@@ -26,5 +33,9 @@
   :global(.light) & {
     color: var(--dracula-green);
     filter: brightness(60%);
+  }
+
+  @media (max-width: variables.$breakpoint-medium) {
+    font-size: 1rem;
   }
 }

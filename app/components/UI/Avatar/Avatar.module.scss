@@ -1,8 +1,39 @@
 @use '../../../style/variables.scss';
 
+$avatar-size: 160px;
+$avatar-size-small: 120px;
+
 .avatar {
-  width: 200px;
-  height: 200px;
+  width: $avatar-size;
+  height: $avatar-size;
   border-radius: 50%;
-  background-color: variables.$color-dracula-pink;
+  background-color: variables.$color-highlight;
+  position: relative;
+
+  @media (max-width: variables.$breakpoint-medium) {
+    width: $avatar-size-small;
+    height: $avatar-size-small;
+  }
+}
+
+.photoContainer {
+  position: relative;
+  transform: translate(-0.5rem, -0.5rem);
+  width: $avatar-size;
+  height: $avatar-size;
+  border-radius: 50%;
+  overflow: hidden;
+  mix-blend-mode: luminosity;
+
+  @media (max-width: variables.$breakpoint-medium) {
+    width: $avatar-size-small;
+    height: $avatar-size-small;
+  }
+}
+
+.photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
