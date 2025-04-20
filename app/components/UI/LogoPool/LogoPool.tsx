@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import styles from './LogoPool.module.scss';
 import { Company } from '@/types';
+import clsx from 'clsx';
 
 type LogoPoolProps = {
   logos: Company[];
@@ -11,7 +12,9 @@ const LogoPool = ({ logos }: LogoPoolProps) => {
     <div className={styles.logoPool}>
       {logos.map((logo) => (
         <Image
-          className={styles.logo}
+          className={clsx(styles.logo, {
+            [styles.versett]: logo.name === 'Versett',
+          })}
           key={logo.name}
           src={logo.logoPath}
           alt={logo.name}

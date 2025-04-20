@@ -11,5 +11,15 @@
     position: absolute;
     left: -2.5rem;
     color: variables.$color-dracula-current-line;
+
+    @media (max-width: variables.$breakpoint-medium) {
+      left: -1.5rem;
+    }
+
+    @media (max-width: variables.$breakpoint-small) {
+      left: -1rem;
+      top: 0.35rem;
+      font-size: 1.5rem;
+    }
   }
 }
