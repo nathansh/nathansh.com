@@ -119,11 +119,11 @@ const tools: Record<ToolType, Tool[]> = {
     },
     {
       name: 'Swift',
-      icon: FaSwift,
+      icon: GrSwift,
     },
     {
       name: 'SwiftUI',
-      icon: GrSwift,
+      icon: FaSwift,
     },
     {
       name: 'PHP',

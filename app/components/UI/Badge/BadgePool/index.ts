@@ -1,1 +1,1 @@
-export { default } from './BadgePool.tsx';
+export { default } from './BadgePool';
