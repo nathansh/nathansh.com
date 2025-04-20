@@ -1,4 +1,4 @@
 export type ExperienceCompany = {
   name: string;
-  logo: string;
+  logoPath: string;
 };

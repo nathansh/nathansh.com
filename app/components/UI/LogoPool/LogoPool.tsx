@@ -4,7 +4,7 @@ import styles from './LogoPool.module.scss';
 type LogoPoolProps = {
   logos: {
     name: string;
-    imagePath: string;
+    logoPath: string;
   }[];
 };
 
@@ -15,7 +15,7 @@ const LogoPool = ({ logos }: LogoPoolProps) => {
         <Image
           className={styles.logo}
           key={logo.name}
-          src={logo.imagePath}
+          src={logo.logoPath}
           alt={logo.name}
           width={100}
           height={100}

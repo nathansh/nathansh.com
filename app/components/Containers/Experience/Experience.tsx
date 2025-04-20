@@ -5,7 +5,10 @@ import LogoPool from '@/components/UI/LogoPool';
 
 import styles from './Experience.module.scss';
 
-import { experienceSaas, experienceAgency } from './companies';
+import {
+  experienceSaas as saas,
+  experienceAgency as agency,
+} from './companies';
 
 const Experience = () => {
   return (
@@ -21,21 +24,11 @@ const Experience = () => {
 
       <div className={styles.saas}>
         <SectionSubheader>SaaS & Ecommerce</SectionSubheader>
-        <LogoPool
-          logos={experienceSaas.map(({ name, logo }) => ({
-            name,
-            imagePath: logo,
-          }))}
-        />
+        <LogoPool logos={saas} />
       </div>
 
       <SectionSubheader>Creative & Digital Agencies</SectionSubheader>
-      <LogoPool
-        logos={experienceAgency.map(({ name, logo }) => ({
-          name,
-          imagePath: logo,
-        }))}
-      />
+      <LogoPool logos={agency} />
     </Section>
   );
 };
