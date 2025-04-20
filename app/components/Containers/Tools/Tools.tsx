@@ -1,6 +1,11 @@
+import React from 'react';
+
 import Section from '@/components/Layout/Section';
 import SectionHeader from '@/components/UI/Typography/SectionHeader';
 import SectionSubheader from '@/components/UI/Typography/SectionSubheader';
+import Badge, { BadgePool } from '@/components/UI/Badge';
+
+import toolsData from './toolsData';
 
 const Tools = () => {
   return (
@@ -8,14 +13,24 @@ const Tools = () => {
       <SectionHeader>Tools</SectionHeader>
 
       <p>
-        I work with a modern, flexible toolset focused on building fast,
-        maintainable interfaces and seamless developer experiences. My stack
-        covers everything from cutting-edge frontend frameworks to thoughtful UI
-        design, prototyping, and version control — plus a few legacy platforms
-        I’ve wrangled along the way.{' '}
+        I use a versatile set of tools to help build efficient, maintainable
+        interfaces and design systems. My stack includes modern frontend
+        frameworks, UI design tools, prototyping software, and version control —
+        plus a few legacy platforms I&apos;ve wrangled along the way.
       </p>
 
-      <SectionSubheader>JavaScript</SectionSubheader>
+      <div>
+        {Object.entries(toolsData).map(([type, tools]) => (
+          <div key={type}>
+            <SectionSubheader>{type}</SectionSubheader>
+            <BadgePool>
+              {tools.map((tool) => (
+                <Badge key={tool.name} icon={tool.icon} label={tool.name} />
+              ))}
+            </BadgePool>
+          </div>
+        ))}
+      </div>
     </Section>
   );
 };

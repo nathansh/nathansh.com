@@ -1,11 +1,9 @@
 import Image from 'next/image';
 import styles from './LogoPool.module.scss';
+import { Company } from '@/types';
 
 type LogoPoolProps = {
-  logos: {
-    name: string;
-    logoPath: string;
-  }[];
+  logos: Company[];
 };
 
 const LogoPool = ({ logos }: LogoPoolProps) => {

@@ -1,6 +1,6 @@
-import { ExperienceCompany } from './types';
+import { Company } from '@/types';
 
-export const experienceSaas: ExperienceCompany[] = [
+export const experienceSaas: Company[] = [
   {
     name: '1Password',
     logoPath: '/logos/1password.svg',
@@ -23,7 +23,7 @@ export const experienceSaas: ExperienceCompany[] = [
   },
 ];
 
-export const experienceAgency: ExperienceCompany[] = [
+export const experienceAgency: Company[] = [
   {
     name: 'Versett',
     logoPath: '/logos/versett.svg',
