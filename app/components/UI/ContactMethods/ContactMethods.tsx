@@ -5,7 +5,7 @@ import styles from './ContactMethods.module.scss';
 
 interface ContactMethodsProps {
   hasLabels?: boolean;
-  layout: 'vertical' | 'horizontal';
+  layout?: 'vertical' | 'horizontal';
   className?: string;
 }
 
