@@ -31,6 +31,11 @@
 .link {
   color: variables.$color-dracula-cyan;
   text-decoration: underline;
+
+  &:hover,
+  &:focus {
+    text-decoration: none;
+  }
 }
 
 .linkExternal {

@@ -1,5 +1,5 @@
 import { FaReact } from 'react-icons/fa';
-import { SiTypescript, SiNextdotjs, SiSass } from 'react-icons/si';
+import { SiTypescript, SiNextdotjs, SiSass, SiFigma } from 'react-icons/si';
 import { RiVercelLine } from 'react-icons/ri';
 
 import Section from '@/components/Layout/Section';
@@ -28,6 +28,10 @@ const Footer = () => {
     {
       name: 'Vercel',
       icon: RiVercelLine,
+    },
+    {
+      name: 'Figma',
+      icon: SiFigma,
     },
   ];
 

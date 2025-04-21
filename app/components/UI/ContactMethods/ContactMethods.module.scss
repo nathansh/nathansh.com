@@ -17,9 +17,26 @@
   display: inline-flex;
   align-items: center;
   gap: 1rem;
+  transition: all 0.1s ease-in-out;
+
+  &:hover,
+  &:focus {
+    transform: scale(1.05) rotate(1deg);
+    text-decoration: dotted underline;
+
+    .icon {
+      color: variables.$color-highlight;
+    }
+
+    &:last-child {
+      transform: scale(1.05) rotate(-1deg);
+    }
+  }
 }
 
 .icon {
+  transition: all 0.1s ease-in-out;
+
   font-size: 2rem;
 }
 
