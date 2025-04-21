@@ -5,7 +5,7 @@ import ContactMethods from '@/components/UI/ContactMethods';
 const Contact = () => {
   return (
     <Section isNarrow>
-      <SectionHeader>Contact</SectionHeader>
+      <SectionHeader text="Contact" />
 
       <p>
         If you’re looking for a frontend developer to help with your next

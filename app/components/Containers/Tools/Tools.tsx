@@ -9,7 +9,7 @@ import toolsData from './toolsData';
 const Tools = () => {
   return (
     <Section isNarrow>
-      <SectionHeader>Tools</SectionHeader>
+      <SectionHeader text="Tools" />
 
       <p>
         I use a versatile set of tools to help build efficient, maintainable

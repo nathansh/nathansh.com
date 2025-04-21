@@ -13,7 +13,7 @@ import {
 const Experience = () => {
   return (
     <Section isNarrow>
-      <SectionHeader>Experience</SectionHeader>
+      <SectionHeader text="Experience" />
 
       <p>
         I’ve worked with a range of SaaS companies, ecommerce platforms, and

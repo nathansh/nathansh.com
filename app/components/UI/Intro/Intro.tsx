@@ -13,7 +13,7 @@ const Intro = () => {
           ./
         </span>
         <TypeAnimation
-          sequence={['nathan.sh']}
+          sequence={[500, 'nathan.sh']}
           wrapper="span"
           className={clsx(styles.nathansh)}
         />

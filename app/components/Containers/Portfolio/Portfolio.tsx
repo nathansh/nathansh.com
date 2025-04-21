@@ -4,7 +4,7 @@ import FlagFolio from './projects/FlagFolio';
 const Portfolio = () => {
   return (
     <Section isNarrow>
-      <SectionHeader>Featured Project</SectionHeader>
+      <SectionHeader text="Featured Project" />
       <FlagFolio />
     </Section>
   );

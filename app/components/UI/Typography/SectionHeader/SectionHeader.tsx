@@ -1,11 +1,15 @@
 import styles from './SectionHeader.module.scss';
 
 type SectionHeaderProps = {
-  children: React.ReactNode;
+  text: string;
 };
 
-const SectionHeader = ({ children }: SectionHeaderProps) => {
-  return <h2 className={styles.sectionHeader}>{children}</h2>;
+const SectionHeader = ({ text }: SectionHeaderProps) => {
+  return (
+    <h2 className={styles.sectionHeader}>
+      <span>{text}</span>
+    </h2>
+  );
 };
 
 export default SectionHeader;
