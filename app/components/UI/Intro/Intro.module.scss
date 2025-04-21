@@ -15,6 +15,20 @@
   }
 }
 
+.nathansh {
+  &:after {
+    content: '';
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.8em;
+    color: transparent;
+    background-color: variables.$color-dracula-current-line;
+    position: relative;
+    left: 0.75rem;
+    top: 0.65rem;
+  }
+}
+
 .execute {
   color: var(--dracula-foreground);
   margin: 0 0.5rem;

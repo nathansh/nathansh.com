@@ -16,7 +16,7 @@ const Avatar = ({ className }: AvatarProps) => {
 
   const photoContainerFactor = 0.005;
   const photoFactor = 0.005;
-  const dropFactor = 0.03;
+  const dropFactor = 0.015;
   const rotationFactor = 0.02;
 
   const handleMouseMove = (event: MouseEvent) => {

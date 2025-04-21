@@ -1,4 +1,7 @@
+'use client';
+
 import clsx from 'clsx';
+import { TypeAnimation } from 'react-type-animation';
 
 import styles from './Intro.module.scss';
 
@@ -9,7 +12,11 @@ const Intro = () => {
         <span aria-hidden="true" className={clsx(styles.execute)}>
           ./
         </span>
-        nathan.sh
+        <TypeAnimation
+          sequence={['nathan.sh']}
+          wrapper="span"
+          className={clsx(styles.nathansh)}
+        />
       </h1>
       <p className={clsx(styles.tagline)}>
         I create scalable design systems and clean, user-friendly interfaces to
