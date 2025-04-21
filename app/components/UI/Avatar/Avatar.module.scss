@@ -15,6 +15,7 @@ $avatar-size-small: 100px;
 }
 
 .drop {
+  transition: all 0.1s ease-in-out;
   border-radius: 50%;
   background-color: variables.$color-highlight;
   width: $avatar-size;
@@ -22,7 +23,6 @@ $avatar-size-small: 100px;
   position: absolute;
   top: 2px;
   left: 2px;
-  transition: transform 0.1s ease-in-out;
   box-shadow: 6px 6px 0 0 rgba(0, 0, 0, 0.2);
 
   @media (max-width: variables.$breakpoint-medium) {
@@ -33,7 +33,7 @@ $avatar-size-small: 100px;
 
 .photoContainer {
   position: relative;
-  transition: transform 0.1s ease-in-out;
+  transition: all 0.1s ease-in-out;
   transform: translate(-0.25rem, -0.25rem);
   width: $avatar-size;
   height: $avatar-size;

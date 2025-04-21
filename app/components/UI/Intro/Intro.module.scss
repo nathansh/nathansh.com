@@ -26,6 +26,10 @@
     position: relative;
     left: 0.75rem;
     top: 0.65rem;
+
+    @media (max-width: variables.$breakpoint-medium) {
+      top: 0.5rem;
+    }
   }
 }
 
