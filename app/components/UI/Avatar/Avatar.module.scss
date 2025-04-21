@@ -20,8 +20,8 @@ $avatar-size-small: 100px;
   width: $avatar-size;
   height: $avatar-size;
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 2px;
+  left: 2px;
   transition: transform 0.1s ease-in-out;
   box-shadow: 6px 6px 0 0 rgba(0, 0, 0, 0.2);
 
