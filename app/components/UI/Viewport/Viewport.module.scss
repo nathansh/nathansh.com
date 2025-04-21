@@ -16,6 +16,10 @@ $viewport-border-width: 10px;
     border: $viewport-border-width solid var(--color-highlight);
     pointer-events: none;
 
+    @media (max-width: variables.$breakpoint-medium) {
+      border-width: calc($viewport-border-width / 1.3);
+    }
+
     @media (max-width: variables.$breakpoint-small) {
       border-width: calc($viewport-border-width / 2);
     }

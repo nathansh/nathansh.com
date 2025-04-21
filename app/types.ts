@@ -14,3 +14,13 @@ export type Company = {
   name: string;
   logoPath: string;
 };
+
+export type Project = {
+  name: string;
+  link: string;
+  logo: string;
+  appTreatment?: boolean;
+  images: string[];
+  tools: Tool[];
+  info: React.ReactNode;
+};

@@ -1,0 +1,42 @@
+@use '../../../style/variables.scss';
+
+.projectHeader {
+  display: flex;
+  flex-direction: row;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.name {
+  font-weight: variables.$font-weight-bold;
+  margin-top: -0.75rem;
+}
+
+.logo {
+  width: 5rem;
+  height: 5rem;
+  overflow: hidden;
+}
+
+.appIcon {
+  border-radius: 1.15rem;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.link {
+  color: variables.$color-dracula-cyan;
+  text-decoration: underline;
+}
+
+.linkExternal {
+  font-size: 0.75rem;
+  margin-left: 0.5rem;
+  position: relative;
+  top: 1px;
+  color: variables.$color-dracula-comment;
+}

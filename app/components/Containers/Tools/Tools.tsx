@@ -3,8 +3,7 @@ import React from 'react';
 import Section from '@/components/Layout/Section';
 import SectionHeader from '@/components/UI/Typography/SectionHeader';
 import SectionSubheader from '@/components/UI/Typography/SectionSubheader';
-import Badge, { BadgePool } from '@/components/UI/Badge';
-
+import ToolBadges from '@/components/Containers/ToolBadges';
 import toolsData from './toolsData';
 
 const Tools = () => {
@@ -23,11 +22,7 @@ const Tools = () => {
         {Object.entries(toolsData).map(([type, tools]) => (
           <div key={type}>
             <SectionSubheader>{type}</SectionSubheader>
-            <BadgePool>
-              {tools.map((tool) => (
-                <Badge key={tool.name} icon={tool.icon} label={tool.name} />
-              ))}
-            </BadgePool>
+            <ToolBadges tools={tools} />
           </div>
         ))}
       </div>
