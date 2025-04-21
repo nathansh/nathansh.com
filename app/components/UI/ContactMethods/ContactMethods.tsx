@@ -1,9 +1,25 @@
 import { FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
+import clsx from 'clsx';
+
 import styles from './ContactMethods.module.scss';
 
-const ContactMethods = () => {
+interface ContactMethodsProps {
+  hasLabels?: boolean;
+  layout: 'vertical' | 'horizontal';
+  className?: string;
+}
+
+const ContactMethods = ({
+  hasLabels = true,
+  layout = 'horizontal',
+  className,
+}: ContactMethodsProps) => {
   return (
-    <div className={styles.contactMethods}>
+    <div
+      className={clsx(styles.contactMethods, className, {
+        [styles.vertical]: layout === 'vertical',
+      })}
+    >
       <a
         href="mailto:hello@nathansh.com"
         target="_blank"
@@ -11,7 +27,7 @@ const ContactMethods = () => {
         className={styles.item}
       >
         <FaEnvelope className={styles.icon} />
-        hello@nathansh.com
+        {hasLabels && 'hello@nathansh.com'}
       </a>
       <a
         href="https://www.linkedin.com/in/nathanshubertharbison/"
@@ -20,7 +36,7 @@ const ContactMethods = () => {
         className={styles.item}
       >
         <FaLinkedin className={styles.icon} />
-        LinkedIn
+        {hasLabels && 'LinkedIn'}
       </a>
       <a
         href="https://github.com/nathansh"
@@ -29,7 +45,7 @@ const ContactMethods = () => {
         className={styles.item}
       >
         <FaGithub className={styles.icon} />
-        GitHub
+        {hasLabels && 'GitHub'}
       </a>
     </div>
   );

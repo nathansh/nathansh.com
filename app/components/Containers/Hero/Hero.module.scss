@@ -13,6 +13,7 @@
   flex-direction: row;
   justify-content: space-between;
   gap: 3.5rem;
+  position: relative;
 
   @media (max-width: variables.$breakpoint-medium) {
     width: 100%;

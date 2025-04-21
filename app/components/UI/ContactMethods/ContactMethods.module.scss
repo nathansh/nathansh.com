@@ -22,3 +22,9 @@
 .icon {
   font-size: 2rem;
 }
+
+.vertical {
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0;
+}

@@ -1,0 +1,11 @@
+@use '../../../style/variables.scss';
+
+.contactShortcuts {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+
+  @media (max-width: variables.$breakpoint-medium) {
+    position: absolute;
+  }
+}
