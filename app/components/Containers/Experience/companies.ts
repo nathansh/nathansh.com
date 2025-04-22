@@ -10,6 +10,10 @@ export const experienceSaas: Company[] = [
     logoPath: '/logos/gyg.svg',
   },
   {
+    name: 'Aplos',
+    logoPath: '/logos/aplos.svg',
+  },
+  {
     name: 'Thinkific',
     logoPath: '/logos/thinkific.svg',
   },
