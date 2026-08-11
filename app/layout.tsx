@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Source_Code_Pro } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './style/app.scss';
 import Viewport from '@/components/UI/Viewport';
 const sourceCodePro = Source_Code_Pro({
@@ -23,6 +24,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${sourceCodePro.className}`}>
         <Viewport>{children}</Viewport>
+        <Analytics />
       </body>
     </html>
   );
