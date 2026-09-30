@@ -41,7 +41,8 @@
 }
 
 // Two balanced lines at 52px, with leading loose enough that descenders clear the
-// next line. The gradient carries the whole second line so "engineer." is not orphaned.
+// next line. The gradient sits on "agentic", the differentiator; "Senior" and the role
+// stay plain so the headline still reads as a senior product engineer.
 .title {
   margin: 10px 0 24px;
   font-size: clamp(2rem, 9.5vw, 3.25rem);

@@ -17,9 +17,9 @@ const Hero = () => {
       <div className={styles.copy} data-snap>
         <p className={styles.eyebrow}>profile · public</p>
         <h1 className={styles.title}>
-          Senior agentic
+          Senior <span className={styles.highlight}>agentic</span>
           <br />
-          <span className={styles.highlight}>product engineer.</span>
+          product engineer.
         </h1>
         <p className={styles.lede}>
           Building for the web since the late nineties.{' '}
