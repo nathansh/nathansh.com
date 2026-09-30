@@ -1,0 +1,28 @@
+@use '@/style/variables';
+
+.copy {
+  max-width: 38rem;
+  margin-top: 28px;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--fg-mid);
+}
+
+.address {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 28px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid transparent;
+  border-image: var(--grad-dim) 1;
+  background: var(--ink-700);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--fg);
+}
+
+.icon {
+  color: var(--fg-mid);
+  @include variables.icon(14px);
+}

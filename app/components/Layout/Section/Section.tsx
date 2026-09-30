@@ -1,34 +1,24 @@
-import styles from './Section.module.scss';
 import clsx from 'clsx';
 
+import styles from './Section.module.scss';
+
 type SectionProps = {
-  children: React.ReactNode;
+  id: string;
+  title: string;
+  meta?: string;
   className?: string;
-  isNarrow?: boolean;
-  noPadding?: boolean;
-  noPaddingX?: boolean;
-  noPaddingY?: boolean;
+  children: React.ReactNode;
 };
 
-const Section = ({
-  children,
-  className,
-  isNarrow,
-  noPadding,
-  noPaddingX,
-  noPaddingY,
-}: SectionProps) => {
+const Section = ({ id, title, meta, className, children }: SectionProps) => {
   return (
-    <div
-      className={clsx(styles.section, className, {
-        [styles.narrow]: isNarrow,
-        [styles.noPadding]: noPadding,
-        [styles.noPaddingX]: noPaddingX,
-        [styles.noPaddingY]: noPaddingY,
-      })}
-    >
+    <section id={id} className={clsx(styles.section, className)} data-snap>
+      <div className={styles.head} data-snap>
+        <h2 className={styles.title}>{title}</h2>
+        {meta && <span className={styles.meta}>{meta}</span>}
+      </div>
       {children}
-    </div>
+    </section>
   );
 };
 

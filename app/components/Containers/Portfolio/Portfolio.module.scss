@@ -1,0 +1,67 @@
+@use '@/style/variables';
+
+// Value column starts on tile line 7: 56 + 1 border + 20 padding + 295 + 20 gap = 392
+.work {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 28px 20px;
+  border: 1px solid var(--rule-lit);
+  border-top: 0;
+
+  @include variables.row-up {
+    grid-template-columns: 295px 1fr;
+  }
+}
+
+.id {
+  min-width: 0;
+}
+
+.name {
+  font-size: 1.35rem;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+}
+
+.link {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--signal);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.details {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--fg-mid);
+
+  div {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0.75rem;
+  }
+
+  dt {
+    color: var(--fg-dim);
+  }
+}
+
+.body {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  color: var(--fg-mid);
+
+  b {
+    font-weight: 500;
+    color: var(--fg);
+  }
+}

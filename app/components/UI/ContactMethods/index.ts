@@ -1,1 +1,1 @@
-export { default } from './ContactMethods';
+export { default, EMAIL } from './ContactMethods';

@@ -1,3 +1,98 @@
-.saas {
-  margin-bottom: 5rem;
+@use '@/style/variables';
+
+.now {
+  display: grid;
+  align-content: center;
+  gap: 4px 20px;
+  padding: 14px 20px;
+  border: 1px solid var(--rule-lit);
+  border-top: 0;
+  background: var(--ink-700);
+
+  @include variables.row-up {
+    grid-template-columns: var(--label-col) 1fr;
+    align-items: center;
+  }
+}
+
+.nowLabel {
+  @include variables.label;
+  @include variables.gradient-text;
+}
+
+.nowBody {
+  color: var(--fg-mid);
+
+  b {
+    font-weight: 500;
+    color: var(--fg);
+  }
+}
+
+.groups {
+  @include variables.table;
+}
+
+.groupTitle {
+  @include variables.label;
+  display: flex;
+  align-items: center;
+  height: var(--tile);
+  padding: 0 20px;
+  border-bottom: 1px solid var(--rule-lit);
+  color: var(--fg-dim);
+}
+
+// Cells are one tile tall with a left and bottom rule. The list bleeds 1px over the
+// side rules so the first column's left rule and the container's are the same line.
+.cells {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-inline: -1px;
+
+  @include variables.desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  height: var(--tile);
+  padding: 0 14px;
+  border-bottom: 1px solid var(--rule-lit);
+  border-left: 1px solid var(--rule-lit);
+
+  strong {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  em {
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-style: normal;
+    line-height: 16px;
+    color: var(--fg-dim);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+// On phones the grid is two columns and the lists are even, so fillers only show
+// where three columns would leave a gap.
+.fill {
+  display: none;
+
+  @include variables.desktop {
+    display: block;
+  }
 }

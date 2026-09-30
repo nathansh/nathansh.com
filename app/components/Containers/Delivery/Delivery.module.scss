@@ -1,0 +1,32 @@
+@use '@/style/variables';
+
+.steps {
+  @include variables.table;
+}
+
+.step {
+  @include variables.row;
+}
+
+.label {
+  @include variables.label;
+  @include variables.gradient-text;
+
+  // the numeral stays dim even though the label text is gradient
+  i {
+    margin-right: 0.5rem;
+    font-style: normal;
+    color: var(--fg-dim);
+    -webkit-text-fill-color: var(--fg-dim);
+  }
+}
+
+.body {
+  min-width: 0;
+  color: var(--fg-mid);
+
+  b {
+    font-weight: 500;
+    color: var(--fg);
+  }
+}

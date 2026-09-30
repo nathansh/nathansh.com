@@ -1,34 +1,50 @@
 import Section from '@/components/Layout/Section';
-import SectionHeader from '@/components/UI/Typography/SectionHeader';
-import SectionSubheader from '@/components/UI/Typography/SectionSubheader';
-import LogoPool from '@/components/UI/LogoPool';
 
 import styles from './Experience.module.scss';
+import { companyGroups } from './companies';
 
-import {
-  experienceSaas as saas,
-  experienceAgency as agency,
-} from './companies';
+const COLUMNS = 3;
 
 const Experience = () => {
   return (
-    <Section isNarrow>
-      <SectionHeader text="Experience" />
-
-      <p>
-        I’ve worked with a range of SaaS companies, ecommerce platforms, and
-        creative agencies — contributing to design-driven, high-performing
-        products across diverse teams and industries. Below are some of the
-        companies I’ve had the pleasure of collaborating with:
-      </p>
-
-      <div className={styles.saas}>
-        <SectionSubheader>SaaS & Ecommerce</SectionSubheader>
-        <LogoPool logos={saas} />
+    <Section id="track" title="Track record" meta="saas · agency · in-house">
+      <div className={styles.now} data-snap>
+        <p className={styles.nowLabel}>Now</p>
+        <p className={styles.nowBody}>
+          <b>Frontend Engineer at reteach, Berlin.</b> Vue 3 and TypeScript
+          across the admin and academy surfaces, the shared component library in
+          Storybook, multi-language courses and AI course generation. Agentic
+          delivery inside a team that ships.
+        </p>
       </div>
 
-      <SectionSubheader>Creative & Digital Agencies</SectionSubheader>
-      <LogoPool logos={agency} />
+      <div className={styles.groups}>
+        {companyGroups.map(({ title, companies }) => {
+          // Empty cells keep the last row's rules closed on desktop
+          const fillers = (COLUMNS - (companies.length % COLUMNS)) % COLUMNS;
+
+          return (
+            <div key={title}>
+              <h3 className={styles.groupTitle}>{title}</h3>
+              <ul className={styles.cells}>
+                {companies.map(({ name, note }) => (
+                  <li key={name} className={styles.cell}>
+                    <strong>{name}</strong>
+                    <em>{note}</em>
+                  </li>
+                ))}
+                {Array.from({ length: fillers }, (_, i) => (
+                  <li
+                    key={`fill-${i}`}
+                    className={`${styles.cell} ${styles.fill}`}
+                    aria-hidden="true"
+                  />
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
     </Section>
   );
 };

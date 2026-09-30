@@ -1,0 +1,57 @@
+@use '@/style/variables';
+
+.stack {
+  @include variables.table;
+}
+
+.group {
+  @include variables.row;
+
+  & {
+    padding-block: 12px;
+  }
+}
+
+.label {
+  @include variables.label;
+  color: var(--fg-mid);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 1px solid var(--rule-lit);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--fg-mid);
+}
+
+.icon {
+  @include variables.icon;
+}
+
+// The lead row takes the gradient on its label, chip borders and icons
+.lead {
+  .label {
+    @include variables.gradient-text;
+  }
+
+  .chip {
+    color: var(--fg);
+    border-image: var(--grad-dim) 1;
+  }
+
+  .icon {
+    @include variables.icon-gradient;
+  }
+}

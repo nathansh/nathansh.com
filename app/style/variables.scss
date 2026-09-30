@@ -1,58 +1,145 @@
-// Source theme colors
-$color-dracula-background: #20212c;
-$color-dracula-surface: #282a36;
-$color-dracula-current-line: #44475a;
-$color-dracula-foreground: #f8f8f2;
-$color-dracula-comment: #6272a4;
-$color-dracula-cyan: #8be9fd;
-$color-dracula-green: #50fa7b;
-$color-dracula-orange: #ffb86c;
-$color-dracula-pink: #ff79c6;
-$color-dracula-purple: #bd93f9;
-$color-dracula-red: #ff5555;
-$color-dracula-yellow: #f1fa8c;
+// Everything in the layout sits on one 56px tile. The page background is a hairline
+// grid of that tile, and the script in Layout/GridSnap rounds every ruled band up to a
+// whole number of tiles so rules land on grid lines.
+$tile: 56px;
 
-// Colour usage, from css variables to allow theme switching
-$color-background: var(--color-background);
-$color-foreground: var(--color-foreground);
-$color-header: var(--color-header);
-$color-highlight: var(--color-highlight);
+// Breakpoints (media queries cannot read custom properties)
+$bp-row: 720px; // label/value rows go two-column
+$bp-desktop: 940px; // hero splits, wider gutters
+$bp-shell: 1121px; // shell reaches full width, columns lock to grid lines
 
-// Breakpoints
-$breakpoint-small: 37.5rem;
-$breakpoint-medium: 58rem;
-$breakpoint-large: 64rem;
+@mixin row-up {
+  @media (min-width: $bp-row) {
+    @content;
+  }
+}
 
-// Page dimensions
-$page-max-width: 80rem;
-$page-content-width: 73.75rem;
-$page-content-width-small: 48.75rem;
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
 
-$font-weight-normal: 400;
-$font-weight-bold: 600;
+@mixin shell-full {
+  @media (min-width: $bp-shell) {
+    @content;
+  }
+}
 
-$z-index-top: 10;
+// Section gutters: 16px on phones, 55px on desktop so content starts on tile line 1
+@mixin gutter {
+  padding-inline: 16px;
+
+  @include desktop {
+    padding-inline: 55px;
+  }
+}
+
+@mixin gradient-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@mixin label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// One icon weight and size. react-icons renders line icons (Lucide) with fill="none"
+// and brand marks with a fill, so the selector tells them apart.
+@mixin icon($size: 13px) {
+  width: $size;
+  height: $size;
+  flex: none;
+  opacity: 0.8;
+
+  &[fill='none'] {
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.9;
+  }
+}
+
+@mixin icon-gradient {
+  opacity: 1;
+
+  &:not([fill='none']) {
+    fill: url(#grad);
+  }
+
+  &[fill='none'] {
+    stroke: url(#grad);
+  }
+}
+
+// Table rows: side rules on the list, a bottom rule per row, label then value.
+// With the label column at 183px the value column starts on tile line 5.
+@mixin table {
+  border-inline: 1px solid var(--rule-lit);
+}
+
+@mixin row {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: center;
+  gap: 4px 20px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--rule-lit);
+
+  @include row-up {
+    grid-template-columns: var(--label-col) 1fr;
+    align-items: center;
+  }
+}
 
 @mixin global-variables {
   :root {
-    // Dracula theme
-    --dracula-background: #{$color-dracula-background};
-    --dracula-surface: #{$color-dracula-surface};
-    --dracula-current-line: #{$color-dracula-current-line};
-    --dracula-foreground: #{$color-dracula-foreground};
-    --dracula-comment: #{$color-dracula-comment};
-    --dracula-cyan: #{$color-dracula-cyan};
-    --dracula-green: #{$color-dracula-green};
-    --dracula-orange: #{$color-dracula-orange};
-    --dracula-pink: #{$color-dracula-pink};
-    --dracula-purple: #{$color-dracula-purple};
-    --dracula-red: #{$color-dracula-red};
-    --dracula-yellow: #{$color-dracula-yellow};
+    color-scheme: dark;
 
-    // Colour usage
-    --color-background: var(--dracula-background);
-    --color-foreground: var(--dracula-foreground);
-    --color-header: var(--dracula-cyan);
-    --color-highlight: var(--dracula-pink);
+    --tile: #{$tile};
+    --label-col: 183px;
+
+    --ink-900: #040507;
+    --ink-800: #080a0d;
+    --ink-700: #0c0f13;
+    --rule: #171b21;
+    --rule-lit: #232932;
+    --fg: #e7eaee;
+    --fg-mid: #8a929e;
+    --fg-dim: #4d5560;
+
+    --signal: #ff2d95;
+    --signal-dim: #7d2a55;
+    --violet: #b23cf0;
+    --grad: linear-gradient(
+      100deg,
+      #ff1f8e 0%,
+      #ff2d95 32%,
+      #de3fc9 70%,
+      var(--violet) 100%
+    );
+    --grad-dim: linear-gradient(100deg, #7d2a55 0%, #6a2a8f 100%);
+
+    --live: #6ee7a8;
+
+    // Syntax colours: keywords take the accent, calls its violet end, keys and
+    // punctuation stay quiet. Strings and numbers are the only off-palette hues.
+    --syn-keyword: #ff6fb5;
+    --syn-call: #d08cff;
+    --syn-key: #9fb0c3;
+    --syn-punct: #5f6b7a;
+    --syn-string: #8fe3c8;
+    --syn-number: #ffb38a;
+    --syn-comment: #647082;
+
+    --mono: var(--font-plex-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+    --sans:
+      var(--font-plex-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
 }

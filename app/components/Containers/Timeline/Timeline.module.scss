@@ -1,0 +1,117 @@
+@use '@/style/variables';
+
+.timeline {
+  @include variables.table;
+}
+
+// Rail: a 1px line on tile line 4 (desktop) with a dot per row. Era labels sit
+// right-aligned on its left; entries start on tile line 5 like the other tables.
+.entry {
+  @include variables.row;
+
+  & {
+    position: relative;
+    padding-left: 44px;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 0;
+    bottom: -1px;
+    width: 1px;
+    background: var(--rule-lit);
+  }
+
+  &:first-child::before {
+    top: 50%;
+  }
+
+  &:last-child::before {
+    bottom: 50%;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: calc(50% - 4.5px);
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--fg-dim);
+    border-radius: 50%;
+    background: var(--ink-900);
+  }
+
+  &:last-child {
+    background: var(--ink-700);
+
+    &::after {
+      border: 0;
+      background: var(--grad);
+      box-shadow: 0 0 0 4px rgba(255, 45, 149, 0.16);
+    }
+
+    .era {
+      @include variables.gradient-text;
+    }
+
+    .icon {
+      @include variables.icon-gradient;
+    }
+  }
+
+  @include variables.row-up {
+    grid-template-columns: 123px 1fr auto;
+    column-gap: 0;
+    padding-left: 20px;
+
+    &::before {
+      left: 167px;
+    }
+
+    &::after {
+      left: 163px;
+    }
+  }
+}
+
+.era {
+  @include variables.label;
+  color: var(--fg-mid);
+
+  @include variables.row-up {
+    text-align: right;
+  }
+}
+
+.body {
+  min-width: 0;
+  color: var(--fg-mid);
+
+  b {
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  @include variables.row-up {
+    margin-left: 80px;
+  }
+}
+
+.tech {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  color: var(--fg-dim);
+
+  @include variables.row-up {
+    margin: 0 0 0 28px;
+  }
+}
+
+.icon {
+  @include variables.icon(14px);
+}

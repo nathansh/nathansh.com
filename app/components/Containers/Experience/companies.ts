@@ -1,43 +1,35 @@
-import { Company } from '@/types';
+export type Company = {
+  name: string;
+  note: string;
+};
 
-export const experienceSaas: Company[] = [
-  {
-    name: '1Password',
-    logoPath: '/logos/1password.svg',
-  },
-  {
-    name: 'GetYourGuide',
-    logoPath: '/logos/gyg.svg',
-  },
-  {
-    name: 'Aplos',
-    logoPath: '/logos/aplos.svg',
-  },
-  {
-    name: 'Thinkific',
-    logoPath: '/logos/thinkific.svg',
-  },
-  {
-    name: 'Mountain Equipment Co-op',
-    logoPath: '/logos/mec.svg',
-  },
-  {
-    name: 'Highspot',
-    logoPath: '/logos/highspot.svg',
-  },
-];
+export type CompanyGroup = {
+  title: string;
+  companies: Company[];
+};
 
-export const experienceAgency: Company[] = [
+// Deliberately undated. Notes follow the resume and LinkedIn where they cover the role.
+export const companyGroups: CompanyGroup[] = [
   {
-    name: 'Versett',
-    logoPath: '/logos/versett.svg',
+    title: 'Product & SaaS',
+    companies: [
+      { name: '1Password', note: 'extension and desktop · React' },
+      { name: 'GetYourGuide', note: 'marketplace · Berlin' },
+      { name: 'Highspot', note: 'React migration from Ember' },
+      { name: 'Lightspeed Commerce', note: 'merchant features · Next.js' },
+      { name: 'Thinkific', note: 'staff engineer, design systems' },
+      { name: 'Aplos', note: 'nonprofit accounting' },
+      { name: 'MEC', note: 'ecommerce · led frontend' },
+      { name: 'reteach', note: 'learning platform · current' },
+    ],
   },
   {
-    name: 'Invoke',
-    logoPath: '/logos/invoke.svg',
-  },
-  {
-    name: 'Carter Hales Design Lab',
-    logoPath: '/logos/chdl.svg',
+    title: 'Agency & studio',
+    companies: [
+      { name: 'Versett', note: 'product consultancy' },
+      { name: 'Invoke', note: 'digital agency' },
+      { name: 'Carter Hales Design Lab', note: 'led a small web team' },
+      { name: 'Domain7', note: 'WordPress, Drupal, boilerplates' },
+    ],
   },
 ];

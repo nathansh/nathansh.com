@@ -1,24 +1,35 @@
+import GradientDefs from '@/components/UI/GradientDefs';
+import Shell from '@/components/Layout/Shell';
+import GridSnap from '@/components/Layout/GridSnap';
+import TopBar from '@/components/Containers/TopBar';
 import Hero from '@/components/Containers/Hero';
-import Profile from '@/components/Containers/Profile';
+import Delivery from '@/components/Containers/Delivery';
+import Timeline from '@/components/Containers/Timeline';
 import Experience from '@/components/Containers/Experience';
 import Tools from '@/components/Containers/Tools';
 import Portfolio from '@/components/Containers/Portfolio';
 import Contact from '@/components/Containers/Contact';
 import Footer from '@/components/Containers/Footer';
-import ContactShortcuts from '@/components/Containers/ContactShortcuts';
 
 const Home = () => {
   return (
-    <main>
-      <ContactShortcuts />
-      <Hero />
-      <Profile />
-      <Experience />
-      <Tools />
-      <Portfolio />
-      <Contact />
-      <Footer />
-    </main>
+    <>
+      <GradientDefs />
+      <Shell>
+        <TopBar />
+        <main>
+          <Hero />
+          <Delivery />
+          <Timeline />
+          <Experience />
+          <Tools />
+          <Portfolio />
+          <Contact />
+        </main>
+        <Footer />
+      </Shell>
+      <GridSnap />
+    </>
   );
 };
 

@@ -1,33 +1,36 @@
-@use '../../../style/variables.scss';
+@use '@/style/variables';
 
+// top tile + head tile + blocks (whole tiles) + bottom tile, the last pixel being the rule
 .section {
-  max-width: variables.$page-max-width;
-  margin: 0 auto;
-  padding: 3rem 3rem;
+  padding-top: var(--tile);
+  padding-bottom: calc(var(--tile) - 1px);
+  border-bottom: 1px solid var(--rule-lit);
+  @include variables.gutter;
+}
 
-  @media (max-width: variables.$breakpoint-medium) {
-    padding: 2rem;
+// The head row's bottom rule doubles as the top edge of the block under it
+.head {
+  @include variables.label;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  min-height: var(--tile);
+  border-bottom: 1px solid var(--rule-lit);
+}
+
+.title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+
+  &::before {
+    content: '// ';
+    color: var(--fg-dim);
   }
-
-  @media (max-width: variables.$breakpoint-small) {
-    padding: 1rem;
-  }
 }
 
-.narrow {
-  max-width: calc(variables.$page-content-width-small + 6rem);
-}
-
-.noPadding {
-  padding: 0;
-}
-
-.noPaddingX {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.noPaddingY {
-  padding-top: 0;
-  padding-bottom: 0;
+.meta {
+  color: var(--fg-dim);
 }
