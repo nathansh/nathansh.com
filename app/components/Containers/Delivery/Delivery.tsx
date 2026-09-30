@@ -63,7 +63,7 @@ const Delivery = () => {
     <Section id="ship" title="How I ship" meta="the loop, not the buzzword">
       <ul className={styles.steps}>
         {steps.map(({ n, label, body }) => (
-          <li key={n} className={styles.step} data-snap>
+          <li key={n} className={styles.step} data-snap data-rhythm>
             <p className={styles.label}>
               <i>{n}</i>
               {label}

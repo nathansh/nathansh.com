@@ -8,7 +8,7 @@ const COLUMNS = 3;
 const Experience = () => {
   return (
     <Section id="track" title="Track record" meta="saas · agency · in-house">
-      <div className={styles.now} data-snap>
+      <div className={styles.now} data-snap data-rhythm>
         <p className={styles.nowLabel}>Now</p>
         <p className={styles.nowBody}>
           <b>Frontend Engineer at reteach, Berlin.</b> Vue 3 and TypeScript

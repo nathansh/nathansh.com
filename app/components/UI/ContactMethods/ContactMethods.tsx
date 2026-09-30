@@ -43,7 +43,10 @@ const ContactMethods = ({ variant, className }: ContactMethodsProps) => {
       : methods.filter((method) => method.plain !== null);
 
   return (
-    <div className={clsx(styles[variant], className)}>
+    <div
+      className={clsx(styles[variant], className)}
+      data-snap={variant === 'buttons' ? 28 : undefined}
+    >
       {shown.map(({ key, href, icon: Icon, button, plain }) => (
         <a
           key={key}

@@ -10,6 +10,7 @@
 
 .label {
   @include variables.label;
+  @include variables.type(11px);
   @include variables.gradient-text;
 
   // the numeral stays dim even though the label text is gradient
@@ -22,6 +23,7 @@
 }
 
 .body {
+  @include variables.type(16px);
   min-width: 0;
   color: var(--fg-mid);
 

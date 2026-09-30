@@ -4,7 +4,7 @@
 .work {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 28px 20px;
   padding: 28px 20px;
   border: 1px solid var(--rule-lit);
   border-top: 0;
@@ -19,14 +19,14 @@
 }
 
 .name {
-  font-size: 1.35rem;
-  line-height: 28px;
+  @include variables.type(22px);
   letter-spacing: -0.02em;
 }
 
 .link {
+  @include variables.type(11.5px);
+  display: block;
   font-family: var(--mono);
-  font-size: 11.5px;
   color: var(--signal);
 
   &:hover {
@@ -36,14 +36,12 @@
 
 .details {
   display: grid;
-  gap: 0.3rem;
-  margin-top: 1rem;
+  margin-top: 28px;
   font-family: var(--mono);
-  font-size: 11px;
-  line-height: 18px;
   color: var(--fg-mid);
 
   div {
+    @include variables.type(11px);
     display: grid;
     grid-template-columns: 4.5rem 1fr;
     gap: 0.75rem;
@@ -55,10 +53,16 @@
 }
 
 .body {
-  display: grid;
-  gap: 0.75rem;
   min-width: 0;
   color: var(--fg-mid);
+
+  p {
+    @include variables.type(16px);
+  }
+
+  p + p {
+    margin-top: 28px;
+  }
 
   b {
     font-weight: 500;

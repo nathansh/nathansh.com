@@ -24,19 +24,22 @@
     background: var(--rule-lit);
   }
 
+  // The rail starts and ends at the dot, which sits at the optical centre of the first
+  // line of text (the text itself is shifted down 7px onto the baseline grid)
   &:first-child::before {
-    top: 50%;
+    top: calc(var(--pt, 0px) + 21px);
   }
 
   &:last-child::before {
-    bottom: 50%;
+    bottom: auto;
+    height: calc(var(--pt, 0px) + 21px);
   }
 
   &::after {
     content: '';
     position: absolute;
     left: 15px;
-    top: calc(50% - 4.5px);
+    top: calc(var(--pt, 0px) + 16.5px);
     width: 9px;
     height: 9px;
     border: 1px solid var(--fg-dim);
@@ -79,6 +82,7 @@
 
 .era {
   @include variables.label;
+  @include variables.type(11px);
   color: var(--fg-mid);
 
   @include variables.row-up {
@@ -87,6 +91,7 @@
 }
 
 .body {
+  @include variables.type(16px);
   min-width: 0;
   color: var(--fg-mid);
 
@@ -100,12 +105,16 @@
   }
 }
 
+// Icons are large enough to recognise and sit in a solid mid grey. Hover names them.
 .tech {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 6px;
-  color: var(--fg-dim);
+  position: relative;
+  top: 7px;
+  align-self: start;
+  gap: 12px;
+  height: 28px;
+  color: var(--fg-mid);
 
   @include variables.row-up {
     margin: 0 0 0 28px;
@@ -113,5 +122,10 @@
 }
 
 .icon {
-  @include variables.icon(14px);
+  @include variables.icon(20px);
+
+  &,
+  &[fill='none'] {
+    opacity: 1;
+  }
 }

@@ -12,7 +12,7 @@
 .head {
   @include variables.label;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0 1.5rem;
@@ -21,7 +21,7 @@
 }
 
 .title {
-  font-size: 11px;
+  @include variables.type(11px);
   letter-spacing: 0.08em;
   color: var(--fg);
 
@@ -32,5 +32,6 @@
 }
 
 .meta {
+  @include variables.type(11px);
   color: var(--fg-dim);
 }

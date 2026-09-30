@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 // Everything in the layout sits on one 56px tile. The page background is a hairline
 // grid of that tile, and the script in Layout/GridSnap rounds every ruled band up to a
 // whole number of tiles so rules land on grid lines.
@@ -33,6 +35,32 @@ $bp-shell: 1121px; // shell reaches full width, columns lock to grid lines
   @include desktop {
     padding-inline: 55px;
   }
+}
+
+// Baseline rhythm. Plex's ascent plus descent is 1.3em, so in a line box of height L the
+// baseline sits L/2 + 0.375em from the top. Text blocks start on multiples of 28px, so
+// shifting each style by the difference puts every baseline on y = 27 (mod 28): the pixel
+// row of a drawn grid line for every second line, and of the half-tile between.
+// Headings with a 56px line use $period: 56px so both lines land on drawn lines.
+@function baseline-shift($size, $line-height, $period: 28px) {
+  $shift: ($period - 1px) - (math.div($line-height, 2) + $size * 0.375);
+
+  @while $shift > math.div($period, 2) {
+    $shift: $shift - $period;
+  }
+
+  @while $shift < -1 * math.div($period, 2) {
+    $shift: $shift + $period;
+  }
+
+  @return math.round($shift);
+}
+
+@mixin type($size, $line-height: 28px, $period: 28px) {
+  position: relative;
+  top: baseline-shift($size, $line-height, $period);
+  font-size: $size;
+  line-height: $line-height;
 }
 
 @mixin gradient-text {
@@ -84,17 +112,20 @@ $bp-shell: 1121px; // shell reaches full width, columns lock to grid lines
   border-inline: 1px solid var(--rule-lit);
 }
 
+// Text hangs from the top of the row. GridSnap sets padding-top (and --pt) on
+// [data-rhythm] rows in whole half-tiles, centring the block as near as the baseline
+// grid allows.
 @mixin row {
   display: grid;
   grid-template-columns: 1fr;
-  align-content: center;
-  gap: 4px 20px;
-  padding: 14px 20px;
+  align-content: start;
+  gap: 0 20px;
+  padding: 0 20px;
   border-bottom: 1px solid var(--rule-lit);
 
   @include row-up {
     grid-template-columns: var(--label-col) 1fr;
-    align-items: center;
+    align-items: start;
   }
 }
 

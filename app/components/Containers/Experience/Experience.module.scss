@@ -2,25 +2,27 @@
 
 .now {
   display: grid;
-  align-content: center;
-  gap: 4px 20px;
-  padding: 14px 20px;
+  align-content: start;
+  gap: 0 20px;
+  padding: 0 20px;
   border: 1px solid var(--rule-lit);
   border-top: 0;
   background: var(--ink-700);
 
   @include variables.row-up {
     grid-template-columns: var(--label-col) 1fr;
-    align-items: center;
+    align-items: start;
   }
 }
 
 .nowLabel {
   @include variables.label;
+  @include variables.type(11px);
   @include variables.gradient-text;
 }
 
 .nowBody {
+  @include variables.type(16px);
   color: var(--fg-mid);
 
   b {
