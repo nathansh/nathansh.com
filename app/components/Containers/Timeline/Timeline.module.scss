@@ -9,8 +9,11 @@
 .entry {
   @include variables.row;
 
+  // A half tile of air above and below. The top padding is set here, not by
+  // GridSnap, so every entry's dot and date sit the same distance from the rule.
   & {
     position: relative;
+    padding-block: 28px;
     padding-left: 44px;
   }
 
@@ -107,12 +110,12 @@
   }
 }
 
-// Chips are one half-tile line. They sit 7px low, like the text is shifted onto the
-// baseline grid, which also clears the descenders of the text above.
+// Chips are one half-tile line. They sit 14px low: the text is shifted 7px onto the
+// baseline grid and the chips need a further 7px to clear its descenders.
 .tech {
   display: flex;
   flex-wrap: wrap;
   gap: 0 6px;
   position: relative;
-  top: 7px;
+  top: 14px;
 }
