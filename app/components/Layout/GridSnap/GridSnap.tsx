@@ -41,7 +41,6 @@ const GridSnap = () => {
       });
       rows.forEach((row) => {
         row.style.paddingTop = '';
-        row.style.removeProperty('--pt');
       });
 
       // Natural content height of each rhythm row (less its 1px bottom rule), measured
@@ -57,16 +56,8 @@ const GridSnap = () => {
         band.style.minHeight = `${Math.ceil((height - 0.5) / unit) * unit}px`;
       });
 
-      // Centre each block in its band (less the rule) in half-tile steps. Rows marked
-      // data-rhythm="top" keep the padding their stylesheet gives them instead, so
-      // anything positioned against the first line of text (the timeline dots) sits
-      // the same distance from the top of every row, however tall the row is.
+      // Centre each block in its band (less the rule) in half-tile steps.
       rows.forEach((row) => {
-        if (row.dataset.rhythm === 'top') {
-          row.style.setProperty('--pt', getComputedStyle(row).paddingTop);
-          return;
-        }
-
         const { height } = row.getBoundingClientRect();
         const offset = Math.max(
           0,
@@ -74,7 +65,6 @@ const GridSnap = () => {
         );
 
         row.style.paddingTop = `${offset}px`;
-        row.style.setProperty('--pt', `${offset}px`);
       });
     };
 

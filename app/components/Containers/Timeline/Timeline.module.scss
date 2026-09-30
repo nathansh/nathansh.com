@@ -4,45 +4,60 @@
   @include variables.table;
 }
 
-// Rail: a 1px line on tile line 4 (desktop) with a dot per row. Era labels sit
-// right-aligned on its left; entries start on tile line 5 like the other tables.
+// Each entry is two grid units, both whole tiles:
+//   top     the date and text, bottom-aligned so the last baseline sits on the drawn
+//           grid line at the foot of the unit (it grows to two tiles for long text)
+//   tech    the chips, top-aligned so they hang from that same line
+// The entry's bottom rule is an inset shadow, so its height is exactly the two units.
 .entry {
-  @include variables.row;
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
 
-  // A half tile of air above and below. The top padding is set here, not by
-  // GridSnap, so every entry's dot and date sit the same distance from the rule.
-  & {
-    position: relative;
-    padding-block: 28px;
-    padding-left: 44px;
+  &:last-child {
+    background: var(--ink-700);
   }
+}
+
+// Rail: a 1px line on tile line 4 (desktop) with a dot per entry, sitting on the date's
+// line. The rail is split across the two units so the dot can anchor to the top
+// unit's bottom edge however tall that unit is.
+.top,
+.tech {
+  position: relative;
+  padding-left: 44px;
+  padding-right: 20px;
 
   &::before {
     content: '';
     position: absolute;
     left: 19px;
-    top: 0;
-    bottom: -1px;
     width: 1px;
     background: var(--rule-lit);
   }
 
-  // The rail starts and ends at the dot, which sits at the optical centre of the first
-  // line of text (the text itself is shifted down 7px onto the baseline grid)
-  &:first-child::before {
-    top: calc(var(--pt, 0px) + 21px);
-  }
+  @include variables.row-up {
+    padding-left: 20px;
 
-  &:last-child::before {
-    bottom: auto;
-    height: calc(var(--pt, 0px) + 21px);
+    &::before {
+      left: 167px;
+    }
+  }
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: end;
+
+  &::before {
+    top: 0;
+    bottom: 5px;
   }
 
   &::after {
     content: '';
     position: absolute;
     left: 15px;
-    top: calc(var(--pt, 0px) + 16.5px);
+    bottom: 1px;
     width: 9px;
     height: 9px;
     border: 1px solid var(--fg-dim);
@@ -50,32 +65,48 @@
     background: var(--ink-900);
   }
 
-  &:last-child {
-    background: var(--ink-700);
-
-    &::after {
-      border: 0;
-      background: var(--grad);
-      box-shadow: 0 0 0 4px rgba(255, 45, 149, 0.16);
-    }
-
-    .era {
-      @include variables.gradient-text;
-    }
-  }
-
   @include variables.row-up {
     grid-template-columns: 123px 1fr;
-    column-gap: 0;
-    padding-left: 20px;
-
-    &::before {
-      left: 167px;
-    }
+    align-items: end;
 
     &::after {
       left: 163px;
     }
+  }
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0 6px;
+  padding-top: 10px;
+
+  &::before {
+    top: -5px;
+    bottom: 0;
+  }
+
+  @include variables.row-up {
+    padding-left: 223px;
+  }
+}
+
+// The first and last entries end their rail at the dot
+.entry:first-child .top::before,
+.entry:last-child .tech::before {
+  display: none;
+}
+
+.entry:last-child {
+  .top::after {
+    border: 0;
+    background: var(--grad);
+    box-shadow: 0 0 0 4px rgba(255, 45, 149, 0.16);
+  }
+
+  .era {
+    @include variables.gradient-text;
   }
 }
 
@@ -89,16 +120,6 @@
   }
 }
 
-// Text then the tech chips, in one column that starts on tile line 5 (80px past the
-// era column on desktop).
-.content {
-  min-width: 0;
-
-  @include variables.row-up {
-    margin-left: 80px;
-  }
-}
-
 .body {
   @include variables.type(16px);
   min-width: 0;
@@ -108,14 +129,8 @@
     font-weight: 500;
     color: var(--fg);
   }
-}
 
-// Chips are one half-tile line. They sit 14px low: the text is shifted 7px onto the
-// baseline grid and the chips need a further 7px to clear its descenders.
-.tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 6px;
-  position: relative;
-  top: 14px;
+  @include variables.row-up {
+    margin-left: 80px;
+  }
 }

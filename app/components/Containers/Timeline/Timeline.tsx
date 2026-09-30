@@ -9,23 +9,23 @@ const Timeline = () => {
     <Section id="timeline" title="Timeline" meta="html 3.2 to agents">
       <ul className={styles.timeline}>
         {timeline.map(({ era, title, body, tech }, index) => (
-          <li key={era} className={styles.entry} data-snap data-rhythm="top">
-            <p className={styles.era}>{era}</p>
-            <div className={styles.content}>
+          <li key={era} className={styles.entry} data-snap>
+            <div className={styles.top} data-snap>
+              <p className={styles.era}>{era}</p>
               <p className={styles.body}>
                 <b>{title}</b> {body}
               </p>
-              <ul className={styles.tech}>
-                {tech.map(({ name, icon }) => (
-                  <Chip
-                    key={name}
-                    name={name}
-                    icon={icon}
-                    lead={index === timeline.length - 1}
-                  />
-                ))}
-              </ul>
             </div>
+            <ul className={styles.tech} data-snap>
+              {tech.map(({ name, icon }) => (
+                <Chip
+                  key={name}
+                  name={name}
+                  icon={icon}
+                  lead={index === timeline.length - 1}
+                />
+              ))}
+            </ul>
           </li>
         ))}
       </ul>
