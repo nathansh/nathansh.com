@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 
 import Section from '@/components/Layout/Section';
+import Chip from '@/components/UI/Chip';
 
 import styles from './Tools.module.scss';
 import { toolGroups } from './toolsData';
@@ -17,11 +18,8 @@ const Tools = () => {
           >
             <h3 className={styles.label}>{label}</h3>
             <ul className={styles.chips}>
-              {tools.map(({ name, icon: Icon }) => (
-                <li key={name} className={styles.chip}>
-                  <Icon className={styles.icon} aria-hidden="true" />
-                  {name}
-                </li>
+              {tools.map(({ name, icon }) => (
+                <Chip key={name} name={name} icon={icon} lead={lead} />
               ))}
             </ul>
           </div>

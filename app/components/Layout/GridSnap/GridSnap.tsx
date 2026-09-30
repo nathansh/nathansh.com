@@ -44,23 +44,25 @@ const GridSnap = () => {
         row.style.removeProperty('--pt');
       });
 
+      // Natural content height of each rhythm row (less its 1px bottom rule), measured
+      // before it is snapped. Children can sit side by side or stacked, so measuring the
+      // row is more reliable than measuring its children.
+      const blocks = new Map<HTMLElement, number>();
+
       bands.forEach((band) => {
         const unit = Number(band.dataset.snap) || TILE;
         const { height } = band.getBoundingClientRect();
+
+        if (band.hasAttribute('data-rhythm')) blocks.set(band, height - 1);
         band.style.minHeight = `${Math.ceil((height - 0.5) / unit) * unit}px`;
       });
 
-      // The text block is as tall as its tallest paragraph; centre it in the band
-      // (less the 1px bottom rule) in half-tile steps.
+      // Centre each block in its band (less the rule) in half-tile steps.
       rows.forEach((row) => {
-        const text = Array.from(row.children).filter(
-          (child) => child.tagName === 'P',
-        ) as HTMLElement[];
-        const block = Math.max(0, ...text.map((p) => p.offsetHeight));
         const { height } = row.getBoundingClientRect();
         const offset = Math.max(
           0,
-          Math.round((height - 1 - block) / 2 / HALF) * HALF,
+          Math.round((height - 1 - (blocks.get(row) ?? 0)) / 2 / HALF) * HALF,
         );
 
         row.style.paddingTop = `${offset}px`;

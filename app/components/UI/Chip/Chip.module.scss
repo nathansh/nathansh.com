@@ -1,0 +1,28 @@
+@use '@/style/variables';
+
+// border 1 + padding 5 + line 16 + padding 5 + border 1 = 28px
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 1px solid var(--rule-lit);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--fg-mid);
+  white-space: nowrap;
+}
+
+.icon {
+  @include variables.icon(14px);
+}
+
+.lead {
+  color: var(--fg);
+  border-image: var(--grad-dim) 1;
+
+  .icon {
+    @include variables.icon-gradient;
+  }
+}

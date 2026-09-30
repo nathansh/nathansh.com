@@ -59,14 +59,10 @@
     .era {
       @include variables.gradient-text;
     }
-
-    .icon {
-      @include variables.icon-gradient;
-    }
   }
 
   @include variables.row-up {
-    grid-template-columns: 123px 1fr auto;
+    grid-template-columns: 123px 1fr;
     column-gap: 0;
     padding-left: 20px;
 
@@ -90,6 +86,16 @@
   }
 }
 
+// Text then the tech chips, in one column that starts on tile line 5 (80px past the
+// era column on desktop).
+.content {
+  min-width: 0;
+
+  @include variables.row-up {
+    margin-left: 80px;
+  }
+}
+
 .body {
   @include variables.type(16px);
   min-width: 0;
@@ -99,33 +105,14 @@
     font-weight: 500;
     color: var(--fg);
   }
-
-  @include variables.row-up {
-    margin-left: 80px;
-  }
 }
 
-// Icons are large enough to recognise and sit in a solid mid grey. Hover names them.
+// Chips are one half-tile line. They sit 7px low, like the text is shifted onto the
+// baseline grid, which also clears the descenders of the text above.
 .tech {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 6px;
   position: relative;
   top: 7px;
-  align-self: start;
-  gap: 12px;
-  height: 28px;
-  color: var(--fg-mid);
-
-  @include variables.row-up {
-    margin: 0 0 0 28px;
-  }
-}
-
-.icon {
-  @include variables.icon(20px);
-
-  &,
-  &[fill='none'] {
-    opacity: 1;
-  }
 }
