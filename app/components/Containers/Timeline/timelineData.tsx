@@ -19,7 +19,7 @@ import {
   SiTypescript,
   SiWordpress,
 } from 'react-icons/si';
-import { LuMousePointer2, LuPlug } from 'react-icons/lu';
+import { LuBraces, LuMousePointer2, LuPlug, LuZap } from 'react-icons/lu';
 
 export type TimelineEntry = {
   era: string;
@@ -41,8 +41,11 @@ export const timeline: TimelineEntry[] = [
     era: 'Around 2000',
     title: 'CSS, Flash, ActionScript, Perl.',
     body: 'Style separates from markup. Flash and ActionScript handle motion and interaction. Perl scripts in the cgi-bin handle anything that needs a server.',
+    // Simple Icons has no Flash or ActionScript mark, so those two use Lucide line icons
     tech: [
       { name: 'CSS', icon: SiCss3 },
+      { name: 'Flash', icon: LuZap },
+      { name: 'ActionScript', icon: LuBraces },
       { name: 'Perl', icon: SiPerl },
     ],
   },
