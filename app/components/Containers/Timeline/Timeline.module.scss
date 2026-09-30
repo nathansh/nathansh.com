@@ -4,60 +4,70 @@
   @include variables.table;
 }
 
-// Each entry is two grid units, both whole tiles:
-//   top     the date and text, bottom-aligned so the last baseline sits on the drawn
-//           grid line at the foot of the unit (it grows to two tiles for long text)
-//   tech    the chips, top-aligned so they hang from that same line
+// Each entry is whole tiles, in two units:
+//   top     a 56px first row holding the date and the title, both bottom-aligned so
+//           their baselines sit together on the drawn grid line at y = 55 (the same
+//           place in every entry, however long the text), then the description on the
+//           lines below. The unit rounds up to whole tiles.
+//   tech    the chips, top-aligned so they hang from the unit's bottom line
 // The entry's bottom rule is an inset shadow, so its height is exactly the two units.
 .entry {
+  position: relative;
   box-shadow: inset 0 -1px 0 var(--rule-lit);
 
   &:last-child {
     background: var(--ink-700);
   }
-}
 
-// Rail: a 1px line on tile line 4 (desktop) with a dot per entry, sitting on the date's
-// line. The rail is split across the two units so the dot can anchor to the top
-// unit's bottom edge however tall that unit is.
-.top,
-.tech {
-  position: relative;
-  padding-left: 44px;
-  padding-right: 20px;
-
+  // Rail: one 1px line on tile line 4 (desktop) running the full height of the entry,
+  // trimmed to start and end at the dot (centre 50px down) on the first and last entry
   &::before {
     content: '';
     position: absolute;
+    top: 0;
+    bottom: 0;
     left: 19px;
     width: 1px;
     background: var(--rule-lit);
+
+    @include variables.row-up {
+      left: 167px;
+    }
   }
+
+  &:first-child::before {
+    top: 50px;
+  }
+
+  &:last-child::before {
+    bottom: auto;
+    height: 50px;
+  }
+}
+
+.top,
+.tech {
+  padding-left: 44px;
+  padding-right: 20px;
 
   @include variables.row-up {
     padding-left: 20px;
-
-    &::before {
-      left: 167px;
-    }
   }
 }
 
 .top {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  align-content: end;
+  grid-template-rows: 56px auto auto;
+  align-content: start;
 
-  &::before {
-    top: 0;
-    bottom: 5px;
-  }
-
+  // the dot: 9px tall, centre 50px down, level with the date's x-height
   &::after {
     content: '';
     position: absolute;
     left: 15px;
-    bottom: 1px;
+    top: 46px;
     width: 9px;
     height: 9px;
     border: 1px solid var(--fg-dim);
@@ -67,7 +77,7 @@
 
   @include variables.row-up {
     grid-template-columns: 123px 1fr;
-    align-items: end;
+    grid-template-rows: 56px auto;
 
     &::after {
       left: 163px;
@@ -82,20 +92,9 @@
   gap: 0 6px;
   padding-top: 10px;
 
-  &::before {
-    top: -5px;
-    bottom: 0;
-  }
-
   @include variables.row-up {
     padding-left: 223px;
   }
-}
-
-// The first and last entries end their rail at the dot
-.entry:first-child .top::before,
-.entry:last-child .tech::before {
-  display: none;
 }
 
 .entry:last-child {
@@ -110,13 +109,29 @@
   }
 }
 
+// Date and title share the first row and sit on its bottom line. On phones they stack:
+// the date in the first row, the title and description on the lines below.
 .era {
   @include variables.label;
   @include variables.type(11px);
+  align-self: end;
   color: var(--fg-mid);
 
   @include variables.row-up {
+    grid-area: 1 / 1;
     text-align: right;
+  }
+}
+
+.title {
+  @include variables.type(16px);
+  font-weight: 500;
+  color: var(--fg);
+
+  @include variables.row-up {
+    grid-area: 1 / 2;
+    align-self: end;
+    margin-left: 80px;
   }
 }
 
@@ -125,12 +140,8 @@
   min-width: 0;
   color: var(--fg-mid);
 
-  b {
-    font-weight: 500;
-    color: var(--fg);
-  }
-
   @include variables.row-up {
+    grid-area: 2 / 2;
     margin-left: 80px;
   }
 }

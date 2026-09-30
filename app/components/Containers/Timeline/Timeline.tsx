@@ -12,9 +12,8 @@ const Timeline = () => {
           <li key={era} className={styles.entry} data-snap>
             <div className={styles.top} data-snap>
               <p className={styles.era}>{era}</p>
-              <p className={styles.body}>
-                <b>{title}</b> {body}
-              </p>
+              <h3 className={styles.title}>{title}</h3>
+              <p className={styles.body}>{body}</p>
             </div>
             <ul className={styles.tech} data-snap>
               {tech.map(({ name, icon }) => (
