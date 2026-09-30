@@ -63,7 +63,9 @@ const CodePad = ({
       <div className={styles.code}>
         {lines.map((line, i) => (
           <div key={i} className={styles.line}>
-            <span className={styles.lineNumber}>{i + 1}</span>
+            <span className={styles.lineNumber} aria-hidden="true">
+              {i + 1}
+            </span>
             <span>
               {highlight(line)}
               {i + 1 === caretLine && (

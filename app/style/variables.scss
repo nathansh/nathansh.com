@@ -142,8 +142,10 @@ $bp-shell: 1121px; // shell reaches full width, columns lock to grid lines
     --rule: #171b21;
     --rule-lit: #232932;
     --fg: #e7eaee;
-    --fg-mid: #8a929e;
-    --fg-dim: #4d5560;
+    --fg-mid: #96a0ac;
+    // text colours: fg-dim is 4.6:1 or better on every surface, the floor for body-size
+    // text. Decorative rules and dots use --rule-lit instead.
+    --fg-dim: #747e8c;
 
     --signal: #ff2d95;
     --signal-dim: #7d2a55;
@@ -164,10 +166,10 @@ $bp-shell: 1121px; // shell reaches full width, columns lock to grid lines
     --syn-keyword: #ff6fb5;
     --syn-call: #d08cff;
     --syn-key: #9fb0c3;
-    --syn-punct: #5f6b7a;
+    --syn-punct: #6e7a8a;
     --syn-string: #8fe3c8;
     --syn-number: #ffb38a;
-    --syn-comment: #647082;
+    --syn-comment: #74808f;
 
     --mono: var(--font-plex-mono), ui-monospace, 'SF Mono', Menlo, monospace;
     --sans:

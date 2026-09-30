@@ -15,10 +15,25 @@ const plexSans = IBM_Plex_Sans({
   weight: ['400', '500'],
 });
 
+const description =
+  'Senior agentic product engineer in Berlin. Frontend architecture and design systems depth, with agents, MCP and spec-first delivery as the multiplier.';
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://nathansh.com'),
   title: 'nathan.sh | Senior agentic product engineer',
-  description:
-    'Senior agentic product engineer in Berlin. Frontend architecture and design systems depth, with agents, MCP and spec-first delivery as the multiplier.',
+  description,
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'nathan.sh',
+    title: 'Nathan Shubert-Harbison | Senior agentic product engineer',
+    description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nathan Shubert-Harbison | Senior agentic product engineer',
+    description,
+  },
 };
 
 export const viewport: Viewport = {

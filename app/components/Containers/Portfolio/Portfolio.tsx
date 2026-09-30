@@ -11,7 +11,7 @@ const details = [
 const Portfolio = () => {
   return (
     <Section id="work" title="Selected work" meta="solo, end to end">
-      <div className={styles.work} data-snap>
+      <div className={styles.work} data-snap data-rhythm>
         <div className={styles.id}>
           <h3 className={styles.name}>FlagFolio</h3>
           <a

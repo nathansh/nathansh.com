@@ -4,13 +4,15 @@
 .work {
   display: grid;
   grid-template-columns: 1fr;
+  align-content: start;
   gap: 28px 20px;
-  padding: 28px 20px;
+  padding: 0 20px;
   border: 1px solid var(--rule-lit);
   border-top: 0;
 
   @include variables.row-up {
     grid-template-columns: 295px 1fr;
+    align-items: start;
   }
 }
 

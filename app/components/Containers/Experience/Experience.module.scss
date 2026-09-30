@@ -49,8 +49,12 @@
 // side rules so the first column's left rule and the container's are the same line.
 .cells {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   margin-inline: -1px;
+
+  @include variables.row-up {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   @include variables.desktop {
     grid-template-columns: repeat(3, 1fr);
@@ -89,12 +93,10 @@
   }
 }
 
-// On phones the grid is two columns and the lists are even, so fillers only show
-// where three columns would leave a gap.
-.fill {
-  display: none;
-
+// Below desktop every list is even in two columns, or a single column on phones.
+// On desktop the last cell takes the leftover columns of its row.
+.cell:last-child {
   @include variables.desktop {
-    display: block;
+    grid-column: span var(--span, 1);
   }
 }

@@ -20,25 +20,27 @@ const Experience = () => {
 
       <div className={styles.groups}>
         {companyGroups.map(({ title, companies }) => {
-          // Empty cells keep the last row's rules closed on desktop
-          const fillers = (COLUMNS - (companies.length % COLUMNS)) % COLUMNS;
+          // On desktop the last cell stretches across the row's leftover columns, so the
+          // rules close without empty boxes
+          const span = ((COLUMNS - (companies.length % COLUMNS)) % COLUMNS) + 1;
 
           return (
             <div key={title}>
               <h3 className={styles.groupTitle}>{title}</h3>
               <ul className={styles.cells}>
-                {companies.map(({ name, note }) => (
-                  <li key={name} className={styles.cell}>
+                {companies.map(({ name, note }, index) => (
+                  <li
+                    key={name}
+                    className={styles.cell}
+                    style={
+                      index === companies.length - 1
+                        ? ({ '--span': span } as React.CSSProperties)
+                        : undefined
+                    }
+                  >
                     <strong>{name}</strong>
                     <em>{note}</em>
                   </li>
-                ))}
-                {Array.from({ length: fillers }, (_, i) => (
-                  <li
-                    key={`fill-${i}`}
-                    className={`${styles.cell} ${styles.fill}`}
-                    aria-hidden="true"
-                  />
                 ))}
               </ul>
             </div>

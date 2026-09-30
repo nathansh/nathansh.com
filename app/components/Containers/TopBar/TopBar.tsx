@@ -16,7 +16,7 @@ const TopBar = () => {
         nathan<i>.sh</i>
       </a>
       <nav className={styles.nav} aria-label="Sections">
-        <a href="#top" aria-current="page">
+        <a href="#top" className={styles.home}>
           ./
         </a>
         {links.map(({ href, label }) => (

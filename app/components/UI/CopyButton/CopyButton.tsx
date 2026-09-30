@@ -22,9 +22,19 @@ const CopyButton = ({ text }: { text: string }) => {
   };
 
   return (
-    <button type="button" className={styles.button} onClick={copy}>
-      {label}
-    </button>
+    <>
+      <button
+        type="button"
+        className={styles.button}
+        aria-label={`Copy ${text}`}
+        onClick={copy}
+      >
+        {label}
+      </button>
+      <span role="status" className={styles.announce}>
+        {label === 'copied' ? 'Email address copied' : ''}
+      </span>
+    </>
   );
 };
 

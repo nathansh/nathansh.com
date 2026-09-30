@@ -57,13 +57,20 @@ const GridSnap = () => {
         band.style.minHeight = `${Math.ceil((height - 0.5) / unit) * unit}px`;
       });
 
-      // Centre each block in its band (less the rule) in half-tile steps.
+      // Centre each block in its band (less the rule) in half-tile steps. Rows marked
+      // data-rhythm="top" hang from the top instead, so anything positioned against
+      // the first line of text (the timeline dots) sits the same distance from the
+      // top of every row, however tall the row is.
       rows.forEach((row) => {
         const { height } = row.getBoundingClientRect();
-        const offset = Math.max(
-          0,
-          Math.round((height - 1 - (blocks.get(row) ?? 0)) / 2 / HALF) * HALF,
-        );
+        const offset =
+          row.dataset.rhythm === 'top'
+            ? 0
+            : Math.max(
+                0,
+                Math.round((height - 1 - (blocks.get(row) ?? 0)) / 2 / HALF) *
+                  HALF,
+              );
 
         row.style.paddingTop = `${offset}px`;
         row.style.setProperty('--pt', `${offset}px`);
