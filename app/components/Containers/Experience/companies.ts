@@ -26,10 +26,10 @@ export const companyGroups: CompanyGroup[] = [
   {
     title: 'Agency & studio',
     companies: [
-      { name: 'Invoke', note: 'digital agency' },
-      { name: 'LiFT Studios', note: 'agency' },
       { name: 'Carter Hales Design Lab', note: 'led a small web team' },
       { name: 'Domain7', note: 'WordPress, Drupal, boilerplates' },
+      { name: 'LiFT Studios', note: 'CMS-driven client sites' },
+      { name: 'Invoke', note: 'contract · digital agency' },
     ],
   },
 ];
