@@ -13,6 +13,7 @@
 // The entry rounds up to whole tiles, so any spare height falls below the chips. The
 // bottom rule is an inset shadow, so the height is exactly the rounded size.
 .entry {
+  @include variables.hoverable;
   position: relative;
   box-shadow: inset 0 -1px 0 var(--rule-lit);
 

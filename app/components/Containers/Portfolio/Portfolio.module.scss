@@ -2,6 +2,7 @@
 
 // Value column starts on tile line 7: 56 + 1 border + 20 padding + 295 + 20 gap = 392
 .work {
+  @include variables.hoverable;
   display: grid;
   grid-template-columns: 1fr;
   align-content: start;

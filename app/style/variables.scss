@@ -116,7 +116,18 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
 // Text hangs from the top of the row. GridSnap sets padding-top (and --pt) on
 // [data-rhythm] rows in whole half-tiles, centring the block as near as the baseline
 // grid allows.
+// Subtle hover for a row or box. A gradient layer, not a background colour, so it adds to
+// the surface behind it instead of replacing it. Mouse only.
+@mixin hoverable {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-image: linear-gradient(var(--hover), var(--hover));
+    }
+  }
+}
+
 @mixin row {
+  @include hoverable;
   display: grid;
   grid-template-columns: 1fr;
   align-content: start;
@@ -143,6 +154,9 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
     // Raised surfaces (the Now blocks, contact boxes): the same dark, but glass, so the
     // page grid shows through them like the shell
     --raised: color-mix(in srgb, var(--ink-700) 55%, transparent);
+    // The tint a row or box takes on hover: a wash of the text colour over whatever is
+    // behind it, so it works on glass and on the raised surfaces alike
+    --hover: color-mix(in srgb, var(--fg) 3%, transparent);
     --rule: #171b21;
     --rule-lit: #232932;
     --fg: #e7eaee;

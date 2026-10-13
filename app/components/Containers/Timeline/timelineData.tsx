@@ -39,13 +39,13 @@ export type TimelineEntry = {
 export const timeline: TimelineEntry[] = [
   {
     era: 'Late 1990s',
-    title: 'Web 1.0.',
+    title: 'Web 1.0',
     body: 'Built my first website by hand: tables for layout, spacer gifs for spacing.',
     tech: [{ name: 'HTML', icon: SiHtml5 }],
   },
   {
     era: 'Early 2000s',
-    title: 'Style and motion.',
+    title: 'CSS and Flash',
     body: 'Adopted CSS for presentation. Built interactive sites in Flash and ActionScript, with Perl scripts on the server side.',
     // Simple Icons has no Flash or ActionScript mark, so those two use Lucide line icons
     tech: [
@@ -57,8 +57,8 @@ export const timeline: TimelineEntry[] = [
   },
   {
     era: '2000–2012',
-    title: 'Little Penguin Studio.',
-    body: 'Freelance design and development, including WordPress sites that clients could manage themselves.',
+    title: 'WordPress',
+    body: 'Freelance as Little Penguin Studio: design and development, mostly WordPress sites clients could run themselves.',
     tech: [
       { name: 'JavaScript', icon: SiJavascript },
       { name: 'jQuery', icon: SiJquery },
@@ -68,8 +68,8 @@ export const timeline: TimelineEntry[] = [
   },
   {
     era: '2012–2015',
-    title: 'Pattern libraries.',
-    body: 'At Domain7, built WordPress and Drupal themes and Librarian, an open-source PHP tool for SCSS pattern libraries.',
+    title: 'Design systems',
+    body: 'At Domain7, built WordPress and Drupal themes and Librarian, an open-source PHP tool for SCSS UI libraries.',
     tech: [
       { name: 'WordPress', icon: SiWordpress },
       { name: 'Drupal', icon: SiDrupal },
@@ -81,7 +81,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     era: 'Mid 2010s',
-    title: 'Decoupled frontends.',
+    title: 'Decoupled frontends',
     body: 'Gave a WordCamp 2015 talk on the WP API and Angular, using WordPress as a data source for separate frontends.',
     tech: [
       { name: 'WordPress', icon: SiWordpress },
@@ -90,7 +90,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     era: '2015–2019',
-    title: 'Leading frontend.',
+    title: 'React',
     body: 'Moved to React. Built a WordPress API at Carter Hales, did contract Vue work at Invoke, then led frontend at MEC.',
     tech: [
       { name: 'React', icon: SiReact },
@@ -101,7 +101,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     era: '2019–2022',
-    title: 'Design systems.',
+    title: 'Design systems at scale',
     body: 'Staff Engineer at Thinkific. Primary engineer on the Storybook and React design system used across multiple apps.',
     tech: [
       { name: 'Storybook', icon: SiStorybook },
@@ -112,7 +112,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     era: '2020s',
-    title: 'Full-stack TypeScript.',
+    title: 'Full-stack TypeScript',
     body: 'Moved to Next.js and TypeScript for full-stack product work: frontend, server and API in one language.',
     tech: [
       { name: 'Next.js', icon: SiNextdotjs },
@@ -122,7 +122,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     era: 'Now',
-    title: 'Agentic engineering.',
+    title: 'Agentic engineering',
     body: 'Claude Code and Cursor write much of the code, with MCP servers for real tools and git as the review surface.',
     tech: [
       { name: 'Claude Code', icon: SiClaude },
