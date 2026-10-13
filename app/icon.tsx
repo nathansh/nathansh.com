@@ -16,8 +16,8 @@ export default function Icon() {
           alignItems: 'center',
           justifyContent: 'center',
           gap: 3,
-          background: '#010203',
-          border: '1px solid #232932',
+          background: '#010101',
+          border: '1px solid #262626',
         }}
       >
         <div

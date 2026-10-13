@@ -17,12 +17,12 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          background: '#010203',
-          color: '#e7eaee',
-          border: '2px solid #232932',
+          background: '#010101',
+          color: '#ececec',
+          border: '2px solid #262626',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 30, color: '#96a0ac' }}>
+        <div style={{ display: 'flex', fontSize: 30, color: '#9a9a9a' }}>
           nathansh.com
         </div>
 
@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', fontSize: 30, color: '#96a0ac' }}>
+        <div style={{ display: 'flex', fontSize: 30, color: '#9a9a9a' }}>
           Nathan Shubert-Harbison · Berlin
         </div>
       </div>
