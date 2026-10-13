@@ -23,7 +23,7 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: 'flex', fontSize: 30, color: '#96a0ac' }}>
-          nathan.sh
+          nathansh.com
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>

@@ -16,16 +16,16 @@ const plexSans = IBM_Plex_Sans({
 });
 
 const description =
-  'Senior agentic product engineer in Berlin. Frontend architecture and design systems depth, with agents, MCP and spec-first delivery as the multiplier.';
+  'Senior frontend engineer in Berlin. Product UI and design systems in TypeScript, React and Vue, built with coding agents.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nathansh.com'),
-  title: 'nathan.sh | Senior agentic product engineer',
+  title: 'nathansh.com | Senior agentic product engineer',
   description,
   openGraph: {
     type: 'website',
     url: '/',
-    siteName: 'nathan.sh',
+    siteName: 'nathansh.com',
     title: 'Nathan Shubert-Harbison | Senior agentic product engineer',
     description,
   },

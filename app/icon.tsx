@@ -3,7 +3,8 @@ import { ImageResponse } from 'next/og';
 export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 
-// Favicon: the profile's "n." on the page's ink ground, in the accent pink
+// Favicon: the profile's "n" followed by the hero's gradient caret, on the page's ink
+// ground. Sized for a 16px tab, so the caret is a solid block rather than a thin line.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -14,14 +15,29 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          gap: 3,
           background: '#040507',
           border: '1px solid #232932',
-          color: '#ff2d95',
-          fontSize: 22,
-          fontWeight: 700,
         }}
       >
-        n.
+        <div
+          style={{
+            display: 'flex',
+            color: '#f2f4f7',
+            fontSize: 22,
+            fontWeight: 700,
+          }}
+        >
+          n
+        </div>
+        <div
+          style={{
+            width: 7,
+            height: 18,
+            marginTop: 2,
+            background: 'linear-gradient(135deg, #ff2d95, #b23cf0, #4f5bff)',
+          }}
+        />
       </div>
     ),
     size,
