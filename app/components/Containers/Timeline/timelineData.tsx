@@ -1,7 +1,6 @@
 import type { IconType } from 'react-icons';
 import {
   SiAngular,
-  SiClaude,
   SiCss3,
   SiDrupal,
   SiGit,
@@ -25,7 +24,13 @@ import {
   SiVuedotjs,
   SiWordpress,
 } from 'react-icons/si';
-import { LuBraces, LuMousePointer2, LuPlug, LuZap } from 'react-icons/lu';
+import { LuBraces, LuZap } from 'react-icons/lu';
+
+import {
+  SiClaudecode,
+  SiCursor,
+  SiModelcontextprotocol,
+} from '@/components/UI/BrandIcons';
 
 export type TimelineEntry = {
   era: string;
@@ -125,9 +130,9 @@ export const timeline: TimelineEntry[] = [
     title: 'Agentic engineering',
     body: 'Claude Code and Cursor write much of the code, with MCP servers for real tools and git as the review surface.',
     tech: [
-      { name: 'Claude Code', icon: SiClaude },
-      { name: 'Cursor', icon: LuMousePointer2 },
-      { name: 'MCP', icon: LuPlug },
+      { name: 'Claude Code', icon: SiClaudecode },
+      { name: 'Cursor', icon: SiCursor },
+      { name: 'MCP', icon: SiModelcontextprotocol },
       { name: 'Git', icon: SiGit },
     ],
   },

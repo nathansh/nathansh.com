@@ -1,13 +1,6 @@
 import type { IconType } from 'react-icons';
+import { LuFileText, LuLayers, LuSparkles } from 'react-icons/lu';
 import {
-  LuFileText,
-  LuLayers,
-  LuMousePointer2,
-  LuPlug,
-  LuSparkles,
-} from 'react-icons/lu';
-import {
-  SiClaude,
   SiCypress,
   SiFigma,
   SiGithub,
@@ -31,6 +24,12 @@ import {
   SiVuedotjs,
 } from 'react-icons/si';
 
+import {
+  SiClaudecode,
+  SiCursor,
+  SiModelcontextprotocol,
+} from '@/components/UI/BrandIcons';
+
 export type Tool = {
   name: string;
   icon: IconType;
@@ -43,16 +42,17 @@ export type ToolGroup = {
   tools: Tool[];
 };
 
-// The installed react-icons has no Cursor or MCP mark, so those two use Lucide line
-// icons. Everything else is the brand's Simple Icons mark.
+// Brand marks are Simple Icons. Cursor, MCP and Claude Code come from UI/BrandIcons,
+// since the installed react-icons predates them; the rest are from react-icons. The
+// generic ones (design systems, spec-driven workflows, AI SDK) are Lucide line icons.
 export const toolGroups: ToolGroup[] = [
   {
     label: 'Agentic',
     lead: true,
     tools: [
-      { name: 'Claude Code', icon: SiClaude },
-      { name: 'Cursor', icon: LuMousePointer2 },
-      { name: 'MCP', icon: LuPlug },
+      { name: 'Claude Code', icon: SiClaudecode },
+      { name: 'Cursor', icon: SiCursor },
+      { name: 'MCP', icon: SiModelcontextprotocol },
       { name: 'AI SDK', icon: LuSparkles },
       { name: 'Spec-driven workflows', icon: LuFileText },
     ],
