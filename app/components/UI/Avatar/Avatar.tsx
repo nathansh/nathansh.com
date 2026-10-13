@@ -53,7 +53,9 @@ const drawHalftone = (canvas: HTMLCanvasElement, photo: HTMLImageElement) => {
   };
 
   ctx.clearRect(0, 0, px, px);
-  ctx.fillStyle = '#050505';
+  // a deep violet, not black: multiplied into the gradient (see .dots) it reads as a darker
+  // shade of the colour behind it
+  ctx.fillStyle = '#2a0b45';
 
   const cell = CELL * dpr;
   const diag = Math.ceil(px * Math.SQRT2);
