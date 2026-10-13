@@ -30,13 +30,16 @@
   border-bottom: 1px solid var(--rule-lit);
 
   @include variables.desktop {
-    padding: 224px 28px 56px 55px;
+    padding: 168px 28px 56px 55px;
     border-bottom: 0;
   }
 }
 
 .eyebrow {
   @include variables.type(11px);
+  // half a rem of air under the avatar, taken back out of the gap to the headline
+  // (see .title) so the headline stays on its tile line
+  margin-top: 0.5rem;
   font-family: var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -48,7 +51,7 @@
 // role stay plain so the headline still reads as a senior product engineer.
 .title {
   @include variables.type(48px, 56px, 56px);
-  margin: 28px 0 0;
+  margin: calc(28px - 0.5rem) 0 0;
   letter-spacing: -0.03em;
 }
 

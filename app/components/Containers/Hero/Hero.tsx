@@ -1,3 +1,4 @@
+import Avatar from '@/components/UI/Avatar';
 import CodePad from '@/components/UI/CodePad';
 import ContactMethods from '@/components/UI/ContactMethods';
 
@@ -14,6 +15,7 @@ const Hero = () => {
   return (
     <div className={styles.hero} id="top" data-snap>
       <div className={styles.copy} data-snap>
+        <Avatar />
         <p className={styles.eyebrow}>frontend · design systems · agents</p>
         <h1 className={styles.title}>
           Senior <span className={styles.highlight}>agentic</span>
