@@ -10,13 +10,15 @@ const Tools = () => {
   return (
     <Section id="stack" title="Stack" meta="what I use">
       <div className={styles.stack}>
-        {toolGroups.map(({ label, lead, tools }) => (
+        {toolGroups.map(({ label, lead, muted, tools }) => (
           <div
             key={label}
             className={clsx(styles.group, { [styles.lead]: lead })}
             data-snap
           >
-            <h3 className={styles.label}>{label}</h3>
+            <h3 className={clsx(styles.label, { [styles.dim]: muted })}>
+              {label}
+            </h3>
             <ul className={styles.chips}>
               {tools.map(({ name, icon }) => (
                 <Chip key={name} name={name} icon={icon} lead={lead} />

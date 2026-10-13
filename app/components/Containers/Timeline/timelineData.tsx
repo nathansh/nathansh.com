@@ -17,7 +17,6 @@ import {
   SiPhp,
   SiReact,
   SiRedux,
-  SiRubyonrails,
   SiSass,
   SiStorybook,
   SiTypescript,
@@ -112,7 +111,6 @@ export const timeline: TimelineEntry[] = [
       { name: 'Storybook', icon: SiStorybook },
       { name: 'React', icon: SiReact },
       { name: 'GraphQL', icon: SiGraphql },
-      { name: 'Ruby on Rails', icon: SiRubyonrails },
     ],
   },
   {
