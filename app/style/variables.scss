@@ -140,6 +140,9 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
     --ink-900: #040507;
     --ink-800: #080a0d;
     --ink-700: #0c0f13;
+    // Raised surfaces (the Now blocks, contact boxes): the same dark, but glass, so the
+    // page grid shows through them like the shell
+    --raised: color-mix(in srgb, var(--ink-700) 55%, transparent);
     --rule: #171b21;
     --rule-lit: #232932;
     --fg: #e7eaee;

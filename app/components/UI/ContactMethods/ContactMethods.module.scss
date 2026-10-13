@@ -21,7 +21,7 @@
     &:hover {
       color: var(--fg);
       border-color: var(--signal-dim);
-      background: var(--ink-700);
+      background: var(--raised);
     }
   }
 
@@ -29,7 +29,7 @@
   .key {
     color: var(--fg);
     border-image: var(--grad) 1;
-    background: var(--ink-700);
+    background: var(--raised);
 
     &:hover {
       background: #140a12;

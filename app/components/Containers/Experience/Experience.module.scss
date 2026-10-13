@@ -7,7 +7,7 @@
   padding: 0 20px;
   border: 1px solid var(--rule-lit);
   border-top: 0;
-  background: var(--ink-700);
+  background: var(--raised);
 
   @include variables.row-up {
     grid-template-columns: var(--label-col) 1fr;
