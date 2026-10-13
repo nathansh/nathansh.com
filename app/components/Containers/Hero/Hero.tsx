@@ -8,14 +8,13 @@ const meta = [
   ['name', 'Nathan Shubert-Harbison'],
   ['based', 'Berlin, originally from Canada'],
   ['now', 'Frontend Engineer at reteach'],
-  ['focus', 'product UI, design systems'],
 ];
 
 const Hero = () => {
   return (
     <div className={styles.hero} id="top" data-snap>
       <div className={styles.copy} data-snap>
-        <p className={styles.eyebrow}>profile · public</p>
+        <p className={styles.eyebrow}>frontend · design systems · agents</p>
         <h1 className={styles.title}>
           Senior <span className={styles.highlight}>agentic</span>
           <br />
