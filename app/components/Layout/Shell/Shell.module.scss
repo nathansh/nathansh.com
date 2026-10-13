@@ -17,5 +17,9 @@
   position: relative;
   z-index: 1;
   background: color-mix(in srgb, var(--ink-900) 48%, transparent);
+  // Frosted: the grid and the spotlight behind the shell blur a little, while the shell's
+  // own rules and content stay sharp
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   border-inline: 1px solid var(--rule-lit);
 }
