@@ -18,6 +18,18 @@
   gap: 0 1.5rem;
   min-height: var(--tile);
   border-bottom: 1px solid var(--rule-lit);
+
+  // From the two column layout up the head pins itself one tile down, under the top bar,
+  // for as long as its section is on screen; the next section's head then takes its place.
+  // Its rule stays on a grid line because the offset and the height are both one tile.
+  // Glass like the top bar, so what scrolls under it is blurred, not cut.
+  @include variables.row-up {
+    position: sticky;
+    top: calc(var(--tile) + env(safe-area-inset-top, 0px));
+    z-index: 5;
+    background: color-mix(in srgb, var(--ink-800) 72%, transparent);
+    backdrop-filter: blur(10px);
+  }
 }
 
 .title {
