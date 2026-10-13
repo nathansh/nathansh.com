@@ -3,9 +3,9 @@ import Section from '@/components/Layout/Section';
 import styles from './Portfolio.module.scss';
 
 const details = [
-  ['role', 'everything'],
-  ['built', 'Swift, SwiftUI'],
-  ['also', 'design, research, launch'],
+  ['platform', 'iOS'],
+  ['stack', 'Swift, SwiftUI'],
+  ['scope', 'design, content, launch'],
 ];
 
 const Portfolio = () => {
