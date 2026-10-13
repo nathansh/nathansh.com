@@ -14,7 +14,6 @@ export const companyGroups: CompanyGroup[] = [
     title: 'Product & SaaS',
     companies: [
       { name: '1Password', note: 'browser extension · desktop app' },
-      { name: 'GetYourGuide', note: 'travel marketplace · Berlin' },
       { name: 'Highspot', note: 'sales enablement · Ember to React' },
       {
         name: 'Lightspeed Commerce',

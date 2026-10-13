@@ -28,11 +28,12 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
   }
 }
 
-// Section gutters: 16px on phones, 55px on desktop so content starts on tile line 1
+// Section gutters: 16px on phones, 55px from the row breakpoint up so content starts on
+// tile line 1 wherever the grid is in use (the shell is rounded to whole tiles from there)
 @mixin gutter {
   padding-inline: 16px;
 
-  @include desktop {
+  @include row-up {
     padding-inline: 55px;
   }
 }

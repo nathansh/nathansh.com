@@ -1,9 +1,17 @@
 @use '@/style/variables';
 
 // 1233px = 22 tiles plus the 1px border on each edge, so the edges and the far rule
-// both land on grid lines.
+// both land on grid lines. Below that, from the row breakpoint up, the width is rounded
+// down to whole tiles (plus the 1px rule), so the right edge and every column measured
+// in tiles still land on lines at any window width. The Sass round() is bypassed with
+// interpolation: this is the CSS one.
 .shell {
   width: min(100%, 1233px);
+
+  @include variables.row-up {
+    width: min(calc(#{'round(down, 100% - 1px, 56px)'} + 1px), 1233px);
+  }
+
   margin-inline: auto;
   // Glass: the page grid and the cursor spotlight show through
   position: relative;

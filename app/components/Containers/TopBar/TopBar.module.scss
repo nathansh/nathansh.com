@@ -65,8 +65,10 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--fg-dim);
+  white-space: nowrap;
 
-  @include variables.row-up {
+  // Hidden on tablets, where the wider gutters leave the nav no room for it
+  @include variables.desktop {
     display: flex;
   }
 

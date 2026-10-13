@@ -11,14 +11,11 @@
   align-content: start;
   box-shadow: inset 0 -1px 0 var(--rule-lit);
 
+  // The copy column is whole tiles less the shell's 1px rule, so the panel's left border
+  // lands on a tile line at any width (615px at the full 1233px shell, line 11)
   @include variables.desktop {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: calc(#{'round(50%, 56px)'} - 1px) 1fr;
     align-content: stretch;
-  }
-
-  // Shell inner width is 1231: 615 + 616 puts the panel's left border on tile line 11
-  @include variables.shell-full {
-    grid-template-columns: 615px 1fr;
   }
 }
 

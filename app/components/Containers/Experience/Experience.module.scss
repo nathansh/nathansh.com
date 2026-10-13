@@ -52,12 +52,14 @@
   grid-template-columns: 1fr;
   margin-inline: -1px;
 
+  // Column widths are whole tiles (the shell is too), so every divider lands on a grid
+  // line; the last column takes whatever whole tiles are left
   @include variables.row-up {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: #{'round(50%, 56px)'} 1fr;
   }
 
   @include variables.desktop {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, #{'round(33.333%, 56px)'}) 1fr;
   }
 
   // The list is 1121px wide here (20 tiles and a rule), so four columns of 280px put
