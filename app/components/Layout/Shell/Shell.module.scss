@@ -7,12 +7,14 @@
 // interpolation: this is the CSS one.
 .shell {
   width: min(100%, 1233px);
+  // Centred with its left edge on a major grid line: the offset is rounded to a whole
+  // tile (at most 28px off true centre), so the page grid needs no origin offset
+  margin-left: max(0px, #{'round(calc((100% - 1233px) / 2), 56px)'});
 
   @include variables.row-up {
     width: min(calc(#{'round(down, 100% - 1px, 56px)'} + 1px), 1233px);
   }
 
-  margin-inline: auto;
   // Glass: the page grid and the cursor spotlight show through
   position: relative;
   z-index: 1;

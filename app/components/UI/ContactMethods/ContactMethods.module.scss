@@ -4,13 +4,17 @@
   display: flex;
   flex-wrap: wrap;
   align-content: center;
-  gap: 8px;
+  // Each button is 48px tall with 4px above and below, so a row is 56px and a wrapped
+  // row is another 56px: the spacing between rows is part of the rhythm
+  gap: 0 8px;
   margin-top: 28px;
 
   .item {
     font-family: var(--mono);
     font-size: 12px;
-    padding: 0.6rem 0.9rem;
+    height: 48px;
+    margin-block: 4px;
+    padding: 0 0.9rem;
     border: 1px solid var(--rule-lit);
     color: var(--fg-mid);
     transition:

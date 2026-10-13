@@ -18,11 +18,7 @@ const CodeLines = ({ lines, caretLine }: CodeLinesProps) => {
   const [hovered, setHovered] = useState<number | null>(null);
 
   return (
-    <div
-      className={styles.code}
-      data-snap
-      onPointerLeave={() => setHovered(null)}
-    >
+    <div className={styles.code} onPointerLeave={() => setHovered(null)}>
       {lines.map((line, i) => (
         <div
           key={i}

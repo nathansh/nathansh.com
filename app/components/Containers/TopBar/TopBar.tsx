@@ -13,7 +13,7 @@ const links = [
 
 const TopBar = () => {
   return (
-    <header className={styles.bar} data-snap>
+    <header className={styles.bar}>
       <a className={styles.brand} href="#top">
         nathansh<i>.com</i>
       </a>

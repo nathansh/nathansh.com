@@ -14,7 +14,6 @@ const Tools = () => {
           <div
             key={label}
             className={clsx(styles.group, { [styles.lead]: lead })}
-            data-snap
           >
             <h3 className={clsx(styles.label, { [styles.dim]: muted })}>
               {label}

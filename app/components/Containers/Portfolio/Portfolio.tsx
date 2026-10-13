@@ -63,7 +63,7 @@ const Portfolio = () => {
   return (
     <Section id="work" title="Selected work" meta="solo, end to end">
       {projects.map(({ name, href, linkLabel, details, body }) => (
-        <div key={name} className={styles.work} data-snap data-rhythm>
+        <div key={name} className={styles.work}>
           <div className={styles.id}>
             <h3 className={styles.name}>{name}</h3>
             {href ? (

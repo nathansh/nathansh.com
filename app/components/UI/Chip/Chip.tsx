@@ -10,12 +10,15 @@ type ChipProps = {
   lead?: boolean;
 };
 
-// A list item, so it sits in a <ul>. One line high: 28px, a half tile.
+// A list item in a <ul>. The item is a 28px cell, so a row of chips, wrapped or not, is
+// always a whole number of lines tall; the visible chip is 24px inside it.
 const Chip = ({ name, icon: Icon, lead }: ChipProps) => {
   return (
-    <li className={clsx(styles.chip, { [styles.lead]: lead })}>
-      <Icon className={styles.icon} aria-hidden="true" />
-      {name}
+    <li className={styles.cell}>
+      <span className={clsx(styles.chip, { [styles.lead]: lead })}>
+        <Icon className={styles.icon} aria-hidden="true" />
+        {name}
+      </span>
     </li>
   );
 };

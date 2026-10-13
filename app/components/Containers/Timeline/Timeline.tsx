@@ -9,7 +9,7 @@ const Timeline = () => {
     <Section id="timeline" title="Timeline" meta="html to agents">
       <ul className={styles.timeline}>
         {timeline.map(({ era, title, body, tech }, index) => (
-          <li key={era} className={styles.entry} data-snap>
+          <li key={era} className={styles.entry}>
             <div className={styles.top}>
               <p className={styles.era}>{era}</p>
               <h3 className={styles.title}>{title}</h3>

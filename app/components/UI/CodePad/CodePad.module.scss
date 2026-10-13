@@ -3,6 +3,7 @@
 // The bottom rule is an inset shadow, not a border, so the panel's height stays a
 // whole number of tiles.
 .panel {
+  @include variables.snap(min-height, max-content);
   display: flex;
   flex-direction: column;
   min-width: 0;

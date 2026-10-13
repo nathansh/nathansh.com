@@ -1,11 +1,19 @@
 @use '@/style/variables';
 
-// border 1 + padding 5 + line 16 + padding 5 + border 1 = 28px
+// One line of the 28px rhythm. The 5px on the right is the gap to the next chip.
+.cell {
+  display: flex;
+  align-items: center;
+  height: var(--line);
+  padding-right: 5px;
+}
+
+// border 1 + padding 3 + line 16 + padding 3 + border 1 = 24px, centred in the cell
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 8px;
+  padding: 3px 8px;
   border: 1px solid var(--rule-lit);
   font-family: var(--mono);
   font-size: 11.5px;

@@ -10,7 +10,8 @@
   & {
     align-content: center;
     align-items: center;
-    padding-block: 12px;
+    // a row of chips is 28px per line, so 14px above and below is a whole number of lines
+    padding-block: 14px;
   }
 }
 
@@ -26,7 +27,6 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
   min-width: 0;
 }
 

@@ -12,8 +12,8 @@ type SectionProps = {
 
 const Section = ({ id, title, meta, className, children }: SectionProps) => {
   return (
-    <section id={id} className={clsx(styles.section, className)} data-snap>
-      <div className={styles.head} data-snap>
+    <section id={id} className={clsx(styles.section, className)}>
+      <div className={styles.head}>
         <h2 className={styles.title}>{title}</h2>
         {meta && <span className={styles.meta}>{meta}</span>}
       </div>

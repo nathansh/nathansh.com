@@ -4,18 +4,20 @@
   @include variables.table;
 }
 
-// Each entry is whole tiles. Inside it:
+// Each entry is a whole number of 28px lines. Inside it:
 //   top     a 56px first row holding the date and the title, both bottom-aligned so
 //           their baselines sit together on the drawn grid line at y = 55 (the same
 //           place in every entry, however long the text), then the description on the
 //           lines below
 //   tech    the chips, a fixed gap under the description whatever its length
-// The entry rounds up to whole tiles, so any spare height falls below the chips. The
-// bottom rule is an inset shadow, so the height is exactly the rounded size.
+// Every part is a multiple of 28px (the title row 56, the text lines, the chip lines,
+// the 28px under them), so the entry is a whole number of lines tall without any
+// rounding. The bottom rule is an inset shadow, so it adds no height.
 .entry {
   @include variables.hoverable;
   position: relative;
   box-shadow: inset 0 -1px 0 var(--rule-lit);
+  @include variables.snap;
 
   &:last-child {
     background: var(--raised);
@@ -91,9 +93,10 @@
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: 0 6px;
-  padding-top: 16px;
-  padding-bottom: 12px;
+  // Chips are 28px cells that carry their own spacing. The text above leaves a little air
+  // already, and 28px below balances the 35px or so above the title.
+  padding-top: 14px;
+  padding-bottom: 14px;
 
   @include variables.row-up {
     padding-left: 223px;

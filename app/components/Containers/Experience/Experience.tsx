@@ -15,7 +15,7 @@ const leftover = (count: number, columns: number) =>
 const Experience = () => {
   return (
     <Section id="track" title="Where I’ve worked" meta="saas · agency">
-      <div className={styles.now} data-snap data-rhythm>
+      <div className={styles.now}>
         <p className={styles.nowLabel}>Now</p>
         <p className={styles.nowBody}>
           <b>Frontend Engineer at reteach, Berlin.</b> Vue 3 and TypeScript

@@ -1,8 +1,8 @@
 @use 'sass:math';
 
 // Everything in the layout sits on one 56px tile. The page background is a hairline
-// grid of that tile, and the script in Layout/GridSnap rounds every ruled band up to a
-// whole number of tiles so rules land on grid lines.
+// grid of that tile (with a fainter line every half tile). Widths are whole tiles and
+// every height is a multiple of 28px, so rules land on grid lines with no script.
 $tile: 56px;
 
 // Breakpoints (media queries cannot read custom properties)
@@ -107,15 +107,25 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
   }
 }
 
+// Round a band's height up to a whole tile, in CSS. Every height on the page is already a
+// multiple of 28px (28px lines, 28px chip cells, 28px padding), so this adds nothing or
+// one more 28px line, at the bottom. calc-size() is in Chromium (129+) only for now;
+// elsewhere the band keeps its natural height, a multiple of 28px, and its rule lands
+// half a tile off a drawn line at worst. The Sass round() is bypassed by interpolation.
+// Use `height` for a block that sizes to its content, and `min-height` with max-content
+// for one that may also be stretched by a grid or flex parent (so it can still grow).
+@mixin snap($property: height, $basis: auto) {
+  @supports (height: #{'calc-size(auto, round(up, size, 56px))'}) {
+    #{$property}: #{'calc-size(' + $basis + ', round(up, size, 56px))'};
+  }
+}
+
 // Table rows: side rules on the list, a bottom rule per row, label then value.
 // With the label column at 183px the value column starts on tile line 5.
 @mixin table {
   border-inline: 1px solid var(--rule-lit);
 }
 
-// Text hangs from the top of the row. GridSnap sets padding-top (and --pt) on
-// [data-rhythm] rows in whole half-tiles, centring the block as near as the baseline
-// grid allows.
 // Subtle hover for a row or box. A gradient layer, not a background colour, so it adds to
 // the surface behind it instead of replacing it. Mouse only.
 @mixin hoverable {
@@ -132,8 +142,11 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
   grid-template-columns: 1fr;
   align-content: start;
   gap: 0 20px;
-  padding: 0 20px;
-  border-bottom: 1px solid var(--rule-lit);
+  // 28px above and below the text, so a row is a whole number of lines tall and its
+  // text is centred in it. The rule is drawn inside the box, so it adds no height.
+  padding: 28px 20px;
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
+  @include snap;
 
   @include row-up {
     grid-template-columns: var(--label-col) 1fr;
@@ -146,11 +159,12 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
     color-scheme: dark;
 
     --tile: #{$tile};
+    --line: 28px;
     --label-col: 183px;
 
-    --ink-900: #010101;
-    --ink-800: #060606;
-    --ink-700: #0b0b0b;
+    --ink-900: #040404;
+    --ink-800: #090909;
+    --ink-700: #0e0e0e;
     // Raised surfaces (the Now blocks, contact boxes): the same dark, but glass, so the
     // page grid shows through them like the shell
     --raised: color-mix(in srgb, var(--ink-700) 55%, transparent);

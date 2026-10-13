@@ -19,16 +19,16 @@ const GridSpotlight = () => {
     if (!canHover.matches || reduceMotion.matches) return;
 
     let frame = 0;
-    let x = 0;
-    let y = 0;
+    let clientX = 0;
+    let clientY = 0;
 
-    // The grid scrolls with the page but this overlay is fixed, so the scroll offset
-    // shifts its lines to stay on the page's
+    // The layer scrolls with the page, so the only thing a script has to supply is where
+    // the pointer is in the document: its position in the window plus the scroll offset.
+    // Scrolling moves the document under a still pointer, so scroll repaints too.
     const paint = () => {
       frame = 0;
-      el.style.setProperty('--mx', `${x}px`);
-      el.style.setProperty('--my', `${y}px`);
-      el.style.setProperty('--sy', `${window.scrollY}px`);
+      el.style.setProperty('--mx', `${clientX + window.scrollX}px`);
+      el.style.setProperty('--my', `${clientY + window.scrollY}px`);
     };
 
     const queue = () => {
@@ -37,8 +37,8 @@ const GridSpotlight = () => {
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
-      x = event.clientX;
-      y = event.clientY;
+      clientX = event.clientX;
+      clientY = event.clientY;
       el.dataset.on = 'true';
       queue();
     };
