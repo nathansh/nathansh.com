@@ -12,10 +12,9 @@
   line-height: 16px;
   color: var(--fg-mid);
   white-space: nowrap;
-  // Glass: a faint fill and a little blur, so the chip keeps its own surface on top of a
-  // hovered row (or any tint behind it) instead of dissolving into it
+  // A faint fill, no blur (dozens of blurred layers are costly), so the chip keeps its own
+  // surface on top of a hovered row instead of dissolving into it
   background: color-mix(in srgb, var(--fg) 4%, transparent);
-  backdrop-filter: blur(6px);
 }
 
 .icon {
