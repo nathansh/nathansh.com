@@ -54,7 +54,7 @@ export const toolGroups: ToolGroup[] = [
       { name: 'Cursor', icon: SiCursor },
       { name: 'MCP', icon: SiModelcontextprotocol },
       { name: 'AI SDK', icon: LuSparkles },
-      { name: 'Spec-driven workflows', icon: LuFileText },
+      { name: 'Spec-driven', icon: LuFileText },
     ],
   },
   {
