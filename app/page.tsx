@@ -1,6 +1,7 @@
 import GradientDefs from '@/components/UI/GradientDefs';
 import Shell from '@/components/Layout/Shell';
 import GridSnap from '@/components/Layout/GridSnap';
+import GridSpotlight from '@/components/Layout/GridSpotlight';
 import TopBar from '@/components/Containers/TopBar';
 import Hero from '@/components/Containers/Hero';
 import Delivery from '@/components/Containers/Delivery';
@@ -29,6 +30,7 @@ const Home = () => {
         <Footer />
       </Shell>
       <GridSnap />
+      <GridSpotlight />
     </>
   );
 };

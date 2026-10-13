@@ -1,0 +1,26 @@
+// Same tile, same offsets as the body grid in style/app.scss, so the lit lines sit
+// exactly on the dim ones. Vertical lines pink, horizontal lines violet.
+.spot {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background-image:
+    linear-gradient(90deg, rgba(255, 45, 149, 0.32) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(139, 92, 246, 0.32) 1px, transparent 1px);
+  background-size: var(--tile) var(--tile);
+  background-position:
+    var(--gx, 0px) calc(var(--sy, 0px) * -1),
+    0 calc(var(--sy, 0px) * -1);
+  mask-image: radial-gradient(
+    circle 260px at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    transparent 100%
+  );
+
+  &[data-on='true'] {
+    opacity: 1;
+  }
+}

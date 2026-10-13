@@ -1,3 +1,4 @@
+import CodeLines from './CodeLines';
 import styles from './CodePad.module.scss';
 
 // One pass, one regex: each alternative is a token class. Anything unmatched (names,
@@ -60,21 +61,7 @@ const CodePad = ({
         <span>{status}</span>
       </div>
 
-      <div className={styles.code}>
-        {lines.map((line, i) => (
-          <div key={i} className={styles.line}>
-            <span className={styles.lineNumber} aria-hidden="true">
-              {i + 1}
-            </span>
-            <span>
-              {highlight(line)}
-              {i + 1 === caretLine && (
-                <span className={styles.caret} aria-hidden="true" />
-              )}
-            </span>
-          </div>
-        ))}
-      </div>
+      <CodeLines lines={lines.map(highlight)} caretLine={caretLine} />
 
       <div className={styles.foot}>
         <span>ts · {lines.length} lines</span>
