@@ -19,9 +19,8 @@ const Experience = () => {
         <p className={styles.nowLabel}>Now</p>
         <p className={styles.nowBody}>
           <b>Frontend Engineer at reteach, Berlin.</b> Vue 3 and TypeScript
-          across the admin and academy, the shared component library in
-          Storybook, multi-language courses and AI course generation. I use
-          agents daily.
+          across the admin and academy products, the shared Storybook component
+          library, multi-language courses and AI course generation.
         </p>
       </div>
 

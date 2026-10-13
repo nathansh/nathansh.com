@@ -23,8 +23,8 @@ const Hero = () => {
         </h1>
         <p className={styles.lede}>
           Frontend engineer in Berlin. I build product UI and design systems in{' '}
-          <b>TypeScript, React and Vue</b>. Agentic engineering is how: I set
-          the direction, the agents do the typing, and the result is mine.
+          <b>TypeScript, React and Vue</b>, and I work with coding agents: I set
+          the direction, they do the typing, and the result is mine.
         </p>
         <ContactMethods variant="buttons" />
         <dl className={styles.meta}>

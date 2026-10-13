@@ -16,7 +16,7 @@ const plexSans = IBM_Plex_Sans({
 });
 
 const description =
-  'Senior frontend engineer in Berlin. Product UI and design systems in TypeScript, React and Vue, built with coding agents.';
+  'Senior frontend engineer in Berlin. Product UI and design systems in TypeScript, React and Vue, working with coding agents.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nathansh.com'),

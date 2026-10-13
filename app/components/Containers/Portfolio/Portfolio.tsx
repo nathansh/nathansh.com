@@ -39,8 +39,8 @@ const Portfolio = () => {
             symbolism behind each flag.
           </p>
           <p>
-            Home screen widgets and a quiz make it fun to use. I wrote all of
-            the content,{' '}
+            Home screen widgets and a quiz make it playful. I wrote all of the
+            content,{' '}
             <b>
               designed and built the marketing site, and ran the TikTok launch.
             </b>

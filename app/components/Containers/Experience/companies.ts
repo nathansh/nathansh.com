@@ -13,23 +13,29 @@ export const companyGroups: CompanyGroup[] = [
   {
     title: 'Product & SaaS',
     companies: [
-      { name: '1Password', note: 'extension and desktop · React' },
-      { name: 'GetYourGuide', note: 'marketplace · Berlin' },
-      { name: 'Highspot', note: 'React migration from Ember' },
-      { name: 'Lightspeed Commerce', note: 'merchant features · Next.js' },
-      { name: 'Thinkific', note: 'staff engineer, design systems' },
-      { name: 'Aplos', note: 'nonprofit accounting' },
-      { name: 'MEC', note: 'ecommerce · led frontend' },
+      { name: '1Password', note: 'browser extension · desktop app' },
+      { name: 'GetYourGuide', note: 'travel marketplace · Berlin' },
+      { name: 'Highspot', note: 'sales enablement · Ember to React' },
+      {
+        name: 'Lightspeed Commerce',
+        note: 'commerce platform · merchant features',
+      },
+      { name: 'Thinkific', note: 'online courses · design systems' },
+      { name: 'Aplos', note: 'nonprofit accounting · donations' },
+      { name: 'MEC', note: 'outdoor retail · led frontend' },
       { name: 'reteach', note: 'learning platform · current' },
     ],
   },
   {
     title: 'Agency & studio',
     companies: [
-      { name: 'Carter Hales Design Lab', note: 'led a small web team' },
-      { name: 'Domain7', note: 'WordPress, Drupal, boilerplates' },
+      {
+        name: 'Carter Hales Design Lab',
+        note: 'design agency · led a small web team',
+      },
+      { name: 'Domain7', note: 'agency · WordPress, Drupal' },
       { name: 'LiFT Studios', note: 'interaction design agency' },
-      { name: 'Invoke', note: 'contract · digital agency' },
+      { name: 'Invoke', note: 'digital agency · contract' },
     ],
   },
 ];

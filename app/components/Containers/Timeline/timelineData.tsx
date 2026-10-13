@@ -38,7 +38,7 @@ export const timeline: TimelineEntry[] = [
     tech: [{ name: 'HTML', icon: SiHtml5 }],
   },
   {
-    era: 'Around 2000',
+    era: 'Early 2000s',
     title: 'Style and motion.',
     body: 'Adopted CSS for presentation. Built interactive sites in Flash and ActionScript, with Perl scripts on the server side.',
     // Simple Icons has no Flash or ActionScript mark, so those two use Lucide line icons
@@ -50,7 +50,7 @@ export const timeline: TimelineEntry[] = [
     ],
   },
   {
-    era: '2000 to 2012',
+    era: '2000–2012',
     title: 'Little Penguin Studio.',
     body: 'Freelance design and development, including WordPress sites that clients could manage themselves.',
     tech: [
@@ -60,7 +60,7 @@ export const timeline: TimelineEntry[] = [
     ],
   },
   {
-    era: '2012 to 2015',
+    era: '2012–2015',
     title: 'Agency.',
     body: 'Web Developer at Domain7, Vancouver. WordPress and Drupal themes, shared boilerplates, code review and onboarding.',
     tech: [
@@ -72,14 +72,14 @@ export const timeline: TimelineEntry[] = [
   {
     era: 'Mid 2010s',
     title: 'Decoupled frontends.',
-    body: 'Moved WordPress from site engine to headless data source behind decoupled frontends, starting with Angular.',
+    body: 'Used WordPress as a headless data source for separate frontends, starting with Angular.',
     tech: [
       { name: 'WordPress', icon: SiWordpress },
       { name: 'Angular', icon: SiAngular },
     ],
   },
   {
-    era: '2015 to 2019',
+    era: '2015–2019',
     title: 'Leading frontend.',
     body: 'Moved to React. At Carter Hales, built the API behind several sites; at MEC, led frontend on an API-driven app.',
     tech: [
@@ -88,7 +88,7 @@ export const timeline: TimelineEntry[] = [
     ],
   },
   {
-    era: '2019 to 2022',
+    era: '2019–2022',
     title: 'Design systems.',
     body: 'Staff Engineer at Thinkific. Primary engineer on the Storybook and React design system used across multiple apps.',
     tech: [
