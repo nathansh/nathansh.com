@@ -34,8 +34,8 @@ export const companyGroups: CompanyGroup[] = [
         note: 'design agency · led a small web team',
       },
       { name: 'Domain7', note: 'agency · WordPress, Drupal' },
-      { name: 'LiFT Studios', note: 'interaction design agency' },
-      { name: 'Invoke', note: 'digital agency · contract' },
+      { name: 'LiFT Studios', note: 'interaction design · Drupal, jQuery' },
+      { name: 'Invoke', note: 'digital agency · Vue, contract' },
     ],
   },
 ];

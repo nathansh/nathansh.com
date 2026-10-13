@@ -6,17 +6,22 @@ import {
   SiDrupal,
   SiGit,
   SiGraphql,
+  SiGrunt,
   SiHtml5,
+  SiJasmine,
   SiJavascript,
+  SiJquery,
   SiNextdotjs,
   SiNodedotjs,
   SiPerl,
   SiPhp,
   SiReact,
   SiRedux,
+  SiRubyonrails,
   SiSass,
   SiStorybook,
   SiTypescript,
+  SiVuedotjs,
   SiWordpress,
 } from 'react-icons/si';
 import { LuBraces, LuMousePointer2, LuPlug, LuZap } from 'react-icons/lu';
@@ -55,24 +60,27 @@ export const timeline: TimelineEntry[] = [
     body: 'Freelance design and development, including WordPress sites that clients could manage themselves.',
     tech: [
       { name: 'JavaScript', icon: SiJavascript },
+      { name: 'jQuery', icon: SiJquery },
       { name: 'PHP', icon: SiPhp },
       { name: 'WordPress', icon: SiWordpress },
     ],
   },
   {
     era: '2012–2015',
-    title: 'Agency.',
-    body: 'Web Developer at Domain7, Vancouver. WordPress and Drupal themes, shared boilerplates, code review and onboarding.',
+    title: 'Pattern libraries.',
+    body: 'At Domain7, built WordPress and Drupal themes and Librarian, an open-source PHP tool for SCSS pattern libraries.',
     tech: [
       { name: 'WordPress', icon: SiWordpress },
       { name: 'Drupal', icon: SiDrupal },
+      { name: 'jQuery', icon: SiJquery },
       { name: 'Sass', icon: SiSass },
+      { name: 'Grunt', icon: SiGrunt },
     ],
   },
   {
     era: 'Mid 2010s',
     title: 'Decoupled frontends.',
-    body: 'Used WordPress as a headless data source for separate frontends, starting with Angular.',
+    body: 'Gave a WordCamp 2015 talk on the WP API and Angular, using WordPress as a data source for separate frontends.',
     tech: [
       { name: 'WordPress', icon: SiWordpress },
       { name: 'Angular', icon: SiAngular },
@@ -81,10 +89,12 @@ export const timeline: TimelineEntry[] = [
   {
     era: '2015–2019',
     title: 'Leading frontend.',
-    body: 'Moved to React. At Carter Hales, built the API behind several sites; at MEC, led frontend on an API-driven app.',
+    body: 'Moved to React. Built a WordPress API at Carter Hales, did contract Vue work at Invoke, then led frontend at MEC.',
     tech: [
       { name: 'React', icon: SiReact },
       { name: 'Redux', icon: SiRedux },
+      { name: 'Vue', icon: SiVuedotjs },
+      { name: 'Jasmine', icon: SiJasmine },
     ],
   },
   {
@@ -95,6 +105,7 @@ export const timeline: TimelineEntry[] = [
       { name: 'Storybook', icon: SiStorybook },
       { name: 'React', icon: SiReact },
       { name: 'GraphQL', icon: SiGraphql },
+      { name: 'Ruby on Rails', icon: SiRubyonrails },
     ],
   },
   {
