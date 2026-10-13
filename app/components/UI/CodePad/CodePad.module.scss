@@ -55,11 +55,17 @@
   box-shadow: inset 0 -1px 0 var(--rule-lit);
 }
 
+// One line is exactly one 28px row of the grid (two to a tile), so the hover highlight is
+// the row itself and sits on the grid. The text is centred in the row, not shifted onto a
+// baseline: no baseline-shift offset here, because that would move the highlight too.
 .line {
-  @include variables.type(12.5px);
   display: grid;
   grid-template-columns: 1.9rem 1fr;
+  align-items: center;
   gap: 0.7rem;
+  height: 28px;
+  font-size: 12.5px;
+  line-height: 28px;
   white-space: pre;
 }
 

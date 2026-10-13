@@ -10,9 +10,14 @@ const CELL = 1.8;
 
 // Draws the photo as dark dots whose size follows its shadows, over the gradient that
 // sits behind the canvas, so light areas let the colour through and dark ones fill in.
-const drawHalftone = (canvas: HTMLCanvasElement, photo: HTMLImageElement) => {
+// Returns false when it could not draw (not laid out yet, or the photo has no pixels), so
+// the caller never swaps the photo out for an empty canvas.
+const drawHalftone = (
+  canvas: HTMLCanvasElement,
+  photo: HTMLImageElement,
+): boolean => {
   const size = canvas.clientWidth;
-  if (!size || !photo.naturalWidth) return;
+  if (!size || !photo.complete || !photo.naturalWidth) return false;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   const px = Math.round(size * dpr);
@@ -25,7 +30,7 @@ const drawHalftone = (canvas: HTMLCanvasElement, photo: HTMLImageElement) => {
   probe.height = px;
   const pctx = probe.getContext('2d', { willReadFrequently: true });
   const ctx = canvas.getContext('2d');
-  if (!pctx || !ctx) return;
+  if (!pctx || !ctx) return false;
 
   const crop = Math.min(photo.naturalWidth, photo.naturalHeight) * 0.9;
   const sx = (photo.naturalWidth - crop) / 2;
@@ -81,6 +86,8 @@ const drawHalftone = (canvas: HTMLCanvasElement, photo: HTMLImageElement) => {
       ctx.fill();
     }
   }
+
+  return true;
 };
 
 // An updated take on the old avatar: a duotone halftone of the photo on a gradient, with a
@@ -96,13 +103,38 @@ const Avatar = () => {
     const canvas = canvasRef.current;
     const photo = photoRef.current;
     if (!canvas || !photo) return;
-    drawHalftone(canvas, photo);
-    ref.current?.setAttribute('data-ready', 'true');
+    if (drawHalftone(canvas, photo)) {
+      ref.current?.setAttribute('data-ready', 'true');
+    } else {
+      // keep (or bring back) the plain photo rather than an empty canvas
+      ref.current?.removeAttribute('data-ready');
+    }
   }, []);
 
+  // Draw once there is a layout and a decoded photo, and again whenever the frame changes
+  // size (the breakpoint change, browser zoom, another display's pixel density). Done
+  // from here as well as from the image's load event, because the photo can finish loading
+  // before React has attached that handler.
   useEffect(() => {
-    // The photo may already be decoded by the time this runs
-    if (photoRef.current?.complete) paintDots();
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let frame = 0;
+    const redraw = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(paintDots);
+    };
+
+    redraw();
+    const observer = new ResizeObserver(redraw);
+    observer.observe(canvas);
+    window.addEventListener('resize', redraw);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('resize', redraw);
+    };
   }, [paintDots]);
 
   useEffect(() => {
