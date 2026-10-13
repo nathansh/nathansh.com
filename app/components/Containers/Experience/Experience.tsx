@@ -3,18 +3,24 @@ import Section from '@/components/Layout/Section';
 import styles from './Experience.module.scss';
 import { companyGroups } from './companies';
 
+// Columns of the desktop table: three while the shell is fluid, four once it is full
+// width and the columns are exactly five tiles each
 const COLUMNS = 3;
+const COLUMNS_WIDE = 4;
+
+const leftover = (count: number, columns: number) =>
+  ((columns - (count % columns)) % columns) + 1;
 
 const Experience = () => {
   return (
-    <Section id="track" title="Track record" meta="saas · agency · in-house">
+    <Section id="track" title="Where I’ve worked" meta="saas · agency">
       <div className={styles.now} data-snap data-rhythm>
         <p className={styles.nowLabel}>Now</p>
         <p className={styles.nowBody}>
           <b>Frontend Engineer at reteach, Berlin.</b> Vue 3 and TypeScript
-          across the admin and academy surfaces, the shared component library in
-          Storybook, multi-language courses and AI course generation. Agentic
-          delivery inside a team that ships.
+          across the admin and academy, the shared component library in
+          Storybook, multi-language courses and AI course generation. I use
+          agents daily.
         </p>
       </div>
 
@@ -22,7 +28,10 @@ const Experience = () => {
         {companyGroups.map(({ title, companies }) => {
           // On desktop the last cell stretches across the row's leftover columns, so the
           // rules close without empty boxes
-          const span = ((COLUMNS - (companies.length % COLUMNS)) % COLUMNS) + 1;
+          const spans = {
+            '--span': leftover(companies.length, COLUMNS),
+            '--span-wide': leftover(companies.length, COLUMNS_WIDE),
+          } as React.CSSProperties;
 
           return (
             <div key={title}>
@@ -32,11 +41,7 @@ const Experience = () => {
                   <li
                     key={name}
                     className={styles.cell}
-                    style={
-                      index === companies.length - 1
-                        ? ({ '--span': span } as React.CSSProperties)
-                        : undefined
-                    }
+                    style={index === companies.length - 1 ? spans : undefined}
                   >
                     <strong>{name}</strong>
                     <em>{note}</em>

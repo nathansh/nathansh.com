@@ -8,7 +8,7 @@ $tile: 56px;
 // Breakpoints (media queries cannot read custom properties)
 $bp-row: 720px; // label/value rows go two-column
 $bp-desktop: 940px; // hero splits, wider gutters
-$bp-shell: 1121px; // shell reaches full width, columns lock to grid lines
+$bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
 
 @mixin row-up {
   @media (min-width: $bp-row) {

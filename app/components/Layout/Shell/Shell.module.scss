@@ -1,10 +1,13 @@
 @use '@/style/variables';
 
-// 1121px = 20 tiles plus the 1px border on each edge, so the edges and the far rule
+// 1233px = 22 tiles plus the 1px border on each edge, so the edges and the far rule
 // both land on grid lines.
 .shell {
-  width: min(100%, 1121px);
+  width: min(100%, 1233px);
   margin-inline: auto;
-  background: color-mix(in srgb, var(--ink-900) 86%, transparent);
+  // Glass: the page grid and the cursor spotlight show through
+  position: relative;
+  z-index: 1;
+  background: color-mix(in srgb, var(--ink-900) 48%, transparent);
   border-inline: 1px solid var(--rule-lit);
 }

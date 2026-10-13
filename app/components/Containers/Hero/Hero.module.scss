@@ -5,15 +5,20 @@
 .hero {
   display: grid;
   grid-template-columns: 1fr;
+  // Stacked, the rows keep their own heights and the extra from rounding the hero up to
+  // whole tiles collects at the bottom. Stretching would split it between both rows and
+  // push their rules off the grid.
+  align-content: start;
   box-shadow: inset 0 -1px 0 var(--rule-lit);
 
   @include variables.desktop {
     grid-template-columns: 1fr 1fr;
+    align-content: stretch;
   }
 
-  // Shell inner width is 1119: 559 + 560 puts the panel's left border on tile line 10
+  // Shell inner width is 1231: 615 + 616 puts the panel's left border on tile line 11
   @include variables.shell-full {
-    grid-template-columns: 559px 1fr;
+    grid-template-columns: 615px 1fr;
   }
 }
 

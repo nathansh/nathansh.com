@@ -59,6 +59,12 @@
   @include variables.desktop {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  // The list is 1121px wide here (20 tiles and a rule), so four columns of 280px put
+  // every divider on a grid line. The last column takes the extra pixel.
+  @include variables.shell-full {
+    grid-template-columns: repeat(3, 280px) 1fr;
+  }
 }
 
 .cell {
@@ -98,5 +104,9 @@
 .cell:last-child {
   @include variables.desktop {
     grid-column: span var(--span, 1);
+  }
+
+  @include variables.shell-full {
+    grid-column: span var(--span-wide, 1);
   }
 }

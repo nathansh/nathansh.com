@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 
 const TILE = 56;
 const HALF = TILE / 2;
-const SHELL_WIDTH = 1121;
+const SHELL_WIDTH = 1233;
 
 // Three jobs, all so the content lines up with the background grid:
 // 1. Put the first vertical grid line exactly on the shell's left edge (--gx).
