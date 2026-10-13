@@ -156,7 +156,7 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
     --raised: color-mix(in srgb, var(--ink-700) 55%, transparent);
     // The tint a row or box takes on hover: a wash of the text colour over whatever is
     // behind it, so it works on glass and on the raised surfaces alike
-    --hover: color-mix(in srgb, var(--fg) 3%, transparent);
+    --hover: color-mix(in srgb, var(--fg) 4%, transparent);
     --rule: #181818;
     --rule-lit: #262626;
     --fg: #ececec;
