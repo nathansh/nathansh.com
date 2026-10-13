@@ -8,11 +8,10 @@ import styles from './Contact.module.scss';
 
 const Contact = () => {
   return (
-    <Section id="contact" title="Contact" meta="open to the right conversation">
+    <Section id="contact" title="Contact" meta="get in touch">
       <p className={styles.copy}>
-        Looking for an engineer who can own a product surface end to end and run
-        agentic delivery so the whole team ships faster? That is the job I want.
-        Write and tell me what you are building.
+        Always happy to talk about frontend, design systems or building with
+        agents. Email is the best way to reach me.
       </p>
 
       <p className={styles.address}>

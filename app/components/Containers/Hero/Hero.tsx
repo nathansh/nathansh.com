@@ -8,7 +8,7 @@ const meta = [
   ['name', 'Nathan Shubert-Harbison'],
   ['based', 'Berlin, originally from Canada'],
   ['now', 'Frontend Engineer at reteach'],
-  ['mode', 'senior depth × agentic delivery'],
+  ['focus', 'product UI, design systems'],
 ];
 
 const Hero = () => {
@@ -22,10 +22,9 @@ const Hero = () => {
           product engineer.
         </h1>
         <p className={styles.lede}>
-          Building for the web since the late nineties.{' '}
-          <b>Frontend architecture and design systems</b> are the depth. Agents,
-          MCP and spec-first delivery are how I ship it faster. I own the
-          surface and the outcome.
+          Frontend engineer in Berlin. I build product UI and design systems in{' '}
+          <b>TypeScript, React and Vue</b>. Agentic engineering is how: I set
+          the direction, the agents do the typing, and the result is mine.
         </p>
         <ContactMethods variant="buttons" />
         <dl className={styles.meta}>
@@ -41,9 +40,9 @@ const Hero = () => {
       <CodePad
         code={profileObject}
         filename="nathansh.profile.ts"
-        status="agent · ready"
-        caretLine={27}
-        footer="reviewed by a human"
+        status="main · up to date"
+        caretLine={24}
+        footer="human + agent"
       />
     </div>
   );

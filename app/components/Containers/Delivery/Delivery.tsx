@@ -8,12 +8,12 @@ const steps = [
     label: 'Spec',
     body: (
       <>
-        The decision gets written down before anything is built:{' '}
+        Before any code, I write down{' '}
         <b>
-          what the user sees, which files it touches, what is out of scope, how
-          to QA it.
+          what the user sees, which files change, what is out of scope and how
+          to test it.
         </b>{' '}
-        Agents draft it, I own it. A thin ticket is the expensive one.
+        Agents help draft it. I make the calls.
       </>
     ),
   },
@@ -22,9 +22,9 @@ const steps = [
     label: 'Build',
     body: (
       <>
-        The agent builds against that spec, with tests alongside it.{' '}
-        <b>Every diff is read before it leaves my machine.</b> Generated output
-        is not a deliverable until a human has judged it.
+        The agent writes the code and the tests against that spec.{' '}
+        <b>My job here is steering, not typing:</b> keeping it on course and
+        judging the result.
       </>
     ),
   },
@@ -33,26 +33,19 @@ const steps = [
     label: 'Review',
     body: (
       <>
-        PRs sized for a person to actually review:{' '}
-        <b>
-          summary and QA steps up top, spec and test files named so reviewers
-          know what to skim.
-        </b>{' '}
-        Shipping faster only counts if the team can still say yes with
-        confidence.
+        Pull requests small enough to review properly, with{' '}
+        <b>a summary, QA steps and the spec and tests called out.</b> Moving
+        faster only counts if the team can still approve with confidence.
       </>
     ),
   },
   {
     n: '04',
-    label: 'System',
+    label: 'Fix at the source',
     body: (
       <>
-        Fixes land at the root, in the design system and the component library,
-        not patched per screen.{' '}
-        <b>
-          Same ownership as the last twenty-five years, a much shorter loop.
-        </b>
+        When something is wrong, I fix it in the design system or component
+        library, <b>not screen by screen.</b>
       </>
     ),
   },
@@ -60,7 +53,7 @@ const steps = [
 
 const Delivery = () => {
   return (
-    <Section id="ship" title="How I ship" meta="the loop, not the buzzword">
+    <Section id="ship" title="How I work" meta="with agents">
       <ul className={styles.steps}>
         {steps.map(({ n, label, body }) => (
           <li key={n} className={styles.step} data-snap data-rhythm>

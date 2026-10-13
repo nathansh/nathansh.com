@@ -6,16 +6,16 @@ import { timeline } from './timelineData';
 
 const Timeline = () => {
   return (
-    <Section id="timeline" title="Timeline" meta="html 3.2 to agents">
+    <Section id="timeline" title="Timeline" meta="html to agents">
       <ul className={styles.timeline}>
         {timeline.map(({ era, title, body, tech }, index) => (
           <li key={era} className={styles.entry} data-snap>
-            <div className={styles.top} data-snap>
+            <div className={styles.top}>
               <p className={styles.era}>{era}</p>
               <h3 className={styles.title}>{title}</h3>
               <p className={styles.body}>{body}</p>
             </div>
-            <ul className={styles.tech} data-snap>
+            <ul className={styles.tech}>
               {tech.map(({ name, icon }) => (
                 <Chip
                   key={name}

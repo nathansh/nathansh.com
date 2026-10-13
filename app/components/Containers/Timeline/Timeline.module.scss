@@ -4,13 +4,14 @@
   @include variables.table;
 }
 
-// Each entry is whole tiles, in two units:
+// Each entry is whole tiles. Inside it:
 //   top     a 56px first row holding the date and the title, both bottom-aligned so
 //           their baselines sit together on the drawn grid line at y = 55 (the same
 //           place in every entry, however long the text), then the description on the
-//           lines below. The unit rounds up to whole tiles.
-//   tech    the chips, top-aligned so they hang from the unit's bottom line
-// The entry's bottom rule is an inset shadow, so its height is exactly the two units.
+//           lines below
+//   tech    the chips, a fixed gap under the description whatever its length
+// The entry rounds up to whole tiles, so any spare height falls below the chips. The
+// bottom rule is an inset shadow, so the height is exactly the rounded size.
 .entry {
   position: relative;
   box-shadow: inset 0 -1px 0 var(--rule-lit);
@@ -90,7 +91,8 @@
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 0 6px;
-  padding-top: 10px;
+  padding-top: 16px;
+  padding-bottom: 12px;
 
   @include variables.row-up {
     padding-left: 223px;

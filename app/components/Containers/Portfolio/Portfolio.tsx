@@ -34,17 +34,15 @@ const Portfolio = () => {
 
         <div className={styles.body}>
           <p>
-            An iOS reference app for flags and vexillology:{' '}
-            <b>split-view world map and a searchable flag database</b>, with
-            detailed entries covering symbols and historical context.
+            An iOS reference app for flags:{' '}
+            <b>a world map and a searchable database</b>, with the history and
+            symbolism behind each flag.
           </p>
           <p>
-            Home screen widgets and a quiz mode make the reference playful. I
-            wrote the original content explaining flag meanings and design
-            elements, then{' '}
+            Home screen widgets and a quiz make it fun to use. I wrote all of
+            the content,{' '}
             <b>
-              designed and built the marketing site and ran the TikTok launch
-              campaign.
+              designed and built the marketing site, and ran the TikTok launch.
             </b>
           </p>
         </div>
