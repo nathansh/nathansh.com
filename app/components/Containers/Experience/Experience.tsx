@@ -5,6 +5,7 @@ import { companyGroups } from './companies';
 
 // Columns of the desktop table: three while the shell is fluid, four once it is full
 // width and the columns are exactly five tiles each
+const COLUMNS_NARROW = 2;
 const COLUMNS = 3;
 const COLUMNS_WIDE = 4;
 
@@ -29,6 +30,7 @@ const Experience = () => {
           // On desktop the last cell stretches across the row's leftover columns, so the
           // rules close without empty boxes
           const spans = {
+            '--span-narrow': leftover(companies.length, COLUMNS_NARROW),
             '--span': leftover(companies.length, COLUMNS),
             '--span-wide': leftover(companies.length, COLUMNS_WIDE),
           } as React.CSSProperties;

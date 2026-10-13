@@ -100,8 +100,13 @@
 }
 
 // Below desktop every list is even in two columns, or a single column on phones.
-// On desktop the last cell takes the leftover columns of its row.
+// From two columns up the last cell takes the leftover columns of its row, so an odd
+// count never leaves an empty slot.
 .cell:last-child {
+  @include variables.row-up {
+    grid-column: span var(--span-narrow, 1);
+  }
+
   @include variables.desktop {
     grid-column: span var(--span, 1);
   }
