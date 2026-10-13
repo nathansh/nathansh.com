@@ -50,3 +50,33 @@ export const SiClaudecode: IconType = (props) =>
       },
     ],
   })(props);
+
+// Drawn here, not taken from a set: there is no Flash mark in react-icons or Simple Icons.
+// It follows the Lucide line style the other stand-in icons use (24px box, 2px round
+// stroke, no fill), so it takes the chip colour and the gradient like them: a rounded
+// square holding the italic script "f" of the Flash logo.
+export const FlashIcon: IconType = (props) =>
+  GenIcon({
+    tag: 'svg',
+    attr: {
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: '2',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+    },
+    child: [
+      {
+        tag: 'rect',
+        attr: { x: '3', y: '3', width: '18', height: '18', rx: '4' },
+        child: [],
+      },
+      {
+        tag: 'path',
+        attr: { d: 'M15.2 7.3C13.3 6.4 11.5 7.3 11 9.3L9.5 16.7' },
+        child: [],
+      },
+      { tag: 'path', attr: { d: 'M8.9 12H14.6' }, child: [] },
+    ],
+  })(props);

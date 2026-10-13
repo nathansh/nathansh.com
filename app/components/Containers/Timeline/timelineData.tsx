@@ -23,9 +23,10 @@ import {
   SiVuedotjs,
   SiWordpress,
 } from 'react-icons/si';
-import { LuBraces, LuZap } from 'react-icons/lu';
+import { LuBraces } from 'react-icons/lu';
 
 import {
+  FlashIcon,
   SiClaudecode,
   SiCursor,
   SiModelcontextprotocol,
@@ -51,10 +52,11 @@ export const timeline: TimelineEntry[] = [
     era: 'Early 2000s',
     title: 'CSS and Flash',
     body: 'Adopted CSS for presentation. Built interactive sites in Flash and ActionScript, with Perl scripts on the server side.',
-    // Simple Icons has no Flash or ActionScript mark, so those two use Lucide line icons
+    // Flash has a drawn mark (UI/BrandIcons); Simple Icons has no ActionScript mark, so it
+    // uses a Lucide line icon
     tech: [
       { name: 'CSS', icon: SiCss3 },
-      { name: 'Flash', icon: LuZap },
+      { name: 'Flash', icon: FlashIcon },
       { name: 'ActionScript', icon: LuBraces },
       { name: 'Perl', icon: SiPerl },
     ],

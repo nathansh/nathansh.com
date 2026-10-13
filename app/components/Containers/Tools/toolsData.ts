@@ -19,7 +19,6 @@ import {
   LuTerminal,
   LuTestTube,
   LuTextCursorInput,
-  LuZap,
 } from 'react-icons/lu';
 import {
   SiAdobedreamweaver,
@@ -88,6 +87,7 @@ import {
 } from 'react-icons/si';
 
 import {
+  FlashIcon,
   SiClaudecode,
   SiCursor,
   SiModelcontextprotocol,
@@ -234,7 +234,7 @@ export const toolGroups: ToolGroup[] = [
       // tools and early web
       { name: 'Dreamweaver', icon: SiAdobedreamweaver },
       { name: 'SVN', icon: SiSubversion },
-      { name: 'Flash', icon: LuZap },
+      { name: 'Flash', icon: FlashIcon },
       { name: 'ActionScript', icon: LuBraces },
       { name: 'Perl', icon: SiPerl },
     ],

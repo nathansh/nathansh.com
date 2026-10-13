@@ -1,1 +1,6 @@
-export { SiClaudecode, SiCursor, SiModelcontextprotocol } from './BrandIcons';
+export {
+  FlashIcon,
+  SiClaudecode,
+  SiCursor,
+  SiModelcontextprotocol,
+} from './BrandIcons';
