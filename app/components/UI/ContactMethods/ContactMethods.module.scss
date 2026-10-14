@@ -4,16 +4,20 @@
   display: flex;
   flex-wrap: wrap;
   align-content: center;
-  // Each button is 48px tall with 4px above and below, so a row is 56px and a wrapped
-  // row is another 56px: the spacing between rows is part of the rhythm
-  gap: 0 8px;
+  // Each button is a tile row: 57px tall with a -1px top margin puts its top and bottom
+  // borders on grid lines and leaves the row exactly 56px, so a wrapped row is another
+  // tile. The 27px gap lands the next button on a half-tile line (width 56n + 1 plus 27
+  // is 56(n + 1) + 28), and the one after on a tile line again.
+  gap: 0 27px;
   margin-top: 28px;
 
   .item {
+    flex: none;
+    justify-content: center;
     font-family: var(--mono);
     font-size: 12px;
-    height: 48px;
-    margin-block: 4px;
+    height: 57px;
+    margin-top: -1px;
     padding: 0 0.9rem;
     border: 1px solid var(--rule-lit);
     color: var(--fg-mid);
@@ -21,6 +25,14 @@
       color 0.15s,
       border-color 0.15s,
       background 0.15s;
+
+    // As wide as its content, rounded up to whole tiles, plus the border pixel, so the left
+    // and right borders sit on grid lines too. calc-size() is Chromium only for now (as
+    // with snap()); elsewhere the button keeps its content width. The Sass round() is
+    // bypassed by interpolation.
+    @supports (width: #{'calc-size(max-content, round(up, size, 56px))'}) {
+      width: #{'calc-size(max-content, round(up, size - 1px, 56px) + 1px)'};
+    }
 
     &:hover {
       color: var(--fg);
