@@ -37,6 +37,16 @@ const GridSpotlight = () => {
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
+      // Boxes that light their edge near the pointer (the chips) get the pointer's position
+      // inside themselves, for their gradient border to follow
+      if (event.target instanceof Element) {
+        const edge = event.target.closest<HTMLElement>('[data-edge]');
+        if (edge) {
+          const box = edge.getBoundingClientRect();
+          edge.style.setProperty('--ex', `${event.clientX - box.left}px`);
+          edge.style.setProperty('--ey', `${event.clientY - box.top}px`);
+        }
+      }
       clientX = event.clientX;
       clientY = event.clientY;
       el.dataset.on = 'true';

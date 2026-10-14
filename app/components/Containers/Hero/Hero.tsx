@@ -1,6 +1,7 @@
 import Avatar from '@/components/UI/Avatar';
 import CodePad from '@/components/UI/CodePad';
 import ContactMethods from '@/components/UI/ContactMethods';
+import Contributors from '@/components/UI/Contributors';
 
 import styles from './Hero.module.scss';
 import profileObject from './profileObject';
@@ -41,9 +42,9 @@ const Hero = () => {
       <CodePad
         code={profileObject}
         filename="nathansh.profile.ts"
-        status="main · up to date"
+        branch="main"
         caretLine={24}
-        footer="human + agent"
+        footer={<Contributors />}
       />
     </div>
   );

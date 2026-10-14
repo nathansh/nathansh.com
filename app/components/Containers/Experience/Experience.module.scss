@@ -73,6 +73,9 @@
 
 .cell {
   @include variables.hoverable;
+  // the lit edge lies on this cell's own left and bottom rules and on the neighbours' (above
+  // and right), so a cell lights as a whole box
+  @include variables.edge-glow(150px, -1px -1px 0 0);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -182,6 +185,7 @@
 // Leadership rows: the same row, label and body treatment as the process section
 .leadershipRow {
   @include variables.row;
+  @include variables.row-accent;
 }
 
 .leadershipLabel {

@@ -136,6 +136,77 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
   }
 }
 
+// The lit edge: a 1px ring painted over a box's border, filled with the page gradient in a
+// circle around the pointer, so the edge glows where the mouse is and fades away from it.
+// The box needs data-edge, which makes GridSpotlight set --ex and --ey (the pointer's
+// position inside it). $inset moves the ring: -1px lays it over the box's own border.
+// Mouse only.
+@mixin edge-glow($radius: 64px, $inset: -1px) {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: $inset;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    background: radial-gradient(
+      $radius circle at var(--ex, 50%) var(--ey, 50%),
+      #ff2d95 0%,
+      #b23cf0 40%,
+      #4f5bff 70%,
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    // above its neighbours, so the ring's outer pixel is not covered by the next box
+    &:hover {
+      z-index: 1;
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+// The glowing edge from the current-role cell, on hover: a 2px gradient bar down the row's
+// left edge with a soft pink glow, over the table's left rule. For the full-width rows
+// (process, timeline, work, leadership, stack).
+@mixin row-accent {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 2px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    background: linear-gradient(to bottom, #ff2d95, #b23cf0 55%, #4f5bff);
+    box-shadow: 0 0 14px 1px rgba(255, 45, 149, 0.4);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
 @mixin row {
   @include hoverable;
   display: grid;

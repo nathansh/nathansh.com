@@ -28,6 +28,7 @@ const Experience = () => {
                   <li
                     key={name}
                     className={clsx(styles.cell, { [styles.current]: current })}
+                    data-edge=""
                   >
                     <div className={styles.head}>
                       <strong>{name}</strong>

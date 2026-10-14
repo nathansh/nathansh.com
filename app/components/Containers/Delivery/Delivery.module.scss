@@ -6,6 +6,7 @@
 
 .step {
   @include variables.row;
+  @include variables.row-accent;
 }
 
 .label {

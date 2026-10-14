@@ -44,6 +44,20 @@
   }
 }
 
+// The branch name with a git branch mark before it
+.branch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  svg {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    stroke-width: 1.75;
+  }
+}
+
 // 28 lines x 28px + 2 x 28px padding = 840 = 15 tiles
 .code {
   flex: 1;
@@ -59,6 +73,11 @@
 // the row itself and sits on the grid. The text is centred in the row, not shifted onto a
 // baseline: no baseline-shift offset here, because that would move the highlight too.
 .line {
+  position: relative;
+  // The line runs the full width of the panel (out over the code area's 0.9rem padding and
+  // back in), so its background and the glowing edge meet with no gap between them
+  margin-inline: -0.9rem;
+  padding-inline: 0.9rem;
   display: grid;
   grid-template-columns: 1.9rem 1fr;
   align-items: center;
@@ -70,15 +89,29 @@
 }
 
 .active {
+  // The wash fades out from the left, where the edge glows
   background: linear-gradient(
     90deg,
-    rgba(255, 45, 149, 0.1),
-    rgba(178, 60, 240, 0.05) 60%,
+    rgba(255, 45, 149, 0.14),
+    rgba(178, 60, 240, 0.06) 55%,
     transparent
   );
 
+  // The same glowing gradient edge as the page's rows on hover, down the left of the line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #ff2d95, #b23cf0 55%, #4f5bff);
+    box-shadow: 0 0 14px 1px rgba(255, 45, 149, 0.4);
+  }
+
   .lineNumber {
-    color: var(--fg-mid);
+    color: var(--signal);
   }
 }
 

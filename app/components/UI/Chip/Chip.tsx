@@ -20,6 +20,7 @@ const Chip = ({ name, icon: Icon, lead }: ChipProps) => {
     <li className={styles.cell}>
       <span
         className={clsx(styles.chip, { [styles.lead]: lead })}
+        data-edge=""
         style={
           brand ? ({ '--brand': brand } as React.CSSProperties) : undefined
         }

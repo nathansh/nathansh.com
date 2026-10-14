@@ -1,3 +1,4 @@
+import { LuGitBranch } from 'react-icons/lu';
 import CodeLines from './CodeLines';
 import styles from './CodePad.module.scss';
 
@@ -34,16 +35,18 @@ const highlight = (line: string) => {
 type CodePadProps = {
   code: string;
   filename: string;
-  status: string;
+  // the git branch shown at the right of the title bar
+  branch: string;
   // 1-based line the blinking caret sits at the end of
   caretLine: number;
-  footer: string;
+  // shown at the right of the footer; can carry icons
+  footer: React.ReactNode;
 };
 
 const CodePad = ({
   code,
   filename,
-  status,
+  branch,
   caretLine,
   footer,
 }: CodePadProps) => {
@@ -58,7 +61,10 @@ const CodePad = ({
           <i />
         </div>
         <span className={styles.file}>{filename}</span>
-        <span>{status}</span>
+        <span className={styles.branch}>
+          <LuGitBranch aria-hidden="true" />
+          {branch}
+        </span>
       </div>
 
       <CodeLines lines={lines.map(highlight)} caretLine={caretLine} />

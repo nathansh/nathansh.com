@@ -6,10 +6,16 @@
 
 .group {
   @include variables.row;
+  @include variables.row-accent;
 
   & {
-    align-content: center;
-    align-items: center;
+    // A group's height rounds up to a whole tile, so a two-line group is taller than its
+    // chips. The chips stay at the top, so the first line starts at the same offset in every
+    // group and any spare space falls at the bottom.
+    align-content: start;
+    // The label sits level with the first line of chips, not the middle of the group:
+    // one line of chips centres it, and a taller group leaves it beside the first line
+    align-items: start;
     // a row of chips is 28px per line, so 14px above and below is a whole number of lines
     padding-block: 14px;
   }
@@ -17,6 +23,10 @@
 
 .label {
   @include variables.label;
+  // exactly one line of chips (28px), so it centres on the first line
+  display: flex;
+  align-items: center;
+  height: var(--line);
   color: var(--fg-mid);
 }
 

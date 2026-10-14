@@ -10,6 +10,7 @@
 
 // border 1 + padding 3 + line 16 + padding 3 + border 1 = 24px, centred in the cell
 .chip {
+  @include variables.edge-glow(64px);
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -49,6 +50,11 @@
       }
     }
   }
+}
+
+// Lead chips keep their own gradient border, so they skip the lit edge
+.lead::after {
+  display: none;
 }
 
 .icon {
