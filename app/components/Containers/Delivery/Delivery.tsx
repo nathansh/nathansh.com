@@ -53,7 +53,7 @@ const steps = [
 
 const Delivery = () => {
   return (
-    <Section id="ship" title="How I work" meta="with agents">
+    <Section id="process" title="How I work" meta="with agents">
       <ul className={styles.steps}>
         {steps.map(({ n, label, body }) => (
           <li key={n} className={styles.step}>

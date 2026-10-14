@@ -2,6 +2,9 @@
 
 // top tile + head tile + blocks (whole tiles) + bottom tile, the last pixel being the rule
 .section {
+  // Anchors land the head row flush under the top bar: the html scroll-padding clears the
+  // bar and this cancels the section's own top tile, which would leave a blank tile above
+  scroll-margin-top: calc(-1 * var(--tile));
   padding-top: var(--tile);
   @include variables.snap;
   padding-bottom: var(--tile);

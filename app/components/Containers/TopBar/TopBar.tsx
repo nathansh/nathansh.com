@@ -1,30 +1,20 @@
+import { sections } from '@/sections';
+import SectionLink from '@/components/UI/SectionLink';
 import BerlinClock from '@/components/UI/BerlinClock';
 
 import styles from './TopBar.module.scss';
 
-const links = [
-  { href: '#ship', label: 'process' },
-  { href: '#timeline', label: 'history' },
-  { href: '#track', label: 'experience' },
-  { href: '#stack', label: 'stack' },
-  { href: '#work', label: 'work' },
-  { href: '#contact', label: 'contact' },
-];
-
 const TopBar = () => {
   return (
     <header className={styles.bar}>
-      <a className={styles.brand} href="#top">
-        nathansh<i>.com</i>
-      </a>
+      <SectionLink className={styles.brand} href="/">
+        <i>./</i>nathansh<i>.com</i>
+      </SectionLink>
       <nav className={styles.nav} aria-label="Sections">
-        <a href="#top" className={styles.home}>
-          ./
-        </a>
-        {links.map(({ href, label }) => (
-          <a key={href} href={href}>
+        {sections.map(({ slug, label }) => (
+          <SectionLink key={slug} href={`/${slug}`}>
             {label}
-          </a>
+          </SectionLink>
         ))}
       </nav>
       <p className={styles.status}>

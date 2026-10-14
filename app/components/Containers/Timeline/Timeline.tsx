@@ -6,7 +6,7 @@ import { timeline } from './timelineData';
 
 const Timeline = () => {
   return (
-    <Section id="timeline" title="Timeline" meta="html to agents">
+    <Section id="history" title="Timeline" meta="html to agents">
       <ul className={styles.timeline}>
         {timeline.map(({ era, title, body, tech }, index) => (
           <li key={era} className={styles.entry}>

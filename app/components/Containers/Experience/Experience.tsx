@@ -14,7 +14,7 @@ const leftover = (count: number, columns: number) =>
 
 const Experience = () => {
   return (
-    <Section id="track" title="Where I’ve worked" meta="saas · agency">
+    <Section id="experience" title="Where I’ve worked" meta="saas · agency">
       <div className={styles.now}>
         <p className={styles.nowLabel}>Now</p>
         <p className={styles.nowBody}>
