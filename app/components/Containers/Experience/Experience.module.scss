@@ -124,6 +124,7 @@
   }
 
   em {
+    margin-top: 3px;
     overflow: hidden;
     font-family: var(--mono);
     font-size: 11px;
@@ -142,19 +143,8 @@
   }
 }
 
-// Below desktop every list is even in two columns, or a single column on phones.
-// From two columns up the last cell takes the leftover columns of its row, so an odd
-// count never leaves an empty slot.
+// The last cell closes its own right edge. When it ends a full row this lands on the
+// table's rule (the list bleeds over it); when the row is short it closes the row.
 .cell:last-child {
-  @include variables.row-up {
-    grid-column: span var(--span-narrow, 1);
-  }
-
-  @include variables.desktop {
-    grid-column: span var(--span, 1);
-  }
-
-  @include variables.shell-full {
-    grid-column: span var(--span-wide, 1);
-  }
+  border-right: 1px solid var(--rule-lit);
 }

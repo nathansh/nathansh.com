@@ -42,7 +42,7 @@ const ContactMethods = ({ variant, className }: ContactMethodsProps) => {
       ? methods
       : methods.filter((method) => method.plain !== null);
 
-  return (
+  const row = (
     <div className={clsx(styles[variant], className)}>
       {shown.map(({ key, href, icon: Icon, button, plain }) => (
         <a
@@ -57,10 +57,22 @@ const ContactMethods = ({ variant, className }: ContactMethodsProps) => {
           })}
         >
           <Icon className={styles.icon} aria-hidden="true" />
-          {variant === 'buttons' ? button : plain}
+          {variant === 'buttons' ? (
+            <span className={styles.label}>{button}</span>
+          ) : (
+            plain
+          )}
         </a>
       ))}
     </div>
+  );
+
+  // The buttons row queries the width of its own column, so it tightens exactly where
+  // the full-size buttons would stop fitting on one line.
+  return variant === 'buttons' ? (
+    <div className={styles.buttonsContainer}>{row}</div>
+  ) : (
+    row
   );
 };
 

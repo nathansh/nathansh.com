@@ -8,12 +8,11 @@ const steps = [
     label: 'Spec',
     body: (
       <>
-        Before any code, I write down{' '}
+        Nothing gets built until it is written down:{' '}
         <b>
-          what the user sees, which files change, what is out of scope and how
-          to test it.
+          what the user sees, what is out of scope, how we will know it works.
         </b>{' '}
-        Agents help draft it. I make the calls.
+        Everything after is judged against it.
       </>
     ),
   },
@@ -22,30 +21,42 @@ const steps = [
     label: 'Build',
     body: (
       <>
-        The agent writes the code and the tests against that spec.{' '}
-        <b>My job here is steering, not typing:</b> keeping it on course and
-        judging the result.
+        Small, typed, testable pieces that follow the patterns already in the
+        codebase, with <b>unit tests written alongside the code, not after.</b>
       </>
     ),
   },
   {
     n: '03',
-    label: 'Review',
+    label: 'Test',
     body: (
       <>
-        Pull requests small enough to review properly, with{' '}
-        <b>a summary, QA steps and the spec and tests called out.</b> Moving
-        faster only counts if the team can still approve with confidence.
+        Tests are cheap now, so there is no excuse to skip them. Before a pull
+        request exists, the change has passed{' '}
+        <b>unit tests, end-to-end tests and extensive agent-driven testing</b>{' '}
+        against the spec’s own success criteria.
       </>
     ),
   },
   {
     n: '04',
+    label: 'Review',
+    body: (
+      <>
+        Pull requests stay small, with{' '}
+        <b>a summary, QA steps, and the spec and tests linked,</b> so a reviewer
+        can approve with confidence instead of on trust.
+      </>
+    ),
+  },
+  {
+    n: '05',
     label: 'Fix at the source',
     body: (
       <>
-        When something is wrong, I fix it in the design system or component
-        library, <b>not screen by screen.</b>
+        A bug on one screen is usually a bug in the system.{' '}
+        <b>I fix it in the design system or component library,</b> so it is
+        fixed everywhere it shows up.
       </>
     ),
   },

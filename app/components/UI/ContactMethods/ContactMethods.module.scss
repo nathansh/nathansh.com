@@ -1,5 +1,9 @@
 @use '@/style/variables';
 
+.buttonsContainer {
+  container-type: inline-size;
+}
+
 .buttons {
   display: flex;
   flex-wrap: wrap;
@@ -38,6 +42,44 @@
       color: var(--fg);
       border-color: var(--signal-dim);
       background: var(--raised);
+    }
+  }
+
+  // Where the full-size row (225 + 113 + 113 + two 27px gaps) no longer fits, round the
+  // buttons up to half tiles instead of whole ones. Width 28n + 1 with the 27px gap still
+  // lands every border on a grid line.
+  @container (max-width: 504px) {
+    .item {
+      padding: 0 0.7rem;
+
+      @supports (width: #{'calc-size(max-content, round(up, size, 28px))'}) {
+        width: #{'calc-size(max-content, round(up, size - 1px, 28px) + 1px)'};
+      }
+    }
+  }
+
+  // Narrower still (the half-width desktop column): the profile buttons keep their icon
+  // and drop the label, which stays readable to screen readers.
+  @container (max-width: 477px) {
+    .item:not(.key) .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  // Too narrow for all three on a line (197 + 57 + 57 + two 27px gaps = 365): give the email
+  // its own row and let the two icons share the next, instead of orphaning the last one.
+  // A half tile between the rows (so what follows keeps its rhythm) and the same 27px
+  // between the icons as in the single row: close enough to read as one group.
+  @container (max-width: 364px) {
+    gap: 28px 27px;
+
+    .key {
+      margin-right: 100%;
     }
   }
 

@@ -173,23 +173,25 @@ const Avatar = () => {
 
   return (
     <div ref={ref} className={styles.avatar}>
-      <span className={styles.drop} aria-hidden="true" />
-      <div className={styles.frame}>
-        <span className={styles.wash} aria-hidden="true" />
-        {/* The photo itself: the visible fallback until the dots are drawn, and the
+      <div className={styles.tilt}>
+        <span className={styles.drop} aria-hidden="true" />
+        <div className={styles.frame}>
+          <span className={styles.wash} aria-hidden="true" />
+          {/* The photo itself: the visible fallback until the dots are drawn, and the
             alt text and source for them after */}
-        <Image
-          ref={photoRef}
-          src="/photo.jpg"
-          alt="Nathan Shubert-Harbison"
-          width={300}
-          height={360}
-          unoptimized
-          className={styles.photo}
-          priority
-          onLoad={paintDots}
-        />
-        <canvas ref={canvasRef} className={styles.dots} aria-hidden="true" />
+          <Image
+            ref={photoRef}
+            src="/photo.jpg"
+            alt="Nathan Shubert-Harbison"
+            width={300}
+            height={360}
+            unoptimized
+            className={styles.photo}
+            priority
+            onLoad={paintDots}
+          />
+          <canvas ref={canvasRef} className={styles.dots} aria-hidden="true" />
+        </div>
       </div>
     </div>
   );

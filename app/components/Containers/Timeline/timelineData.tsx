@@ -149,7 +149,7 @@ export const timeline: TimelineEntry[] = [
   {
     era: '2015–2019',
     title: 'React',
-    body: 'Moved to React. Built a WordPress API at Carter Hales, did contract Vue work at Invoke, then led frontend at MEC.',
+    body: 'Moved to React. Built a WordPress API at Carter Hales, did freelance Vue work for Invoke, then led frontend at MEC.',
     tech: [
       { name: 'React', icon: SiReact },
       { name: 'Redux', icon: SiRedux },
