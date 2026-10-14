@@ -79,4 +79,11 @@
   @include variables.desktop {
     display: flex;
   }
+
+  // city, the pulsing dot as the divider, then the time
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
 }

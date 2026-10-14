@@ -101,11 +101,16 @@
   // max-width stops a long one crowding the name. Tall marks set their own height and
   // overflow the line a little, which the cell's spare padding absorbs.
   .logo {
-    flex: none;
+    // centred on the cell, level with the middle of the name and the note together
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    translate: 0 -50%;
+    pointer-events: none;
     display: block;
     height: var(--logo-h, 16px);
     aspect-ratio: var(--logo-ratio);
-    max-width: 72px;
+    max-width: 56px;
     background: var(--fg);
     opacity: 0.4;
     mask: var(--logo-src) right center / contain no-repeat;
@@ -115,6 +120,13 @@
   &:hover .logo {
     background: var(--grad);
     opacity: 1;
+  }
+
+  // The name and the note stop short of the logo (--logo-w is the logo's width; with no logo
+  // the variable is unset and the padding comes to zero)
+  .head,
+  em {
+    padding-right: calc(var(--logo-w, -8px) + 8px);
   }
 
   strong {
@@ -176,10 +188,26 @@
   }
 }
 
-// The last cell closes its own right edge. When it ends a full row this lands on the
-// table's rule (the list bleeds over it); when the row is short it closes the row.
+// A group's last cell closes the row on its right when the row is short. The line goes just
+// outside the cell, on the same pixel as the left rule of the cell that would sit there
+// (a border inside the cell would be a pixel off). When the row is full the cell already
+// meets the table's own rule, so the offset is zero and nothing is drawn. --empty-* come
+// from the component: how many columns are left empty after this cell at each layout.
 .cell:last-child {
-  border-right: 1px solid var(--rule-lit);
+  --_empty: 0;
+  box-shadow: calc(min(var(--_empty), 1) * 1px) 0 0 0 var(--rule-lit);
+
+  @include variables.row-up {
+    --_empty: var(--empty-narrow, 0);
+  }
+
+  @include variables.desktop {
+    --_empty: var(--empty, 0);
+  }
+
+  @include variables.shell-full {
+    --_empty: var(--empty-wide, 0);
+  }
 }
 
 // Leadership rows: the same row, label and body treatment as the process section

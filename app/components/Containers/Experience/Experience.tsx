@@ -6,6 +6,16 @@ import styles from './Experience.module.scss';
 import { companyGroups } from './companies';
 import { leadership } from './leadership';
 
+// Columns of the desktop table: two on narrower screens, three while the shell is fluid, four
+// once it is full width. A group's last cell uses these to know how many are left empty
+// after it, so it can close its own right edge only when the row is short.
+const COLUMNS_NARROW = 2;
+const COLUMNS = 3;
+const COLUMNS_WIDE = 4;
+
+const emptyAfter = (count: number, columns: number) =>
+  (columns - (count % columns)) % columns;
+
 const Experience = () => {
   return (
     <Section id="experience" title="Experience" meta="saas · agency · leading">
@@ -24,31 +34,49 @@ const Experience = () => {
             <div key={title}>
               <h3 className={styles.groupTitle}>{title}</h3>
               <ul className={styles.cells}>
-                {companies.map(({ name, note, logo, current }) => (
+                {companies.map(({ name, note, logo, current }, index) => (
                   <li
                     key={name}
                     className={clsx(styles.cell, { [styles.current]: current })}
                     data-edge=""
+                    style={
+                      {
+                        ...(logo && {
+                          '--logo-w': `${Math.min(56, ((logo.size ?? 16) * logo.width) / logo.height)}px`,
+                        }),
+                        ...(index === companies.length - 1 && {
+                          '--empty-narrow': emptyAfter(
+                            companies.length,
+                            COLUMNS_NARROW,
+                          ),
+                          '--empty': emptyAfter(companies.length, COLUMNS),
+                          '--empty-wide': emptyAfter(
+                            companies.length,
+                            COLUMNS_WIDE,
+                          ),
+                        }),
+                      } as React.CSSProperties
+                    }
                   >
                     <div className={styles.head}>
                       <strong>{name}</strong>
-                      {logo && (
-                        <span
-                          className={styles.logo}
-                          aria-hidden="true"
-                          style={
-                            {
-                              '--logo-src': `url(${logo.src})`,
-                              '--logo-ratio': `${logo.width} / ${logo.height}`,
-                              ...(logo.size && {
-                                '--logo-h': `${logo.size}px`,
-                              }),
-                            } as React.CSSProperties
-                          }
-                        />
-                      )}
                     </div>
                     <em>{note}</em>
+                    {logo && (
+                      <span
+                        className={styles.logo}
+                        aria-hidden="true"
+                        style={
+                          {
+                            '--logo-src': `url(${logo.src})`,
+                            '--logo-ratio': `${logo.width} / ${logo.height}`,
+                            ...(logo.size && {
+                              '--logo-h': `${logo.size}px`,
+                            }),
+                          } as React.CSSProperties
+                        }
+                      />
+                    )}
                   </li>
                 ))}
               </ul>

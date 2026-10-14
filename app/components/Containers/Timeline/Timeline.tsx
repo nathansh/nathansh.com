@@ -24,11 +24,17 @@ const Timeline = () => {
       <ul className={styles.timeline}>
         {timeline.map(({ era, title, body, tech }, index) => (
           <li key={era} className={styles.entry}>
+            <div className={styles.pin}>
+              <div className={styles.pinInner}>
+                <p className={styles.era}>{decade(era)}</p>
+                {index === timeline.length - 1 ? (
+                  <Sonar variant="timeline" className={styles.nowDot} />
+                ) : (
+                  <span className={styles.dot} aria-hidden="true" />
+                )}
+              </div>
+            </div>
             <div className={styles.top}>
-              {index === timeline.length - 1 && (
-                <Sonar variant="timeline" className={styles.nowDot} />
-              )}
-              <p className={styles.era}>{decade(era)}</p>
               <h3 className={styles.title}>{title}</h3>
               <p className={styles.body}>{body}</p>
             </div>

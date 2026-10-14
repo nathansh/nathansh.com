@@ -20,8 +20,7 @@ const TopBar = () => {
       </nav>
       <p className={styles.status}>
         <span>
-          <Sonar variant="header" />
-          <BerlinClock />
+          <BerlinClock divider={<Sonar variant="header" />} />
         </span>
       </p>
     </header>

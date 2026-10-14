@@ -48,27 +48,27 @@ export const companyGroups: CompanyGroup[] = [
       {
         name: 'Lightspeed Commerce',
         logo: logo('lightspeed', 130, 29.89),
-        note: 'commerce platform · merchant features',
+        note: 'commerce · merchant features',
       },
       {
         name: 'Aplos',
         logo: logo('aplos', 253.78, 67.96),
-        note: 'nonprofit accounting · donations',
+        note: 'nonprofit · donations',
       },
       {
         name: 'Highspot',
         logo: logo('highspot', 208.6, 45.4),
-        note: 'sales enablement · Ember to React',
+        note: 'sales tools · Ember to React',
       },
       {
         name: '1Password',
         logo: logo('1password', 906.19, 173.59),
-        note: 'browser extension · desktop app',
+        note: 'extension · desktop app',
       },
       {
         name: 'Thinkific',
         logo: logo('thinkific', 461.01, 52.21),
-        note: 'online courses · staff, design systems',
+        note: 'courses · design systems',
       },
       {
         name: 'MEC',
@@ -83,12 +83,12 @@ export const companyGroups: CompanyGroup[] = [
       {
         name: 'Invoke',
         logo: logo('invoke', 859.5, 148.7),
-        note: 'digital agency · Vue, freelance',
+        note: 'agency · Vue, freelance',
       },
       {
         name: 'Carter Hales Design Lab',
         logo: logo('chdl', 329.5, 63.2),
-        note: 'design agency · led team, IA, sales',
+        note: 'agency · led team, IA, sales',
       },
       { name: 'Domain7', note: 'agency · responsive, components' },
       { name: 'LiFT Studios', note: 'interaction design · Drupal, jQuery' },
