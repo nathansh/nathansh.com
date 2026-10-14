@@ -1,3 +1,7 @@
+import { LuGlobe } from 'react-icons/lu';
+import { SiApple, SiSwift } from 'react-icons/si';
+
+import { pickTools, type Tool } from '@/components/Containers/Tools/toolsData';
 import Section from '@/components/Layout/Section';
 
 import styles from './Portfolio.module.scss';
@@ -7,7 +11,7 @@ type Project = {
   // no link yet means the project has not launched
   href?: string;
   linkLabel?: string;
-  details: [string, string][];
+  details: [string, string | Tool[]][];
   body: React.ReactNode[];
 };
 
@@ -15,9 +19,8 @@ const projects: Project[] = [
   {
     name: 'Soundmap',
     details: [
-      ['platform', 'web'],
-      ['stack', 'Next.js, Supabase'],
-      ['scope', 'app, design system, pipeline'],
+      ['platform', [{ name: 'web', icon: LuGlobe }]],
+      ['stack', pickTools('Next.js', 'Supabase')],
     ],
     body: [
       <>
@@ -40,9 +43,8 @@ const projects: Project[] = [
     href: 'https://flagfolio.app',
     linkLabel: 'flagfolio.app',
     details: [
-      ['platform', 'iOS'],
-      ['stack', 'Swift, SwiftUI'],
-      ['scope', 'design, content, launch'],
+      ['platform', [{ name: 'iOS', icon: SiApple }]],
+      ['stack', [{ name: 'Swift', icon: SiSwift }, ...pickTools('SwiftUI')]],
     ],
     body: [
       <>
@@ -82,7 +84,16 @@ const Portfolio = () => {
               {details.map(([term, value]) => (
                 <div key={term}>
                   <dt>{term}</dt>
-                  <dd>{value}</dd>
+                  <dd>
+                    {typeof value === 'string'
+                      ? value
+                      : value.map(({ name, icon: Icon }) => (
+                          <span key={name} className={styles.tool}>
+                            <Icon aria-hidden="true" />
+                            {name}
+                          </span>
+                        ))}
+                  </dd>
                 </div>
               ))}
             </dl>

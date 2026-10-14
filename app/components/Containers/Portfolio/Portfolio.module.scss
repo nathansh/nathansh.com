@@ -63,6 +63,24 @@
   }
 }
 
+// A stack entry: the tool's mark before its name, entries sharing the value's one line
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 14px;
+  vertical-align: top;
+  // the mark's height is the text's, so the 28px line is untouched
+  line-height: inherit;
+
+  svg {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    color: var(--fg-dim);
+  }
+}
+
 .body {
   min-width: 0;
   color: var(--fg-mid);

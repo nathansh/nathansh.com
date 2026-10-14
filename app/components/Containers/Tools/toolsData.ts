@@ -246,3 +246,14 @@ export const toolGroups: ToolGroup[] = [
     ],
   },
 ];
+
+const allTools = toolGroups.flatMap(({ tools }) => tools);
+
+// Look tools up by name, so the timeline and the work cards reuse the chips above: one
+// name and one icon per tool. Throws on a name that is not in the stack.
+export const pickTools = (...names: string[]): Tool[] =>
+  names.map((name) => {
+    const tool = allTools.find((t) => t.name === name);
+    if (!tool) throw new Error(`Unknown tool: ${name}`);
+    return tool;
+  });

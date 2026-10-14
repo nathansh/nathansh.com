@@ -50,16 +50,7 @@ import {
   SiModelcontextprotocol,
 } from '@/components/UI/BrandIcons';
 
-import { toolGroups } from '@/components/Containers/Tools/toolsData';
-
-// The timeline reuses the Stack section's chips, so a tool has one name and one icon
-const allTools = toolGroups.flatMap(({ tools }) => tools);
-const stack = (...names: string[]) =>
-  names.map((name) => {
-    const tool = allTools.find((t) => t.name === name);
-    if (!tool) throw new Error(`Unknown tool: ${name}`);
-    return tool;
-  });
+import { pickTools as stack } from '@/components/Containers/Tools/toolsData';
 
 export type TimelineEntry = {
   era: string;

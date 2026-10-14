@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 import Section from '@/components/Layout/Section';
 
 import styles from './Experience.module.scss';
@@ -38,13 +40,32 @@ const Experience = () => {
             <div key={title}>
               <h3 className={styles.groupTitle}>{title}</h3>
               <ul className={styles.cells}>
-                {companies.map(({ name, note }, index) => (
+                {companies.map(({ name, note, logo }, index) => (
                   <li
                     key={name}
                     className={styles.cell}
                     style={index === companies.length - 1 ? spans : undefined}
                   >
-                    <strong>{name}</strong>
+                    <div className={styles.head}>
+                      <strong>{name}</strong>
+                      {logo && (
+                        <Image
+                          className={styles.logo}
+                          src={logo.src}
+                          alt=""
+                          width={logo.width}
+                          height={logo.height}
+                          unoptimized
+                          style={
+                            logo.size
+                              ? ({
+                                  '--logo-h': `${logo.size}px`,
+                                } as React.CSSProperties)
+                              : undefined
+                          }
+                        />
+                      )}
+                    </div>
                     <em>{note}</em>
                   </li>
                 ))}

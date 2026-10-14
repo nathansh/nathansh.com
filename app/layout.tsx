@@ -20,7 +20,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nathansh.com'),
-  title: 'nathansh.com | Senior agentic product engineer',
+  title: 'nathansh | Senior agentic product engineer',
   description,
   openGraph: {
     type: 'website',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#010101',
+  themeColor: '#040404',
   colorScheme: 'dark',
 };
 

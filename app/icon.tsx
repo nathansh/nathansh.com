@@ -4,7 +4,7 @@ export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 
 // Favicon: the profile's "n" followed by the hero's gradient caret, on the page's ink
-// ground. Sized for a 16px tab, so the caret is a solid block rather than a thin line.
+// ground. Sized for a 16px tab, so the caret is a narrow solid bar rather than a hairline.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -16,7 +16,7 @@ export default function Icon() {
           alignItems: 'center',
           justifyContent: 'center',
           gap: 3,
-          background: '#010101',
+          background: '#040404',
           border: '1px solid #262626',
         }}
       >
@@ -32,7 +32,7 @@ export default function Icon() {
         </div>
         <div
           style={{
-            width: 7,
+            width: 4,
             height: 18,
             marginTop: 2,
             background: 'linear-gradient(135deg, #ff2d95, #b23cf0, #4f5bff)',
