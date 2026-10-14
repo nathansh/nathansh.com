@@ -21,8 +21,9 @@ const steps = [
     label: 'Build',
     body: (
       <>
-        Small, typed, testable pieces that follow the patterns already in the
-        codebase, with <b>unit tests written alongside the code, not after.</b>
+        Small, typed, testable pieces, built on the design system rather than
+        around it. <b>When something is wrong I fix it at the source,</b> not
+        screen by screen.
       </>
     ),
   },
@@ -43,20 +44,12 @@ const steps = [
     label: 'Review',
     body: (
       <>
-        Pull requests stay small, with{' '}
-        <b>a summary, QA steps, and the spec and tests linked,</b> so a reviewer
-        can approve with confidence instead of on trust.
-      </>
-    ),
-  },
-  {
-    n: '05',
-    label: 'Fix at the source',
-    body: (
-      <>
-        A bug on one screen is usually a bug in the system.{' '}
-        <b>I fix it in the design system or component library,</b> so it is
-        fixed everywhere it shows up.
+        Small pull requests with{' '}
+        <b>
+          a summary, QA steps, screenshots or screencasts, and the spec and
+          tests linked.
+        </b>{' '}
+        I review and test teammates’ changes the same way: by running them.
       </>
     ),
   },
@@ -64,7 +57,7 @@ const steps = [
 
 const Delivery = () => {
   return (
-    <Section id="process" title="How I work" meta="with agents">
+    <Section id="process" title="How I work" meta="spec to PR">
       <ul className={styles.steps}>
         {steps.map(({ n, label, body }) => (
           <li key={n} className={styles.step}>
