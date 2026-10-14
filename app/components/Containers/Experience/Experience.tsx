@@ -1,19 +1,20 @@
-import Image from 'next/image';
+import clsx from 'clsx';
 
 import Section from '@/components/Layout/Section';
 
 import styles from './Experience.module.scss';
 import { companyGroups } from './companies';
+import { leadership } from './leadership';
 
 const Experience = () => {
   return (
-    <Section id="experience" title="Where I’ve worked" meta="saas · agency">
+    <Section id="experience" title="Experience" meta="saas · agency · leading">
       <div className={styles.now}>
         <p className={styles.nowLabel}>Now</p>
         <p className={styles.nowBody}>
-          <b>Frontend Engineer at reteach, Berlin.</b> Vue 3 and
-          TypeScript across the admin and academy products, the shared Storybook
-          component library, multi-language courses and AI course generation.
+          <b>Frontend Engineer at reteach, Berlin.</b> Vue 3 and TypeScript
+          across the admin and academy products, the shared Storybook component
+          library, multi-language courses and AI course generation.
         </p>
       </div>
 
@@ -23,24 +24,25 @@ const Experience = () => {
             <div key={title}>
               <h3 className={styles.groupTitle}>{title}</h3>
               <ul className={styles.cells}>
-                {companies.map(({ name, note, logo }) => (
-                  <li key={name} className={styles.cell}>
+                {companies.map(({ name, note, logo, current }) => (
+                  <li
+                    key={name}
+                    className={clsx(styles.cell, { [styles.current]: current })}
+                  >
                     <div className={styles.head}>
                       <strong>{name}</strong>
                       {logo && (
-                        <Image
+                        <span
                           className={styles.logo}
-                          src={logo.src}
-                          alt=""
-                          width={logo.width}
-                          height={logo.height}
-                          unoptimized
+                          aria-hidden="true"
                           style={
-                            logo.size
-                              ? ({
-                                  '--logo-h': `${logo.size}px`,
-                                } as React.CSSProperties)
-                              : undefined
+                            {
+                              '--logo-src': `url(${logo.src})`,
+                              '--logo-ratio': `${logo.width} / ${logo.height}`,
+                              ...(logo.size && {
+                                '--logo-h': `${logo.size}px`,
+                              }),
+                            } as React.CSSProperties
                           }
                         />
                       )}
@@ -52,6 +54,18 @@ const Experience = () => {
             </div>
           );
         })}
+
+        <div>
+          <h3 className={styles.groupTitle}>Leadership</h3>
+          <ul>
+            {leadership.map(({ label, body }) => (
+              <li key={label} className={styles.leadershipRow}>
+                <p className={styles.leadershipLabel}>{label}</p>
+                <p className={styles.leadershipBody}>{body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Section>
   );

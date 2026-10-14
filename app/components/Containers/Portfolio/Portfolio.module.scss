@@ -63,14 +63,12 @@
   }
 }
 
-// A stack entry: the tool's mark before its name, entries sharing the value's one line
+// The platform: the mark before its name, on the value's one 28px line
 .tool {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-right: 14px;
   vertical-align: top;
-  // the mark's height is the text's, so the 28px line is untouched
   line-height: inherit;
 
   svg {
@@ -97,4 +95,14 @@
     font-weight: 500;
     color: var(--fg);
   }
+}
+
+// The chips: 28px cells that carry their own spacing, with 14px above and below so the
+// block adds a whole number of lines, as in the timeline
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }

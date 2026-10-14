@@ -1,6 +1,7 @@
 import { sections } from '@/sections';
 import SectionLink from '@/components/UI/SectionLink';
 import BerlinClock from '@/components/UI/BerlinClock';
+import Sonar from '@/components/UI/Sonar';
 
 import styles from './TopBar.module.scss';
 
@@ -12,13 +13,14 @@ const TopBar = () => {
       </SectionLink>
       <nav className={styles.nav} aria-label="Sections">
         {sections.map(({ slug, label }) => (
-          <SectionLink key={slug} href={`/${slug}`}>
+          <SectionLink key={slug} href={`/${slug}`} data-nav-slug={slug}>
             {label}
           </SectionLink>
         ))}
       </nav>
       <p className={styles.status}>
         <span>
+          <Sonar variant="header" />
           <BerlinClock />
         </span>
       </p>

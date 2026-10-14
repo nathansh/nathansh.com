@@ -1,8 +1,9 @@
 import { LuGlobe } from 'react-icons/lu';
-import { SiApple, SiSwift } from 'react-icons/si';
+import { SiApple } from 'react-icons/si';
 
 import { pickTools, type Tool } from '@/components/Containers/Tools/toolsData';
 import Section from '@/components/Layout/Section';
+import Chip from '@/components/UI/Chip';
 
 import styles from './Portfolio.module.scss';
 
@@ -11,17 +12,17 @@ type Project = {
   // no link yet means the project has not launched
   href?: string;
   linkLabel?: string;
-  details: [string, string | Tool[]][];
+  platform: Tool;
+  // the stack, shown as the same chips as the timeline and the stack section
+  tech: Tool[];
   body: React.ReactNode[];
 };
 
 const projects: Project[] = [
   {
     name: 'Soundmap',
-    details: [
-      ['platform', [{ name: 'web', icon: LuGlobe }]],
-      ['stack', pickTools('Next.js', 'Supabase')],
-    ],
+    platform: { name: 'web', icon: LuGlobe },
+    tech: pickTools('Next.js', 'Supabase', 'MapLibre', 'WaveSurfer', 'BirdNET'),
     body: [
       <>
         A public map of field recordings:{' '}
@@ -42,10 +43,15 @@ const projects: Project[] = [
     name: 'FlagFolio',
     href: 'https://flagfolio.app',
     linkLabel: 'flagfolio.app',
-    details: [
-      ['platform', [{ name: 'iOS', icon: SiApple }]],
-      ['stack', [{ name: 'Swift', icon: SiSwift }, ...pickTools('SwiftUI')]],
-    ],
+    platform: { name: 'iOS', icon: SiApple },
+    tech: pickTools(
+      'Swift',
+      'SwiftUI',
+      'Xcode',
+      'MapKit',
+      'StoreKit',
+      'SF Symbols',
+    ),
     body: [
       <>
         An iOS reference app for flags:{' '}
@@ -64,7 +70,7 @@ const projects: Project[] = [
 const Portfolio = () => {
   return (
     <Section id="work" title="Selected work" meta="solo, end to end">
-      {projects.map(({ name, href, linkLabel, details, body }) => (
+      {projects.map(({ name, href, linkLabel, platform, tech, body }) => (
         <div key={name} className={styles.work}>
           <div className={styles.id}>
             <h3 className={styles.name}>{name}</h3>
@@ -81,21 +87,15 @@ const Portfolio = () => {
               <span className={styles.soon}>launching soon</span>
             )}
             <dl className={styles.details}>
-              {details.map(([term, value]) => (
-                <div key={term}>
-                  <dt>{term}</dt>
-                  <dd>
-                    {typeof value === 'string'
-                      ? value
-                      : value.map(({ name, icon: Icon }) => (
-                          <span key={name} className={styles.tool}>
-                            <Icon aria-hidden="true" />
-                            {name}
-                          </span>
-                        ))}
-                  </dd>
-                </div>
-              ))}
+              <div>
+                <dt>platform</dt>
+                <dd>
+                  <span className={styles.tool}>
+                    <platform.icon aria-hidden="true" />
+                    {platform.name}
+                  </span>
+                </dd>
+              </div>
             </dl>
           </div>
 
@@ -103,6 +103,11 @@ const Portfolio = () => {
             {body.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
+            <ul className={styles.tech}>
+              {tech.map(({ name, icon }) => (
+                <Chip key={name} name={name} icon={icon} />
+              ))}
+            </ul>
           </div>
         </div>
       ))}

@@ -52,8 +52,20 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', fontSize: 30, color: '#9a9a9a' }}>
-          Nathan Shubert-Harbison · Berlin
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            fontSize: 30,
+            color: '#9a9a9a',
+          }}
+        >
+          <div style={{ display: 'flex' }}>
+            Nathan Shubert-Harbison · Berlin
+          </div>
+          <div style={{ display: 'flex' }}>
+            frontend · design systems · agents
+          </div>
         </div>
       </div>
     ),

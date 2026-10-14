@@ -55,6 +55,15 @@
   a:hover {
     color: var(--fg);
   }
+
+  // The section in view: full strength with a thin underline in the accent
+  a[aria-current='location'] {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
 }
 
 .status {
@@ -69,31 +78,5 @@
   // Hidden on tablets, where the wider gutters leave the nav no room for it
   @include variables.desktop {
     display: flex;
-  }
-
-  span::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 0.45rem;
-    vertical-align: 1px;
-    background: var(--live);
-    animation: pulse 2.6s ease-in-out infinite;
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.25;
   }
 }

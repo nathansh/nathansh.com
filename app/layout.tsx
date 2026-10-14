@@ -16,16 +16,61 @@ const plexSans = IBM_Plex_Sans({
 });
 
 const description =
-  'Senior frontend engineer in Berlin. Product UI and design systems in TypeScript, React and Vue, working with coding agents.';
+  'Senior frontend engineer in Berlin: product UI and design systems in TypeScript, React and Vue. I do the thinking, agents do the typing, I own the result.';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Nathan Shubert-Harbison',
+  jobTitle: 'Senior Frontend Engineer',
+  url: 'https://nathansh.com',
+  description,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Berlin',
+    addressCountry: 'DE',
+  },
+  sameAs: [
+    'https://github.com/nathansh',
+    'https://www.linkedin.com/in/nathanshubertharbison/',
+  ],
+  knowsAbout: [
+    'Frontend engineering',
+    'Design systems',
+    'TypeScript',
+    'React',
+    'Vue',
+    'Next.js',
+    'AI coding agents',
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nathansh.com'),
-  title: 'nathansh | Senior agentic product engineer',
+  title: {
+    default: 'nathansh | Senior agentic product engineer',
+    template: '%s | nathansh',
+  },
   description,
+  applicationName: 'nathansh.com',
+  authors: [{ name: 'Nathan Shubert-Harbison', url: 'https://nathansh.com' }],
+  creator: 'Nathan Shubert-Harbison',
+  keywords: [
+    'senior frontend engineer',
+    'agentic engineering',
+    'design systems',
+    'TypeScript',
+    'React',
+    'Vue',
+    'Berlin',
+  ],
+  // Every section path renders the whole page, so they all point back to the root
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: '/',
     siteName: 'nathansh.com',
+    locale: 'en',
     title: 'Nathan Shubert-Harbison | Senior agentic product engineer',
     description,
   },
@@ -49,6 +94,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plexMono.variable} ${plexSans.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
         {children}
         <Analytics />
       </body>

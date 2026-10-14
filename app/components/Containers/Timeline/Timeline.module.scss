@@ -89,6 +89,15 @@
   }
 }
 
+.nowDot {
+  left: 15px;
+  top: 46px;
+
+  @include variables.row-up {
+    left: 163px;
+  }
+}
+
 .tech {
   display: flex;
   flex-wrap: wrap;
@@ -104,45 +113,9 @@
 }
 
 .entry:last-child {
-  // Sonar: rings spread out from the live entry's dot and fade while the dot itself beats. One ring
-  // is the dot's own shadow, the other a ::before that runs half a cycle behind.
+  // The live entry swaps its static dot for the shared Sonar (placed by .nowDot below)
   .top::after {
-    border: 0;
-    background: var(--grad);
-    box-shadow: 0 0 0 0 rgba(255, 45, 149, 0.45);
-    animation:
-      ping 2.6s ease-out infinite,
-      beat 2.6s ease-in-out infinite;
-  }
-
-  .top::before {
-    content: '';
-    position: absolute;
-    left: 15px;
-    top: 46px;
-    width: 9px;
-    height: 9px;
-    border: 1px solid rgba(255, 45, 149, 0.5);
-    border-radius: 50%;
-    pointer-events: none;
-    animation: sweep 2.6s ease-out -1.3s infinite;
-  }
-
-  @include variables.row-up {
-    .top::before {
-      left: 163px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .top::after {
-      animation: none;
-      box-shadow: 0 0 0 4px rgba(255, 45, 149, 0.16);
-    }
-
-    .top::before {
-      display: none;
-    }
+    display: none;
   }
 
   .era {
@@ -162,6 +135,10 @@
     grid-area: 1 / 1;
     text-align: right;
   }
+}
+
+.plural {
+  text-transform: lowercase;
 }
 
 .title {
@@ -184,43 +161,5 @@
   @include variables.row-up {
     grid-area: 2 / 2;
     margin-left: 80px;
-  }
-}
-
-@keyframes ping {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 45, 149, 0.45);
-  }
-
-  70%,
-  100% {
-    box-shadow: 0 0 0 16px rgba(255, 45, 149, 0);
-  }
-}
-
-// The dot swells and dims in time with the rings
-@keyframes beat {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: scale(1.25);
-    opacity: 0.55;
-  }
-}
-
-@keyframes sweep {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  70%,
-  100% {
-    transform: scale(4);
-    opacity: 0;
   }
 }

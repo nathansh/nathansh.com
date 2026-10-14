@@ -13,6 +13,27 @@ const LINE = 120;
 
 const slugOf = (pathname: string) => pathname.split('/')[1] || 'top';
 
+// Marks the header link of the section in view. Done on the DOM rather than through React
+// state, so it follows the scroll without re-rendering, and the nav scrolls its own row (on
+// phones it overflows sideways) to keep the active link in sight.
+const markCurrent = (id: string) => {
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav-slug]').forEach((link) => {
+    const active = link.dataset.navSlug === id;
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+
+    const nav = link.parentElement;
+    if (active && nav && nav.scrollWidth > nav.clientWidth) {
+      const navBox = nav.getBoundingClientRect();
+      const linkBox = link.getBoundingClientRect();
+      // Only scroll when the link is clipped, leaving it where it is otherwise
+      if (linkBox.left < navBox.left || linkBox.right > navBox.right) {
+        nav.scrollTo({ left: nav.scrollLeft + (linkBox.left - navBox.left) - 16, behavior: 'instant' });
+      }
+    }
+  });
+};
+
 // The whole page is rendered on every section route. The path decides where to scroll on
 // navigation, and scrolling by hand rewrites the path to the section in view.
 const SectionScroller = () => {
@@ -51,6 +72,7 @@ const SectionScroller = () => {
     }
     written.current.clear();
     synced.current = id;
+    markCurrent(id);
     scrollTo(id);
   }, [pathname]);
 
@@ -60,6 +82,7 @@ const SectionScroller = () => {
       written.current.add(id);
       window.clearTimeout(forget.current);
       forget.current = window.setTimeout(() => written.current.clear(), 500);
+      markCurrent(id);
       if (id !== synced.current) {
         synced.current = id;
         window.history.pushState(null, '', id === 'top' ? '/' : `/${id}`);
@@ -87,6 +110,7 @@ const SectionScroller = () => {
 
       if (current === synced.current) return;
       synced.current = current;
+      markCurrent(current);
       written.current.add(current);
       window.clearTimeout(forget.current);
       forget.current = window.setTimeout(() => written.current.clear(), 500);

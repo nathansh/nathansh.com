@@ -12,6 +12,8 @@ export type Company = {
   note: string;
   // Sits beside the name, never instead of it; each file is cropped to its artwork
   logo?: Logo;
+  // The role I'm in now: the one cell that stands out from the rest
+  current?: boolean;
 };
 
 const logo = (
@@ -41,6 +43,7 @@ export const companyGroups: CompanyGroup[] = [
         name: 'reteach',
         logo: logo('reteach', 338.5, 90),
         note: 'learning platform · current',
+        current: true,
       },
       {
         name: 'Lightspeed Commerce',
@@ -65,12 +68,12 @@ export const companyGroups: CompanyGroup[] = [
       {
         name: 'Thinkific',
         logo: logo('thinkific', 461.01, 52.21),
-        note: 'online courses · design systems',
+        note: 'staff engineer · design systems',
       },
       {
         name: 'MEC',
         logo: logo('mec-mark', 46.5, 61.9, 24),
-        note: 'outdoor retail · led frontend',
+        note: 'outdoor retail · led frontend, UX',
       },
     ],
   },
@@ -85,9 +88,9 @@ export const companyGroups: CompanyGroup[] = [
       {
         name: 'Carter Hales Design Lab',
         logo: logo('chdl', 329.5, 63.2),
-        note: 'design agency · led a small web team',
+        note: 'design agency · led team, IA, sales',
       },
-      { name: 'Domain7', note: 'agency · WordPress, Drupal' },
+      { name: 'Domain7', note: 'agency · responsive, components' },
       { name: 'LiFT Studios', note: 'interaction design · Drupal, jQuery' },
     ],
   },

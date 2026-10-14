@@ -92,22 +92,25 @@
     height: 20px;
   }
 
-  // The logo sits at the right and keeps its shape. One height for every wordmark so they
-  // weigh alike; max-width stops a long one crowding the name. A little dimmed so the name
-  // stays the first read, full strength on hover. Tall marks set their own height and
+  // The logo sits at the right and keeps its shape. It is the SVG used as a mask over a
+  // flat fill, so its colour is ours to set: faded at rest so the name stays the first
+  // read, and the page gradient on hover. One height for every wordmark so they weigh alike;
+  // max-width stops a long one crowding the name. Tall marks set their own height and
   // overflow the line a little, which the cell's spare padding absorbs.
   .logo {
     flex: none;
-    width: auto;
-    max-width: 72px;
+    display: block;
     height: var(--logo-h, 16px);
-    object-fit: contain;
-    object-position: right center;
-    opacity: 0.72;
+    aspect-ratio: var(--logo-ratio);
+    max-width: 72px;
+    background: var(--fg);
+    opacity: 0.4;
+    mask: var(--logo-src) right center / contain no-repeat;
     transition: opacity 0.15s ease;
   }
 
   &:hover .logo {
+    background: var(--grad);
     opacity: 1;
   }
 
@@ -136,6 +139,33 @@
   }
 }
 
+// The current role: a raised surface, a gradient edge on the left and a gradient note, the
+// same treatment as the "Now" label above. Its logo is at full strength.
+.cell.current {
+  position: relative;
+  background-color: var(--raised);
+
+  // The cell's own left rule, redrawn in the gradient over the grey one
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: -1px;
+    width: 1px;
+    background: linear-gradient(to bottom, #ff2d95, #b23cf0 55%, #4f5bff);
+  }
+
+  em {
+    @include variables.gradient-text;
+  }
+
+  .logo {
+    background: var(--grad);
+    opacity: 1;
+  }
+}
+
 // In a cell too narrow for the name and a logo side by side, the name wins
 @container (max-width: 249px) {
   .logo {
@@ -147,4 +177,26 @@
 // table's rule (the list bleeds over it); when the row is short it closes the row.
 .cell:last-child {
   border-right: 1px solid var(--rule-lit);
+}
+
+// Leadership rows: the same row, label and body treatment as the process section
+.leadershipRow {
+  @include variables.row;
+}
+
+.leadershipLabel {
+  @include variables.label;
+  @include variables.type(11px);
+  @include variables.gradient-text;
+}
+
+.leadershipBody {
+  @include variables.type(16px);
+  min-width: 0;
+  color: var(--fg-mid);
+
+  b {
+    font-weight: 500;
+    color: var(--fg);
+  }
 }

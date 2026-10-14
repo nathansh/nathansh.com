@@ -24,7 +24,7 @@ const profileObject = `const nathansh = useTalent({
   ],
 });
 
-export default nathansh
+export default nathansh;
 `;
 
 export default profileObject;

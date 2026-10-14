@@ -44,12 +44,12 @@ const steps = [
     label: 'Review',
     body: (
       <>
-        Small pull requests with{' '}
+        Pull requests small enough to review properly, with{' '}
         <b>
-          a summary, QA steps, screenshots or screencasts, and the spec and
-          tests linked.
+          a summary, QA steps, screencasts and the spec and tests called out.
         </b>{' '}
-        I review and test teammates’ changes the same way: by running them.
+        I review and test teammates’ work too: speed only counts if the team can
+        approve with confidence.
       </>
     ),
   },

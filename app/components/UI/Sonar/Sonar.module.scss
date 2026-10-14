@@ -1,0 +1,98 @@
+.sonar {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  background: var(--grad);
+  // Each variant sets the ring's colour (--ring) and how far it spreads (--spread)
+  box-shadow: 0 0 0 0 var(--ring);
+}
+
+.header {
+  --ring: rgba(255, 45, 149, 0.4);
+  --spread: 9px;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.5rem;
+  vertical-align: 1px;
+  animation: ping 4s ease-out infinite;
+}
+
+// Rings spread out from the dot and fade while the dot itself beats. One ring is the dot's
+// own shadow, the other a ::before that runs half a cycle behind. Placed by its entry.
+.timeline {
+  --ring: rgba(255, 45, 149, 0.45);
+  --spread: 16px;
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  animation:
+    ping 2.6s ease-out infinite,
+    beat 2.6s ease-in-out infinite;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 45, 149, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sweep 2.6s ease-out -1.3s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sonar {
+    animation: none;
+  }
+
+  .header {
+    box-shadow: none;
+  }
+
+  .timeline {
+    box-shadow: 0 0 0 4px rgba(255, 45, 149, 0.16);
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 var(--ring);
+  }
+
+  65%,
+  100% {
+    box-shadow: 0 0 0 var(--spread) transparent;
+  }
+}
+
+// The dot swells and dims in time with the rings
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.25);
+    opacity: 0.55;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  70%,
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
