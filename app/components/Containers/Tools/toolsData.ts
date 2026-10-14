@@ -12,6 +12,7 @@ import {
   LuFolderUp,
   LuGrid3X3,
   LuLayers,
+  LuMonitorPlay,
   LuMonitorSmartphone,
   LuRuler,
   LuSmile,
@@ -57,6 +58,7 @@ import {
   SiMysql,
   SiNextdotjs,
   SiNodedotjs,
+  SiNpm,
   SiNormalizedotcss,
   SiNuxtdotjs,
   SiPerl,
@@ -84,6 +86,7 @@ import {
   SiVuedotjs,
   SiWebpack,
   SiWordpress,
+  SiYarn,
 } from 'react-icons/si';
 
 import {
@@ -119,7 +122,7 @@ export const toolGroups: ToolGroup[] = [
       { name: 'Cursor', icon: SiCursor },
       { name: 'MCP', icon: SiModelcontextprotocol },
       { name: 'AI SDK', icon: LuSparkles },
-      { name: 'Spec-driven workflows', icon: LuFileText },
+      { name: 'Spec-driven', icon: LuFileText },
     ],
   },
   {
@@ -131,6 +134,7 @@ export const toolGroups: ToolGroup[] = [
       { name: 'Vue', icon: SiVuedotjs },
       { name: 'Nuxt', icon: SiNuxtdotjs },
       { name: 'Node', icon: SiNodedotjs },
+      { name: 'npm', icon: SiNpm },
       { name: 'GraphQL', icon: SiGraphql },
       { name: 'Supabase', icon: SiSupabase },
       { name: 'SwiftUI', icon: SiSwift },
@@ -218,6 +222,7 @@ export const toolGroups: ToolGroup[] = [
       { name: 'Grunt', icon: SiGrunt },
       { name: 'Gulp', icon: SiGulp },
       { name: 'Bower', icon: SiBower },
+      { name: 'Yarn', icon: SiYarn },
       { name: 'Webpack', icon: SiWebpack },
       { name: 'Babel', icon: SiBabel },
       // CSS
@@ -236,6 +241,7 @@ export const toolGroups: ToolGroup[] = [
       { name: 'SVN', icon: SiSubversion },
       { name: 'Flash', icon: FlashIcon },
       { name: 'ActionScript', icon: LuBraces },
+      { name: 'Silverlight', icon: LuMonitorPlay },
       { name: 'Perl', icon: SiPerl },
     ],
   },

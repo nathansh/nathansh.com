@@ -1,16 +1,23 @@
 import type { IconType } from 'react-icons';
 import {
+  SiAdobedreamweaver,
   SiAngular,
+  SiBabel,
+  SiBootstrap,
+  SiBower,
   SiCss3,
   SiDrupal,
+  SiFigma,
   SiGit,
   SiGraphql,
   SiGrunt,
   SiHtml5,
   SiJasmine,
   SiJavascript,
+  SiJest,
   SiJquery,
   SiLess,
+  SiMysql,
   SiNextdotjs,
   SiNodedotjs,
   SiPerl,
@@ -19,11 +26,22 @@ import {
   SiRedux,
   SiSass,
   SiStorybook,
+  SiSubversion,
+  SiSupabase,
   SiTypescript,
+  SiVercel,
   SiVuedotjs,
+  SiWebpack,
   SiWordpress,
 } from 'react-icons/si';
-import { LuBraces } from 'react-icons/lu';
+import {
+  LuBraces,
+  LuCodeXml,
+  LuCompass,
+  LuFileImage,
+  LuFlaskConical,
+  LuTestTube,
+} from 'react-icons/lu';
 
 import {
   FlashIcon,
@@ -31,6 +49,17 @@ import {
   SiCursor,
   SiModelcontextprotocol,
 } from '@/components/UI/BrandIcons';
+
+import { toolGroups } from '@/components/Containers/Tools/toolsData';
+
+// The timeline reuses the Stack section's chips, so a tool has one name and one icon
+const allTools = toolGroups.flatMap(({ tools }) => tools);
+const stack = (...names: string[]) =>
+  names.map((name) => {
+    const tool = allTools.find((t) => t.name === name);
+    if (!tool) throw new Error(`Unknown tool: ${name}`);
+    return tool;
+  });
 
 export type TimelineEntry = {
   era: string;
@@ -46,7 +75,12 @@ export const timeline: TimelineEntry[] = [
     era: 'Late 1990s',
     title: 'Web 1.0',
     body: 'Built my first website by hand: tables for layout, spacer gifs for spacing.',
-    tech: [{ name: 'HTML', icon: SiHtml5 }],
+    // The only Simple Icons HTML mark is the HTML5 shield, which didn't exist yet
+    tech: [
+      { name: 'HTML', icon: LuCodeXml },
+      { name: 'GIF', icon: LuFileImage },
+      ...stack('FTP'),
+    ],
   },
   {
     era: 'Early 2000s',
@@ -59,6 +93,8 @@ export const timeline: TimelineEntry[] = [
       { name: 'Flash', icon: FlashIcon },
       { name: 'ActionScript', icon: LuBraces },
       { name: 'Perl', icon: SiPerl },
+      { name: 'Dreamweaver', icon: SiAdobedreamweaver },
+      ...stack('Photoshop', 'Illustrator'),
     ],
   },
   {
@@ -66,10 +102,16 @@ export const timeline: TimelineEntry[] = [
     title: 'WordPress',
     body: 'Freelance as Little Penguin Studio: design and development, mostly WordPress sites clients could run themselves.',
     tech: [
+      { name: 'HTML5', icon: SiHtml5 },
       { name: 'JavaScript', icon: SiJavascript },
       { name: 'jQuery', icon: SiJquery },
       { name: 'PHP', icon: SiPhp },
       { name: 'WordPress', icon: SiWordpress },
+      { name: 'MySQL', icon: SiMysql },
+      { name: 'SVN', icon: SiSubversion },
+      { name: 'Git', icon: SiGit },
+      ...stack('Apache', 'phpMyAdmin', 'cPanel', 'Advanced Custom Fields'),
+      ...stack('Silverlight'),
     ],
   },
   {
@@ -83,6 +125,23 @@ export const timeline: TimelineEntry[] = [
       { name: 'Less', icon: SiLess },
       { name: 'Sass', icon: SiSass },
       { name: 'Grunt', icon: SiGrunt },
+      { name: 'Bower', icon: SiBower },
+      { name: 'Compass', icon: LuCompass },
+      { name: 'Bootstrap', icon: SiBootstrap },
+      ...stack(
+        'Composer',
+        'WP-CLI',
+        'DigitalOcean',
+        'jQuery UI',
+        'Foundation',
+        'Gulp',
+        'normalize.css',
+        'Susy',
+        'Stylus',
+        'BEM',
+        'Sketch',
+        'GitHub',
+      ),
     ],
   },
   {
@@ -92,6 +151,8 @@ export const timeline: TimelineEntry[] = [
     tech: [
       { name: 'WordPress', icon: SiWordpress },
       { name: 'Angular', icon: SiAngular },
+      { name: 'Karma', icon: LuTestTube },
+      ...stack('WP REST API', 'Ember', 'Lodash', 'Moment.js', 'Harvey.js'),
     ],
   },
   {
@@ -102,7 +163,12 @@ export const timeline: TimelineEntry[] = [
       { name: 'React', icon: SiReact },
       { name: 'Redux', icon: SiRedux },
       { name: 'Vue', icon: SiVuedotjs },
+      { name: 'Webpack', icon: SiWebpack },
+      { name: 'Babel', icon: SiBabel },
+      { name: 'Enzyme', icon: LuFlaskConical },
       { name: 'Jasmine', icon: SiJasmine },
+      ...stack('Create React App', 'Yarn'),
+      ...stack('SCSS / CSS Modules'),
     ],
   },
   {
@@ -113,6 +179,19 @@ export const timeline: TimelineEntry[] = [
       { name: 'Storybook', icon: SiStorybook },
       { name: 'React', icon: SiReact },
       { name: 'GraphQL', icon: SiGraphql },
+      { name: 'TypeScript', icon: SiTypescript },
+      { name: 'Jest', icon: SiJest },
+      { name: 'Figma', icon: SiFigma },
+      ...stack(
+        'Chakra UI',
+        'Emotion',
+        'styled-components',
+        'Cypress',
+        'Testing Library',
+        'ESLint',
+        'Prettier',
+        'Jira',
+      ),
     ],
   },
   {
@@ -123,6 +202,24 @@ export const timeline: TimelineEntry[] = [
       { name: 'Next.js', icon: SiNextdotjs },
       { name: 'Node', icon: SiNodedotjs },
       { name: 'TypeScript', icon: SiTypescript },
+      { name: 'Supabase', icon: SiSupabase },
+      { name: 'Vercel', icon: SiVercel },
+      ...stack(
+        'Prisma',
+        'Nuxt',
+        'Tailwind',
+        'Vite',
+        'Vitest',
+        'Playwright',
+        'pnpm',
+        'Docker',
+        'GitHub Actions',
+        'AWS S3',
+        'MapLibre',
+        'WaveSurfer',
+        'ffmpeg',
+        'SwiftUI',
+      ),
     ],
   },
   {
@@ -134,6 +231,7 @@ export const timeline: TimelineEntry[] = [
       { name: 'Cursor', icon: SiCursor },
       { name: 'MCP', icon: SiModelcontextprotocol },
       { name: 'Git', icon: SiGit },
+      ...stack('AI SDK', 'Spec-driven'),
     ],
   },
 ];
