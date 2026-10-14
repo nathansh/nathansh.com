@@ -22,7 +22,7 @@ export const leadership = [
     ),
   },
   {
-    label: 'Raise the bar',
+    label: 'Hold standards',
     body: (
       <>
         <b>Introduced code review</b> at Domain7, where I was also the
@@ -32,12 +32,12 @@ export const leadership = [
     ),
   },
   {
-    label: 'Bridge the gaps',
+    label: 'Connect teams',
     body: (
       <>
-        The link between engineering and design at Thinkific, and between MEC’s
-        frontend and its agencies and partners. At Carter Hales,{' '}
-        <b>also ran client content workshops and joined sales calls.</b>
+        <b>The link between engineering and design at Thinkific</b>, and between
+        MEC’s frontend and its agencies and partners. At Carter Hales, I also
+        ran client content workshops and joined sales calls.
       </>
     ),
   },

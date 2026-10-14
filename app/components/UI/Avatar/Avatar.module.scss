@@ -8,7 +8,7 @@
   --ay: 0;
   position: relative;
   flex: none;
-  perspective: 520px;
+  perspective: 440px;
   width: 84px;
   height: 84px;
   margin-bottom: 28px;
@@ -30,7 +30,7 @@
   transform-style: preserve-3d;
   // The side nearest the cursor tips away from you: right edge back when the mouse is to
   // the right, bottom edge back when it is low. Level (and on the grid) at rest.
-  transform: rotateX(calc(var(--ay) * -9deg)) rotateY(calc(var(--ax) * 9deg));
+  transform: rotateX(calc(var(--ay) * -13deg)) rotateY(calc(var(--ax) * 13deg));
   transition: transform 0.12s linear;
 
   @media (prefers-reduced-motion: reduce) {
@@ -68,7 +68,7 @@
   position: absolute;
   inset: -20%;
   background: linear-gradient(135deg, #ff2d95 0%, #b23cf0 55%, #4f5bff 100%);
-  transform: translate(calc(var(--ax) * 4px), calc(var(--ay) * 4px));
+  transform: translate(calc(var(--ax) * 6px), calc(var(--ay) * 6px));
   transition: transform 0.12s linear;
 }
 
@@ -83,8 +83,8 @@
   object-position: 50% 24%;
   mix-blend-mode: luminosity;
   filter: contrast(1.08);
-  transform: translate(calc(var(--ax) * -4px), calc(var(--ay) * -4px))
-    scale(1.15);
+  transform: translate(calc(var(--ax) * -6px), calc(var(--ay) * -6px))
+    scale(1.2);
   transition: transform 0.12s linear;
 
   @media (prefers-reduced-motion: reduce) {
@@ -107,8 +107,8 @@
   opacity: 0.88;
   // scaled up (the wash and photo likewise) so the tilt and drift never expose the frame
   // colour behind them
-  transform: translate(calc(var(--ax) * -3px), calc(var(--ay) * -3px))
-    scale(1.12);
+  transform: translate(calc(var(--ax) * -4.5px), calc(var(--ay) * -4.5px))
+    scale(1.16);
   transition: transform 0.12s linear;
 
   @media (prefers-reduced-motion: reduce) {

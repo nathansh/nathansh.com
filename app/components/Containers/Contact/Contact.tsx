@@ -10,8 +10,8 @@ const Contact = () => {
   return (
     <Section id="contact" title="Contact" meta="email first">
       <p className={styles.copy}>
-        Happy to talk about frontend, design systems or building with agents.
-        Email is the best way to reach me.
+        Email is the best way to reach me. Frontend, design systems and working
+        with agents are all fair game.
       </p>
 
       <p className={styles.address}>

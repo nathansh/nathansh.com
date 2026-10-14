@@ -1,5 +1,6 @@
 export {
   FlashIcon,
+  LetterAIcon,
   SiClaudecode,
   SiCursor,
   SiModelcontextprotocol,

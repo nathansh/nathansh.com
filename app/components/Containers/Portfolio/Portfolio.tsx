@@ -22,7 +22,17 @@ const projects: Project[] = [
   {
     name: 'Soundmap',
     platform: { name: 'web', icon: LuGlobe },
-    tech: pickTools('Next.js', 'Supabase', 'MapLibre', 'WaveSurfer', 'BirdNET'),
+    tech: pickTools(
+      'Next.js',
+      'Supabase',
+      'MapLibre',
+      'WaveSurfer',
+      'BirdNET',
+      'YAMNet',
+      'Whisper',
+      'TensorFlow',
+      'Storybook',
+    ),
     body: [
       <>
         A public map of field recordings:{' '}
@@ -48,8 +58,10 @@ const projects: Project[] = [
       'Swift',
       'SwiftUI',
       'Xcode',
+      'WidgetKit',
       'MapKit',
       'StoreKit',
+      'Combine',
       'SF Symbols',
     ),
     body: [
@@ -62,6 +74,34 @@ const projects: Project[] = [
         Home screen widgets and a quiz make it playful. I wrote all of the
         content,{' '}
         <b>designed and built the marketing site, and ran the TikTok launch.</b>
+      </>,
+    ],
+  },
+  {
+    name: 'nathanshubert.com',
+    href: 'https://nathanshubert.com',
+    linkLabel: 'nathanshubert.com',
+    platform: { name: 'web', icon: LuGlobe },
+    tech: pickTools(
+      'Next.js',
+      'React',
+      'TypeScript',
+      'SCSS / CSS Modules',
+      'Vercel',
+    ),
+    body: [
+      <>
+        The home of my music:{' '}
+        <b>
+          a page for every release, a press kit, bios, touring and session
+          recording
+        </b>
+        , with the press quotes next to the records they are about.
+      </>,
+      <>
+        Six dependencies, content driven from config, structured data and a
+        generated sitemap for search, and cover art fetched by a script.{' '}
+        <b>It is how I build now: small, typed, and built with agents.</b>
       </>,
     ],
   },

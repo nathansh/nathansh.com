@@ -80,3 +80,22 @@ export const FlashIcon: IconType = (props) =>
       { tag: 'path', attr: { d: 'M8.9 12H14.6' }, child: [] },
     ],
   })(props);
+
+// A capital A in the same Lucide line style (24px box, 2px round stroke, no fill), for Agile:
+// the Agile Manifesto has no logo, so the initial stands in for it.
+export const LetterAIcon: IconType = (props) =>
+  GenIcon({
+    tag: 'svg',
+    attr: {
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: '2',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+    },
+    child: [
+      { tag: 'path', attr: { d: 'M5 20L12 4L19 20' }, child: [] },
+      { tag: 'path', attr: { d: 'M7.8 14H16.2' }, child: [] },
+    ],
+  })(props);

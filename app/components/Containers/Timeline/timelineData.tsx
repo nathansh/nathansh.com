@@ -94,7 +94,7 @@ export const timeline: TimelineEntry[] = [
   {
     era: 'Late 1990s',
     title: 'Web 1.0',
-    body: 'Built my first website by hand: tables for layout, spacer gifs for spacing.',
+    body: 'Built my first websites by hand: tables for layout, spacer gifs for spacing.',
     // The only Simple Icons HTML mark is the HTML5 shield, which didn't exist yet
     tech: [
       { name: 'HTML', icon: LuCodeXml },
@@ -128,7 +128,7 @@ export const timeline: TimelineEntry[] = [
   {
     era: '2005–2020',
     title: 'WordPress and web standards',
-    body: 'Freelancing since 2000 as Little Penguin Studio, mostly sites clients could run themselves. Deep in the web standards movement, building clean, CSS-driven sites. WordPress stayed the through-line for fifteen years.',
+    body: 'Freelancing since 2000 as Little Penguin Studio, mostly sites clients could run themselves. Deep in the web standards movement, building semantic, CSS-driven sites. WordPress stayed the through-line for fifteen years.',
     tech: [
       { name: 'HTML5', icon: SiHtml5 },
       { name: 'JavaScript', icon: SiJavascript },
@@ -158,7 +158,7 @@ export const timeline: TimelineEntry[] = [
   {
     era: '2012–2015',
     title: 'Responsive and component libraries',
-    body: 'At Domain7, pioneered responsive builds and introduced component libraries to the team, through reusable WordPress and Drupal themes, SCSS boilerplates, and Librarian, an open-source PHP tool for SCSS UI libraries.',
+    body: 'At Domain7, built the team’s first responsive sites and introduced component libraries, through reusable WordPress and Drupal themes, SCSS boilerplates, and Librarian, an open-source PHP tool for SCSS UI libraries.',
     tech: [
       { name: 'WordPress', icon: SiWordpress },
       { name: 'Drupal', icon: SiDrupal },
@@ -211,7 +211,7 @@ export const timeline: TimelineEntry[] = [
   {
     era: '2015–2019',
     title: 'React',
-    body: 'Moved to React: a WordPress API feeding React sites at Carter Hales, freelance Vue for Invoke, then leading frontend at MEC.',
+    body: 'Moved to React: built a WordPress API feeding React sites at Carter Hales, freelanced Vue for Invoke, then led frontend at MEC.',
     tech: [
       { name: 'React', icon: SiReact },
       { name: 'Redux', icon: SiRedux },
@@ -251,7 +251,6 @@ export const timeline: TimelineEntry[] = [
       { name: 'Jest', icon: SiJest },
       { name: 'Figma', icon: SiFigma },
       ...stack(
-        'Chakra UI',
         'Emotion',
         'styled-components',
         'Cypress',
@@ -276,14 +275,15 @@ export const timeline: TimelineEntry[] = [
     body: 'Moved to Next.js and TypeScript: frontend, server and API in one language, deployed on Vercel. The default for my own products, including Soundmap, launching soon.',
     tech: [
       { name: 'Next.js', icon: SiNextdotjs },
+      ...stack('Nuxt'),
       { name: 'Node', icon: SiNodedotjs },
       { name: 'TypeScript', icon: SiTypescript },
       { name: 'Supabase', icon: SiSupabase },
       { name: 'Vercel', icon: SiVercel },
       ...stack(
         'Prisma',
-        'Nuxt',
         'Tailwind',
+        'shadcn/ui',
         'Vite',
         'Vitest',
         'Playwright',
@@ -300,7 +300,7 @@ export const timeline: TimelineEntry[] = [
   {
     era: 'Now',
     title: 'Agentic engineering',
-    body: 'Claude Code and Cursor do the typing, and MCP servers connect them to real tools. Every change still lands as a pull request I review and own.',
+    body: 'Claude Code and Cursor write most of the code, and MCP servers connect them to real tools. Every change still lands as a pull request I review and own.',
     tech: [
       { name: 'Claude Code', icon: SiClaudecode },
       { name: 'Cursor', icon: SiCursor },

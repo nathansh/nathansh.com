@@ -68,7 +68,7 @@ export const companyGroups: CompanyGroup[] = [
       {
         name: 'Thinkific',
         logo: logo('thinkific', 461.01, 52.21),
-        note: 'staff engineer · design systems',
+        note: 'online courses · staff, design systems',
       },
       {
         name: 'MEC',

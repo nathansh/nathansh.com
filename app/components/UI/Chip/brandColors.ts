@@ -2,7 +2,11 @@
 // is dark so they read on the page's near-black. A name that is not here (generic Lucide
 // icons, and brands that are white or black anyway) falls back to the accent pink.
 export const brandColors: Record<string, string> = {
-  Electron: '#47B8C8',
+  TensorFlow: '#FF8F00',
+  Firebase: '#FFCA28',
+  Vuex: '#4FC08D',
+  Sentry: '#8E6FD8',
+  Whisper: '#10A37F',
   Mocha: '#B58A63',
   Chai: '#D2423C',
   Underscore: '#3A9AD9',
@@ -38,7 +42,6 @@ export const brandColors: Record<string, string> = {
   Bootstrap: '#8F6BD8',
   Bower: '#EF5734',
   CSS: '#33A9DC',
-  'Chakra UI': '#38B2AC',
   'Claude Code': '#D97757',
   Composer: '#C58A55',
   Confluence: '#2684FF',

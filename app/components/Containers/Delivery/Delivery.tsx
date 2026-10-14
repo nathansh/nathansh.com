@@ -32,8 +32,7 @@ const steps = [
     label: 'Test',
     body: (
       <>
-        Tests are cheap now, so there is no excuse to skip them. Before a pull
-        request exists, the change has passed{' '}
+        Tests are cheap now. Before a pull request exists, the change has passed{' '}
         <b>unit tests, end-to-end tests and extensive agent-driven testing</b>{' '}
         against the spec’s own success criteria.
       </>
