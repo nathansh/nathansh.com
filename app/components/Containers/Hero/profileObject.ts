@@ -17,7 +17,7 @@ const profileObject = `const nathansh = useTalent({
     "Vue",
     "Next.js",
   ],
-  agents: [
+  agentic: [
     "Claude Code",
     "Cursor",
     "MCP",
