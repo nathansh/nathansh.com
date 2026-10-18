@@ -15,6 +15,14 @@
   }
 }
 
+// The title bar and the code: fills the panel above the footer
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .bar {
   display: flex;
   align-items: center;
@@ -25,6 +33,16 @@
   font-family: var(--mono);
   font-size: 11px;
   color: var(--fg-dim);
+
+  // Stays pinned under the top bar while the code scrolls past, like a real editor's tab bar.
+  // Glass like the section title bars, so the code is blurred under it, not cut.
+  @include variables.row-up {
+    position: sticky;
+    top: calc(var(--tile) + env(safe-area-inset-top, 0px));
+    z-index: 2;
+    background: color-mix(in srgb, var(--ink-800) 72%, transparent);
+    backdrop-filter: blur(10px);
+  }
 }
 
 .file {
