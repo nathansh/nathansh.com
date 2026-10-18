@@ -1,0 +1,89 @@
+@use '@/style/variables';
+
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0 1.5rem;
+  height: var(--tile);
+  border-bottom: 1px solid var(--rule-lit);
+  // Content scrolls under the bar, so the glass blurs what is behind it
+  background: color-mix(in srgb, var(--ink-800) 72%, transparent);
+  backdrop-filter: blur(10px);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  @include variables.gutter;
+
+  // The status sits above the hero panel's own status label, so on desktop it takes the
+  // panel's 0.9rem inset on the right and the two right edges line up
+  @include variables.desktop {
+    padding-inline-end: 0.9rem;
+  }
+}
+
+.brand {
+  flex: none;
+  font-weight: 500;
+
+  i {
+    font-style: normal;
+    color: var(--fg-dim);
+  }
+}
+
+.nav {
+  display: flex;
+  gap: 0 1.1rem;
+  min-width: 0;
+  margin-right: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  color: var(--fg-mid);
+
+  // One row on phones: the links scroll sideways instead of wrapping the bar taller
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  a {
+    flex: none;
+  }
+
+  a:hover {
+    color: var(--fg);
+  }
+
+  // The section in view: full strength with a thin underline in the accent
+  a[aria-current='location'] {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+}
+
+.status {
+  display: none;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  white-space: nowrap;
+
+  // Hidden on tablets, where the wider gutters leave the nav no room for it
+  @include variables.desktop {
+    display: flex;
+  }
+
+  // city, the pulsing dot as the divider, then the time
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}

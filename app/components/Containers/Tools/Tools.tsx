@@ -1,28 +1,28 @@
-import React from 'react';
+import clsx from 'clsx';
 
 import Section from '@/components/Layout/Section';
-import SectionHeader from '@/components/UI/Typography/SectionHeader';
-import SectionSubheader from '@/components/UI/Typography/SectionSubheader';
-import ToolBadges from '@/components/Containers/ToolBadges';
-import toolsData from './toolsData';
+import Chip from '@/components/UI/Chip';
+
+import styles from './Tools.module.scss';
+import { toolGroups } from './toolsData';
 
 const Tools = () => {
   return (
-    <Section isNarrow>
-      <SectionHeader text="Tools" />
-
-      <p>
-        I use a versatile set of tools to help build efficient, maintainable
-        interfaces and design systems. My stack includes modern frontend
-        frameworks, UI design tools, prototyping software, and version control —
-        plus a few legacy platforms I&apos;ve wrangled along the way.
-      </p>
-
-      <div>
-        {Object.entries(toolsData).map(([type, tools]) => (
-          <div key={type}>
-            <SectionSubheader>{type}</SectionSubheader>
-            <ToolBadges tools={tools} />
+    <Section id="stack" title="Stack" meta="Evolving Toolbox">
+      <div className={styles.stack}>
+        {toolGroups.map(({ label, lead, muted, tools }) => (
+          <div
+            key={label}
+            className={clsx(styles.group, { [styles.lead]: lead })}
+          >
+            <h3 className={clsx(styles.label, { [styles.dim]: muted })}>
+              {label}
+            </h3>
+            <ul className={styles.chips}>
+              {tools.map(({ name, icon }) => (
+                <Chip key={name} name={name} icon={icon} lead={lead} />
+              ))}
+            </ul>
           </div>
         ))}
       </div>

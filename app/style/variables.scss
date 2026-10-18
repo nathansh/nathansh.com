@@ -1,58 +1,280 @@
-// Source theme colors
-$color-dracula-background: #20212c;
-$color-dracula-surface: #282a36;
-$color-dracula-current-line: #44475a;
-$color-dracula-foreground: #f8f8f2;
-$color-dracula-comment: #6272a4;
-$color-dracula-cyan: #8be9fd;
-$color-dracula-green: #50fa7b;
-$color-dracula-orange: #ffb86c;
-$color-dracula-pink: #ff79c6;
-$color-dracula-purple: #bd93f9;
-$color-dracula-red: #ff5555;
-$color-dracula-yellow: #f1fa8c;
+@use 'sass:math';
 
-// Colour usage, from css variables to allow theme switching
-$color-background: var(--color-background);
-$color-foreground: var(--color-foreground);
-$color-header: var(--color-header);
-$color-highlight: var(--color-highlight);
+// Everything in the layout sits on one 56px tile. The page background is a hairline
+// grid of that tile (with a fainter line every half tile). Widths are whole tiles and
+// every height is a multiple of 28px, so rules land on grid lines with no script.
+$tile: 56px;
 
-// Breakpoints
-$breakpoint-small: 37.5rem;
-$breakpoint-medium: 58rem;
-$breakpoint-large: 64rem;
+// Breakpoints (media queries cannot read custom properties)
+$bp-row: 720px; // label/value rows go two-column
+$bp-desktop: 940px; // hero splits, wider gutters
+$bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
 
-// Page dimensions
-$page-max-width: 80rem;
-$page-content-width: 73.75rem;
-$page-content-width-small: 48.75rem;
+@mixin row-up {
+  @media (min-width: $bp-row) {
+    @content;
+  }
+}
 
-$font-weight-normal: 400;
-$font-weight-bold: 600;
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
 
-$z-index-top: 10;
+@mixin shell-full {
+  @media (min-width: $bp-shell) {
+    @content;
+  }
+}
+
+// Section gutters: 16px on phones, 55px from the row breakpoint up so content starts on
+// tile line 1 wherever the grid is in use (the shell is rounded to whole tiles from there)
+@mixin gutter {
+  padding-inline: 16px;
+
+  @include row-up {
+    padding-inline: 55px;
+  }
+}
+
+// Baseline rhythm. Plex's ascent plus descent is 1.3em, so in a line box of height L the
+// baseline sits L/2 + 0.375em from the top. Text blocks start on multiples of 28px, so
+// shifting each style by the difference puts every baseline on y = 27 (mod 28): the pixel
+// row of a drawn grid line for every second line, and of the half-tile between.
+// Headings with a 56px line use $period: 56px so both lines land on drawn lines.
+@function baseline-shift($size, $line-height, $period: 28px) {
+  $shift: ($period - 1px) - (math.div($line-height, 2) + $size * 0.375);
+
+  @while $shift > math.div($period, 2) {
+    $shift: $shift - $period;
+  }
+
+  @while $shift < -1 * math.div($period, 2) {
+    $shift: $shift + $period;
+  }
+
+  @return math.round($shift);
+}
+
+@mixin type($size, $line-height: 28px, $period: 28px) {
+  position: relative;
+  top: baseline-shift($size, $line-height, $period);
+  font-size: $size;
+  line-height: $line-height;
+}
+
+@mixin gradient-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@mixin label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// One icon weight and size. react-icons renders line icons (Lucide) with fill="none"
+// and brand marks with a fill, so the selector tells them apart.
+@mixin icon($size: 13px) {
+  width: $size;
+  height: $size;
+  flex: none;
+  opacity: 0.8;
+
+  &[fill='none'] {
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.9;
+  }
+}
+
+@mixin icon-gradient {
+  opacity: 1;
+
+  &:not([fill='none']) {
+    fill: url(#grad);
+  }
+
+  &[fill='none'] {
+    stroke: url(#grad);
+  }
+}
+
+// Round a band's height up to a whole tile, in CSS. Every height on the page is already a
+// multiple of 28px (28px lines, 28px chip cells, 28px padding), so this adds nothing or
+// one more 28px line, at the bottom. calc-size() is in Chromium (129+) only for now;
+// elsewhere the band keeps its natural height, a multiple of 28px, and its rule lands
+// half a tile off a drawn line at worst. The Sass round() is bypassed by interpolation.
+// Use `height` for a block that sizes to its content, and `min-height` with max-content
+// for one that may also be stretched by a grid or flex parent (so it can still grow).
+@mixin snap($property: height, $basis: auto) {
+  @supports (height: #{'calc-size(auto, round(up, size, 56px))'}) {
+    #{$property}: #{'calc-size(' + $basis + ', round(up, size, 56px))'};
+  }
+}
+
+// Table rows: side rules on the list, a bottom rule per row, label then value.
+// With the label column at 183px the value column starts on tile line 5.
+@mixin table {
+  border-inline: 1px solid var(--rule-lit);
+}
+
+// Subtle hover for a row or box. A gradient layer, not a background colour, so it adds to
+// the surface behind it instead of replacing it. Mouse only.
+@mixin hoverable {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-image: linear-gradient(var(--hover), var(--hover));
+    }
+  }
+}
+
+// The lit edge: a 1px ring painted over a box's border, filled with the page gradient in a
+// circle around the pointer, so the edge glows where the mouse is and fades away from it.
+// The box needs data-edge, which makes GridSpotlight set --ex and --ey (the pointer's
+// position inside it). $inset moves the ring: -1px lays it over the box's own border.
+// Mouse only.
+@mixin edge-glow($radius: 64px, $inset: -1px) {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: $inset;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    background: radial-gradient(
+      $radius circle at var(--ex, 50%) var(--ey, 50%),
+      #ff2d95 0%,
+      #b23cf0 40%,
+      #4f5bff 70%,
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    // above its neighbours, so the ring's outer pixel is not covered by the next box
+    &:hover {
+      z-index: 1;
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+// The glowing edge from the current-role cell, on hover: a 2px gradient bar down the row's
+// left edge with a soft pink glow, over the table's left rule. For the full-width rows
+// (process, timeline, work, leadership, stack).
+@mixin row-accent {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 2px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    background: linear-gradient(to bottom, #ff2d95, #b23cf0 55%, #4f5bff);
+    box-shadow: 0 0 14px 1px rgba(255, 45, 149, 0.4);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+@mixin row {
+  @include hoverable;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 0 20px;
+  // 28px above and below the text, so a row is a whole number of lines tall and its
+  // text is centred in it. The rule is drawn inside the box, so it adds no height.
+  padding: 28px 20px;
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
+  @include snap;
+
+  @include row-up {
+    grid-template-columns: var(--label-col) 1fr;
+    align-items: start;
+  }
+}
 
 @mixin global-variables {
   :root {
-    // Dracula theme
-    --dracula-background: #{$color-dracula-background};
-    --dracula-surface: #{$color-dracula-surface};
-    --dracula-current-line: #{$color-dracula-current-line};
-    --dracula-foreground: #{$color-dracula-foreground};
-    --dracula-comment: #{$color-dracula-comment};
-    --dracula-cyan: #{$color-dracula-cyan};
-    --dracula-green: #{$color-dracula-green};
-    --dracula-orange: #{$color-dracula-orange};
-    --dracula-pink: #{$color-dracula-pink};
-    --dracula-purple: #{$color-dracula-purple};
-    --dracula-red: #{$color-dracula-red};
-    --dracula-yellow: #{$color-dracula-yellow};
+    color-scheme: dark;
 
-    // Colour usage
-    --color-background: var(--dracula-background);
-    --color-foreground: var(--dracula-foreground);
-    --color-header: var(--dracula-cyan);
-    --color-highlight: var(--dracula-pink);
+    --tile: #{$tile};
+    --line: 28px;
+    --label-col: 183px;
+
+    --ink-900: #040404;
+    --ink-800: #090909;
+    --ink-700: #0e0e0e;
+    // Raised surfaces (the Now blocks, contact boxes): the same dark, but glass, so the
+    // page grid shows through them like the shell
+    --raised: color-mix(in srgb, var(--ink-700) 55%, transparent);
+    // The tint a row or box takes on hover: a wash of the text colour over whatever is
+    // behind it, so it works on glass and on the raised surfaces alike
+    --hover: color-mix(in srgb, var(--fg) 4%, transparent);
+    --rule: #181818;
+    --rule-lit: #262626;
+    --fg: #ececec;
+    --fg-mid: #9a9a9a;
+    // text colours: fg-dim is 4.6:1 or better on every surface, the floor for body-size
+    // text. Decorative rules and dots use --rule-lit instead.
+    --fg-dim: #808080;
+
+    --signal: #ff2d95;
+    --signal-dim: #7d2a55;
+    --violet: #b23cf0;
+    --grad: linear-gradient(
+      100deg,
+      #ff1f8e 0%,
+      #ff2d95 32%,
+      #de3fc9 70%,
+      var(--violet) 100%
+    );
+    --grad-dim: linear-gradient(100deg, #7d2a55 0%, #6a2a8f 100%);
+
+
+    // Syntax colours: keywords take the accent, calls its violet end, keys and
+    // punctuation stay quiet. Strings and numbers are the only off-palette hues.
+    --syn-keyword: #ff6fb5;
+    --syn-call: #d08cff;
+    --syn-key: #b8b8b8;
+    --syn-punct: #7a7a7a;
+    --syn-string: #8fe3c8;
+    --syn-number: #ffb38a;
+    --syn-comment: #808080;
+
+    --mono: var(--font-plex-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+    --sans:
+      var(--font-plex-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
 }

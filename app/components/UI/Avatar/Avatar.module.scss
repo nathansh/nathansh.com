@@ -1,55 +1,117 @@
-@use '../../../style/variables.scss';
+@use '@/style/variables';
 
-$avatar-size: 160px;
-$avatar-size-small: 100px;
-
+// Two tiles square on desktop. The extra pixel puts the right border on a grid line (like
+// the tables), and the -1px top margin puts the top border on one too; the net height in
+// the layout stays exactly two tiles. Everything else is a multiple of 28px.
 .avatar {
-  width: $avatar-size;
-  height: $avatar-size;
+  --ax: 0;
+  --ay: 0;
   position: relative;
+  flex: none;
+  perspective: 440px;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 28px;
 
-  @media (max-width: variables.$breakpoint-medium) {
-    width: $avatar-size-small;
-    height: $avatar-size-small;
+  // The -1px top margin puts the top border on a grid line; the net height is two tiles,
+  // so the eyebrow follows on the next tile line
+  @include variables.desktop {
+    width: 113px;
+    height: 113px;
+    margin-top: -1px;
+    margin-bottom: 0;
   }
 }
 
-.drop {
-  transition: all 0.1s ease-in-out;
-  border-radius: 50%;
-  background-color: variables.$color-highlight;
-  width: $avatar-size;
-  height: $avatar-size;
+// Photo and outline tilt as one rigid piece, so they never move against each other
+.tilt {
   position: absolute;
-  top: 2px;
-  left: 2px;
-  box-shadow: 6px 6px 0 0 rgba(0, 0, 0, 0.2);
+  inset: 0;
+  transform-style: preserve-3d;
+  // The side nearest the cursor tips away from you: right edge back when the mouse is to
+  // the right, bottom edge back when it is low. Level (and on the grid) at rest.
+  transform: rotateX(calc(var(--ay) * -13deg)) rotateY(calc(var(--ax) * 13deg));
+  transition: transform 0.12s linear;
 
-  @media (max-width: variables.$breakpoint-medium) {
-    width: $avatar-size-small;
-    height: $avatar-size-small;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
-.photoContainer {
+// The old avatar's offset "drop": an outline square set back behind the photo
+.drop {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rule-lit);
+  transform: translate3d(7px, 7px, -16px);
+}
+
+.frame {
   position: relative;
-  transition: all 0.1s ease-in-out;
-  transform: translate(-0.25rem, -0.25rem);
-  width: $avatar-size;
-  height: $avatar-size;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  mix-blend-mode: luminosity;
-
-  @media (max-width: variables.$breakpoint-medium) {
-    width: $avatar-size-small;
-    height: $avatar-size-small;
-  }
 }
 
+// The outline is drawn over the photo rather than around it, so the portrait runs right to
+// the edge and no solid frame colour shows through when it tilts
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rule-lit);
+  pointer-events: none;
+}
+
+// The gradient the portrait is blended over: the same pink to indigo as the caret
+.wash {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(135deg, #ff2d95 0%, #b23cf0 55%, #4f5bff 100%);
+  transform: translate(calc(var(--ax) * 6px), calc(var(--ay) * 6px));
+  transition: transform 0.12s linear;
+}
+
+// The fallback before the dots are drawn: luminosity keeps the photo's light and dark
+// and takes its colour from the gradient
 .photo {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(1.1);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  mix-blend-mode: luminosity;
+  filter: contrast(1.08);
+  transform: translate(calc(var(--ax) * -6px), calc(var(--ay) * -6px))
+    scale(1.2);
+  transition: transform 0.12s linear;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Once the halftone is drawn it replaces the photo
+.avatar[data-ready='true'] .photo {
+  opacity: 0;
+}
+
+// The dots: drawn at the frame's exact size, and drifting a little against the gradient
+.dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  // scaled up (the wash and photo likewise) so the tilt and drift never expose the frame
+  // colour behind them
+  transform: translate(calc(var(--ax) * -4.5px), calc(var(--ay) * -4.5px))
+    scale(1.16);
+  transition: transform 0.12s linear;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }

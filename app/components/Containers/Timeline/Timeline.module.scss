@@ -1,0 +1,200 @@
+@use '@/style/variables';
+
+.timeline {
+  @include variables.table;
+}
+
+// Each entry is a whole number of 28px lines. Inside it:
+//   top     a 56px first row holding the date and the title, both bottom-aligned so
+//           their baselines sit together on the drawn grid line at y = 55 (the same
+//           place in every entry, however long the text), then the description on the
+//           lines below
+//   tech    the chips, a fixed gap under the description whatever its length
+// Every part is a multiple of 28px (the title row 56, the text lines, the chip lines,
+// the 28px under them), so the entry is a whole number of lines tall without any
+// rounding. The bottom rule is an inset shadow, so it adds no height.
+.entry {
+  @include variables.hoverable;
+  @include variables.row-accent;
+  position: relative;
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
+  @include variables.snap;
+
+  &:last-child {
+    background: var(--raised);
+  }
+
+  // Rail: one 1px line on tile line 4 (desktop) running the full height of the entry,
+  // trimmed to start and end at the dot (centre 50px down) on the first and last entry
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 19px;
+    width: 1px;
+    background: var(--rule-lit);
+
+    @include variables.row-up {
+      left: 167px;
+    }
+  }
+
+  &:first-child::before {
+    top: 50px;
+  }
+
+  &:last-child::before {
+    bottom: auto;
+    height: 50px;
+  }
+}
+
+.top,
+.tech {
+  padding-left: 44px;
+  padding-right: 20px;
+
+  @include variables.row-up {
+    padding-left: 20px;
+  }
+}
+
+.top {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 56px auto auto;
+  align-content: start;
+  // up over the date strip above it (and its margin)
+  margin-top: calc(-56px - 22px);
+
+  @include variables.row-up {
+    grid-template-columns: 123px 1fr;
+    grid-template-rows: 56px auto;
+  }
+}
+
+// The date and the dot ride in a sticky strip at the top of the entry, so on wider screens they
+// stay pinned just under the section's title bar while the entry scrolls past, and hand over to the next
+// entry's at its edge. The strip is the entry's first row (56px): the date sits on its bottom
+// line, the dot 46px down. The title is pulled up over it, so the entry's height is the same
+// as with no strip. On phones the strip does not stick, since the text runs under it.
+.pin {
+  position: relative;
+  z-index: 1;
+  height: 56px;
+  // A margin below the strip: it can only travel until its margin box meets the bottom of the
+  // entry, so it comes to rest 22px short, with the dot level with the middle of the entry's
+  // last tile instead of touching the rule under it. The title's pull-up below includes it.
+  margin-bottom: 22px;
+  pointer-events: none;
+
+  @include variables.row-up {
+    position: sticky;
+    // two tiles down (the top bar, then the section's own pinned title bar), less the 28px of
+    // the strip that sits above the date, so the date line starts right under the title bar
+    top: calc(var(--tile) * 2 - 28px + env(safe-area-inset-top, 0px));
+  }
+}
+
+.pinInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: end;
+  height: 100%;
+  padding-left: 44px;
+
+  @include variables.row-up {
+    grid-template-columns: 123px;
+    padding-left: 20px;
+  }
+}
+
+// the dot: 9px tall, centre 50px down, level with the date's x-height
+.dot {
+  position: absolute;
+  left: 15px;
+  top: 46px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--fg-dim);
+  border-radius: 50%;
+  background: var(--ink-900);
+
+  @include variables.row-up {
+    left: 163px;
+  }
+}
+
+.nowDot {
+  left: 15px;
+  top: 46px;
+
+  @include variables.row-up {
+    left: 163px;
+  }
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  // Chips are 28px cells that carry their own spacing. The text above leaves a little air
+  // already, and 28px below balances the 35px or so above the title.
+  padding-top: 14px;
+  padding-bottom: 14px;
+
+  @include variables.row-up {
+    padding-left: 223px;
+  }
+}
+
+.entry:last-child {
+  .era {
+    @include variables.gradient-text;
+  }
+}
+
+// Date and title share the first row and sit on its bottom line. On phones they stack:
+// the date in the first row, the title and description on the lines below.
+.era {
+  @include variables.label;
+  @include variables.type(11px);
+  color: var(--fg-mid);
+
+  @include variables.row-up {
+    text-align: right;
+  }
+}
+
+.plural {
+  text-transform: lowercase;
+}
+
+.title {
+  @include variables.type(16px);
+  // on phones the title and description sit on the lines below the first (date) row
+  grid-row: 2;
+  font-weight: 500;
+  color: var(--fg);
+
+  @include variables.row-up {
+    grid-area: 1 / 2;
+    align-self: end;
+    margin-left: 80px;
+  }
+}
+
+.body {
+  @include variables.type(16px);
+  grid-row: 3;
+  min-width: 0;
+  color: var(--fg-mid);
+
+  @include variables.row-up {
+    grid-area: 2 / 2;
+    margin-left: 80px;
+  }
+}

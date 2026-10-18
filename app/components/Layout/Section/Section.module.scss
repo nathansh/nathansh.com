@@ -1,33 +1,54 @@
-@use '../../../style/variables.scss';
+@use '@/style/variables';
 
+// top tile + head tile + blocks (whole tiles) + bottom tile, the last pixel being the rule
 .section {
-  max-width: variables.$page-max-width;
-  margin: 0 auto;
-  padding: 3rem 3rem;
+  // Anchors land the head row flush under the top bar: the html scroll-padding clears the
+  // bar and this cancels the section's own top tile, which would leave a blank tile above
+  scroll-margin-top: calc(-1 * var(--tile));
+  padding-top: var(--tile);
+  @include variables.snap;
+  padding-bottom: var(--tile);
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
+  @include variables.gutter;
+}
 
-  @media (max-width: variables.$breakpoint-medium) {
-    padding: 2rem;
+// The head row's bottom rule doubles as the top edge of the block under it
+.head {
+  @include variables.label;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  min-height: var(--tile);
+  @include variables.snap;
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
+
+  // From the two column layout up the head pins itself one tile down, under the top bar,
+  // for as long as its section is on screen; the next section's head then takes its place.
+  // Its rule stays on a grid line because the offset and the height are both one tile.
+  // Glass like the top bar, so what scrolls under it is blurred, not cut.
+  @include variables.row-up {
+    position: sticky;
+    top: calc(var(--tile) + env(safe-area-inset-top, 0px));
+    z-index: 5;
+    background: color-mix(in srgb, var(--ink-800) 72%, transparent);
+    backdrop-filter: blur(10px);
   }
+}
 
-  @media (max-width: variables.$breakpoint-small) {
-    padding: 1rem;
+.title {
+  @include variables.type(11px);
+  letter-spacing: 0.08em;
+  color: var(--fg);
+
+  &::before {
+    content: '// ';
+    color: var(--fg-dim);
   }
 }
 
-.narrow {
-  max-width: calc(variables.$page-content-width-small + 6rem);
-}
-
-.noPadding {
-  padding: 0;
-}
-
-.noPaddingX {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.noPaddingY {
-  padding-top: 0;
-  padding-bottom: 0;
+.meta {
+  @include variables.type(11px);
+  color: var(--fg-dim);
 }

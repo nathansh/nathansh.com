@@ -1,28 +1,91 @@
-@use '../../../style/variables.scss';
+@use '@/style/variables';
 
+// The bottom rule is an inset shadow, not a border, so the band's height stays a whole
+// number of tiles.
 .hero {
-  color: var(--color-highlight);
-  max-width: 55rem;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  padding: 10rem 0 1rem;
-  width: 75%;
-  flex-direction: row;
-  justify-content: space-between;
-  gap: 3.5rem;
-  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  // Stacked, the rows keep their own heights and the extra from rounding the hero up to
+  // whole tiles collects at the bottom. Stretching would split it between both rows and
+  // push their rules off the grid.
+  align-content: start;
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
 
-  @media (max-width: variables.$breakpoint-medium) {
-    width: 100%;
-    flex-direction: column;
-    padding: 1rem 0 0;
-    gap: 1rem;
+  // The copy column is whole tiles less the shell's 1px rule, so the panel's left border
+  // lands on a tile line at any width (615px at the full 1233px shell, line 11)
+  @include variables.desktop {
+    grid-template-columns: calc(#{'round(50%, 56px)'} - 1px) 1fr;
+    align-content: stretch;
   }
 }
 
-.avatar {
-  flex-shrink: 0;
+// Every element's height and margin here is a multiple of 28px, and the headline starts
+// on a tile line, so its two baselines land on drawn grid lines and the lede and meta
+// baselines on the half-tile grid between.
+.copy {
+  @include variables.snap(min-height, max-content);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 56px 16px 28px;
+  border-bottom: 1px solid var(--rule-lit);
+
+  @include variables.desktop {
+    padding: 168px 28px 56px 55px;
+    border-bottom: 0;
+  }
+}
+
+.eyebrow {
+  @include variables.type(11px);
+  // half a rem of air under the avatar, taken back out of the gap to the headline
+  // (see .title) so the headline stays on its tile line
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+// Two balanced lines at 48px on 56px leading (one tile), so each baseline sits on a
+// drawn grid line. The gradient sits on "agentic", the differentiator; "Senior" and the
+// role stay plain so the headline still reads as a senior product engineer.
+.title {
+  @include variables.type(48px, 56px, 56px);
+  margin: calc(28px - 0.5rem) 0 0;
+  letter-spacing: -0.03em;
+}
+
+.highlight {
+  @include variables.gradient-text;
+}
+
+.lede {
+  @include variables.type(18px);
+  max-width: 30rem;
+  margin-top: 28px;
+  color: var(--fg-mid);
+
+  b {
+    font-weight: 500;
+    color: var(--fg);
+  }
+}
+
+.meta {
+  display: grid;
+  margin-top: 28px;
+  font-family: var(--mono);
+  color: var(--fg-mid);
+
+  div {
+    @include variables.type(11.5px);
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0.75rem;
+  }
+
+  dt {
+    color: var(--fg-dim);
+  }
 }

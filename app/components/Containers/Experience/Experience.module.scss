@@ -1,3 +1,242 @@
-.saas {
-  margin-bottom: 5rem;
+@use '@/style/variables';
+
+.now {
+  @include variables.snap;
+  display: grid;
+  align-content: start;
+  gap: 0 20px;
+  // 28px above and below the text; the bottom rule is inside the box, so no extra height
+  padding: 28px 20px;
+  border-inline: 1px solid var(--rule-lit);
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
+  background: var(--raised);
+
+  @include variables.row-up {
+    grid-template-columns: var(--label-col) 1fr;
+    align-items: start;
+  }
+}
+
+.nowLabel {
+  @include variables.label;
+  @include variables.type(11px);
+  @include variables.gradient-text;
+}
+
+.nowBody {
+  @include variables.type(16px);
+  color: var(--fg-mid);
+
+  b {
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  a {
+    color: var(--signal);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.groups {
+  @include variables.table;
+}
+
+.groupTitle {
+  @include variables.label;
+  display: flex;
+  align-items: center;
+  height: var(--tile);
+  padding: 0 20px;
+  border-bottom: 1px solid var(--rule-lit);
+  color: var(--fg-dim);
+}
+
+// Cells are one tile tall with a left and bottom rule. The list bleeds 1px over the
+// side rules so the first column's left rule and the container's are the same line.
+.cells {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-inline: -1px;
+
+  // Column widths are whole tiles (the shell is too), so every divider lands on a grid
+  // line; the last column takes whatever whole tiles are left
+  @include variables.row-up {
+    grid-template-columns: #{'round(50%, 56px)'} 1fr;
+  }
+
+  @include variables.desktop {
+    grid-template-columns: repeat(2, #{'round(33.333%, 56px)'}) 1fr;
+  }
+
+  // The list is 1121px wide here (20 tiles and a rule), so four columns of 280px put
+  // every divider on a grid line. The last column takes the extra pixel.
+  @include variables.shell-full {
+    grid-template-columns: repeat(3, 280px) 1fr;
+  }
+}
+
+.cell {
+  @include variables.hoverable;
+  // the lit edge lies on this cell's own left and bottom rules and on the neighbours' (above
+  // and right), so a cell lights as a whole box
+  @include variables.edge-glow(150px, -1px -1px 0 0);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  container-type: inline-size;
+  min-width: 0;
+  height: var(--tile);
+  padding: 0 14px;
+  border-bottom: 1px solid var(--rule-lit);
+  border-left: 1px solid var(--rule-lit);
+
+  // The name and the logo share the first line; the title takes the full width below it
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    height: 20px;
+  }
+
+  // The logo sits at the right and keeps its shape. It is the SVG used as a mask over a
+  // flat fill, so its colour is ours to set: faded at rest so the name stays the first
+  // read, and the page gradient on hover. One height for every wordmark so they weigh alike;
+  // max-width stops a long one crowding the name. Tall marks set their own height and
+  // overflow the line a little, which the cell's spare padding absorbs.
+  .logo {
+    // centred on the cell, level with the middle of the name and the note together
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    translate: 0 -50%;
+    pointer-events: none;
+    display: block;
+    height: var(--logo-h, 16px);
+    aspect-ratio: var(--logo-ratio);
+    max-width: 56px;
+    background: var(--fg);
+    opacity: 0.4;
+    mask: var(--logo-src) right center / contain no-repeat;
+    transition: opacity 0.15s ease;
+  }
+
+  &:hover .logo {
+    background: var(--grad);
+    opacity: 1;
+  }
+
+  // The text stops short of the logo (--logo-w is the logo's width; with no logo the
+  // variable is unset and the padding comes to zero)
+  .head,
+  em {
+    padding-right: calc(var(--logo-w, -8px) + 8px);
+  }
+
+  strong {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  em {
+    margin-top: 3px;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-style: normal;
+    line-height: 16px;
+    color: var(--fg-dim);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+// The current role: a raised surface, a gradient edge on the left and a gradient note, the
+// same treatment as the "Now" label above. Its logo is at full strength.
+.cell.current {
+  position: relative;
+  background-color: var(--raised);
+
+  // The cell's own left rule, redrawn in the gradient over the grey one
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: -1px;
+    width: 1px;
+    background: linear-gradient(to bottom, #ff2d95, #b23cf0 55%, #4f5bff);
+  }
+
+  em {
+    @include variables.gradient-text;
+  }
+
+  .logo {
+    background: var(--grad);
+    opacity: 1;
+  }
+}
+
+// In a cell too narrow for the name and a logo side by side, the name wins
+@container (max-width: 249px) {
+  .logo {
+    display: none;
+  }
+}
+
+// A group's last cell closes the row on its right when the row is short. The line goes just
+// outside the cell, on the same pixel as the left rule of the cell that would sit there
+// (a border inside the cell would be a pixel off). When the row is full the cell already
+// meets the table's own rule, so the offset is zero and nothing is drawn. --empty-* come
+// from the component: how many columns are left empty after this cell at each layout.
+.cell:last-child {
+  --_empty: 0;
+  box-shadow: calc(min(var(--_empty), 1) * 1px) 0 0 0 var(--rule-lit);
+
+  @include variables.row-up {
+    --_empty: var(--empty-narrow, 0);
+  }
+
+  @include variables.desktop {
+    --_empty: var(--empty, 0);
+  }
+
+  @include variables.shell-full {
+    --_empty: var(--empty-wide, 0);
+  }
+}
+
+// Leadership rows: the same row, label and body treatment as the process section
+.leadershipRow {
+  @include variables.row;
+  @include variables.row-accent;
+}
+
+.leadershipLabel {
+  @include variables.label;
+  @include variables.type(11px);
+  @include variables.gradient-text;
+}
+
+.leadershipBody {
+  @include variables.type(16px);
+  min-width: 0;
+  color: var(--fg-mid);
+
+  b {
+    font-weight: 500;
+    color: var(--fg);
+  }
 }

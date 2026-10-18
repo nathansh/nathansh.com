@@ -1,0 +1,80 @@
+@use '@/style/variables';
+
+// One line of the 28px rhythm. The 5px on the right is the gap to the next chip.
+.cell {
+  display: flex;
+  align-items: center;
+  height: var(--line);
+  padding-right: 5px;
+}
+
+// border 1 + padding 3 + line 16 + padding 3 + border 1 = 24px, centred in the cell
+.chip {
+  @include variables.edge-glow(64px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 8px;
+  border: 1px solid var(--rule-lit);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--fg-mid);
+  white-space: nowrap;
+  // A faint fill, no blur (dozens of blurred layers are costly), so the chip keeps its own
+  // surface on top of a hovered row instead of dissolving into it
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  // Mouse only. The lead chips keep their gradient border (it is a border image), so
+  // they get the brighter fill and text without a border change.
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--fg);
+      background: color-mix(in srgb, var(--fg) 10%, transparent);
+      border-color: var(--fg-dim);
+    }
+
+    // The other chips light up in the tool's own colour (--brand, set from its name), or
+    // the accent pink when it has none
+    &:not(.lead):hover {
+      background: color-mix(
+        in srgb,
+        var(--brand, var(--signal)) 14%,
+        transparent
+      );
+      border-color: color-mix(
+        in srgb,
+        var(--brand, var(--signal)) 65%,
+        transparent
+      );
+
+      .icon {
+        color: var(--brand, var(--signal));
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// Lead chips keep their own gradient border, so they skip the lit edge
+.lead::after {
+  display: none;
+}
+
+.icon {
+  @include variables.icon(14px);
+  transition: color 0.15s ease;
+}
+
+.lead {
+  color: var(--fg);
+  border-image: var(--grad-dim) 1;
+
+  .icon {
+    @include variables.icon-gradient;
+  }
+}

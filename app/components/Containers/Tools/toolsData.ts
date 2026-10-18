@@ -1,247 +1,360 @@
+import type { IconType } from 'react-icons';
 import {
-  FaReact,
-  FaVuejs,
-  FaSass,
-  FaDrupal,
-  FaNodeJs,
-  FaRss,
-  FaSwift,
-} from 'react-icons/fa';
-import { RiNextjsLine, RiVercelLine } from 'react-icons/ri';
-import { GrSwift } from 'react-icons/gr';
+  LuAppWindow,
+  LuAudioWaveform,
+  LuBird,
+  LuBlocks,
+  LuBot,
+  LuBoxes,
+  LuBraces,
+  LuCalendar,
+  LuCaptions,
+  LuCompass,
+  LuDrama,
+  LuEar,
+  LuFileText,
+  LuFlaskConical,
+  LuFolderUp,
+  LuGitFork,
+  LuGitMerge,
+  LuInbox,
+  LuKanban,
+  LuLayers,
+  LuListChecks,
+  LuListTree,
+  LuMap,
+  LuMonitorPlay,
+  LuMonitorSmartphone,
+  LuRuler,
+  LuShapes,
+  LuShieldCheck,
+  LuShoppingBag,
+  LuSmile,
+  LuSparkles,
+  LuSwatchBook,
+  LuTerminal,
+  LuTestTube,
+  LuTextCursorInput,
+  LuUsers,
+  LuWand,
+} from 'react-icons/lu';
 import {
-  SiTypescript,
-  SiJavascript,
-  SiTailwindcss,
-  SiStyledcomponents,
-  SiCssmodules,
-  SiRedux,
-  SiStorybook,
-  SiWordpress,
-  SiExpress,
-  SiGraphql,
-  SiPhp,
-  SiJest,
-  SiTestinglibrary,
-  SiCypress,
-  SiReactrouter,
-  SiVite,
-  SiEslint,
-  SiPrettier,
-  SiNpm,
-  SiYarn,
-  SiXcode,
-  SiGit,
-  SiFigma,
-  SiSketch,
-  SiJirasoftware,
+  SiAdobedreamweaver,
+  SiAmazons3,
+  SiAngular,
+  SiApache,
+  SiApollographql,
+  SiAxios,
+  SiBabel,
+  SiBootstrap,
+  SiBower,
+  SiChromatic,
+  SiComposer,
   SiConfluence,
-  SiAdobephotoshop,
-  SiAdobeillustrator,
-  SiAdobepremierepro,
+  SiCpanel,
+  SiCreatereactapp,
+  SiCypress,
+  SiDatadog,
+  SiDigitalocean,
+  SiDocker,
+  SiDrupal,
+  SiEmberdotjs,
+  SiEslint,
+  SiFfmpeg,
+  SiFigma,
+  SiFirebase,
   SiGithub,
-  SiGitlab,
+  SiGithubcopilot,
+  SiGraphql,
+  SiGrunt,
+  SiGulp,
+  SiJasmine,
+  SiJavascript,
+  SiJest,
+  SiJira,
+  SiJquery,
+  SiLerna,
+  SiLess,
+  SiLinear,
+  SiLodash,
+  SiMaplibre,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiNormalizedotcss,
+  SiNpm,
+  SiNuxtdotjs,
+  SiNx,
+  SiObsidian,
+  SiOpenai,
+  SiPerl,
+  SiPhp,
+  SiPhpmyadmin,
+  SiPnpm,
+  SiPrettier,
+  SiPrisma,
+  SiRadixui,
+  SiReact,
+  SiReactquery,
+  SiRedux,
+  SiSass,
+  SiShadcnui,
+  SiSketch,
+  SiStorybook,
+  SiStyledcomponents,
+  SiStylelint,
+  SiStylus,
+  SiSubversion,
+  SiSupabase,
+  SiSwift,
+  SiTailwindcss,
+  SiTensorflow,
+  SiTestinglibrary,
+  SiTrello,
+  SiTypescript,
+  SiVercel,
+  SiVite,
   SiVitest,
-  SiIterm2,
-  SiVim,
+  SiVuedotjs,
+  SiWebpack,
+  SiWordpress,
+  SiXcode,
+  SiYarn,
+  SiZod,
 } from 'react-icons/si';
 
-import { VscVscode } from 'react-icons/vsc';
-import { PiCursorText } from 'react-icons/pi';
+import {
+  FlashIcon,
+  LetterAIcon,
+  SiClaudecode,
+  SiCursor,
+  SiModelcontextprotocol,
+} from '@/components/UI/BrandIcons';
 
-import { ToolType, Tool } from '@/types';
-
-const tools: Record<ToolType, Tool[]> = {
-  'Tech Stack': [
-    {
-      name: 'React',
-      icon: FaReact,
-    },
-    {
-      name: 'Next.js',
-      icon: RiNextjsLine,
-    },
-    {
-      name: 'TypeScript',
-      icon: SiTypescript,
-    },
-    {
-      name: 'Vue',
-      icon: FaVuejs,
-    },
-    {
-      name: 'ES6+',
-      icon: SiJavascript,
-    },
-    {
-      name: 'Tailwind CSS',
-      icon: SiTailwindcss,
-    },
-    {
-      name: 'SCSS',
-      icon: FaSass,
-    },
-    {
-      name: 'Storybook',
-      icon: SiStorybook,
-    },
-    {
-      name: 'Styled Components',
-      icon: SiStyledcomponents,
-    },
-    {
-      name: 'CSS Modules',
-      icon: SiCssmodules,
-    },
-    {
-      name: 'Redux',
-      icon: SiRedux,
-    },
-    {
-      name: 'React Router',
-      icon: SiReactrouter,
-    },
-    {
-      name: 'Node.js',
-      icon: FaNodeJs,
-    },
-    {
-      name: 'Express',
-      icon: SiExpress,
-    },
-    {
-      name: 'GraphQL',
-      icon: SiGraphql,
-    },
-    {
-      name: 'REST API',
-      icon: FaRss,
-    },
-    {
-      name: 'Swift',
-      icon: GrSwift,
-    },
-    {
-      name: 'SwiftUI',
-      icon: FaSwift,
-    },
-    {
-      name: 'PHP',
-      icon: SiPhp,
-    },
-    {
-      name: 'WordPress',
-      icon: SiWordpress,
-    },
-    {
-      name: 'Drupal',
-      icon: FaDrupal,
-    },
-  ],
-  'Build & Test': [
-    {
-      name: 'Jest',
-      icon: SiJest,
-    },
-    {
-      name: 'React Testing Library',
-      icon: SiTestinglibrary,
-    },
-    {
-      name: 'Vite',
-      icon: SiVite,
-    },
-    {
-      name: 'Vitest',
-      icon: SiVitest,
-    },
-    {
-      name: 'ESLint',
-      icon: SiEslint,
-    },
-    {
-      name: 'Prettier',
-      icon: SiPrettier,
-    },
-    {
-      name: 'npm',
-      icon: SiNpm,
-    },
-    {
-      name: 'Yarn',
-      icon: SiYarn,
-    },
-    {
-      name: 'Cypress',
-      icon: SiCypress,
-    },
-  ],
-  'Software & Collaboration': [
-    {
-      name: 'VSCode',
-      icon: VscVscode,
-    },
-    {
-      name: 'Cursor',
-      icon: PiCursorText,
-    },
-    {
-      name: 'Xcode',
-      icon: SiXcode,
-    },
-    {
-      name: 'Git',
-      icon: SiGit,
-    },
-    {
-      name: 'GitHub',
-      icon: SiGithub,
-    },
-    {
-      name: 'GitLab',
-      icon: SiGitlab,
-    },
-    {
-      name: 'Vercel',
-      icon: RiVercelLine,
-    },
-    {
-      name: 'iTerm2',
-      icon: SiIterm2,
-    },
-    {
-      name: 'Vim',
-      icon: SiVim,
-    },
-    {
-      name: 'Figma',
-      icon: SiFigma,
-    },
-    {
-      name: 'Sketch',
-      icon: SiSketch,
-    },
-    {
-      name: 'Jira',
-      icon: SiJirasoftware,
-    },
-    {
-      name: 'Confluence',
-      icon: SiConfluence,
-    },
-    {
-      name: 'Adobe Photoshop',
-      icon: SiAdobephotoshop,
-    },
-    {
-      name: 'Adobe Illustrator',
-      icon: SiAdobeillustrator,
-    },
-    {
-      name: 'Adobe Premiere Pro',
-      icon: SiAdobepremierepro,
-    },
-  ],
+export type Tool = {
+  name: string;
+  icon: IconType;
 };
 
-export default tools;
+export type ToolGroup = {
+  label: string;
+  // the lead row is the one the page is about: it takes the gradient treatment
+  lead?: boolean;
+  // a quiet row (legacy): its label is dimmed
+  muted?: boolean;
+  tools: Tool[];
+};
+
+// Brand marks are Simple Icons. Cursor, MCP and Claude Code come from UI/BrandIcons,
+// since the installed react-icons predates them; the rest are from react-icons. The
+// generic ones (design systems, spec-driven workflows, AI SDK) are Lucide line icons.
+export const toolGroups: ToolGroup[] = [
+  {
+    label: 'Agentic',
+    lead: true,
+    tools: [
+      { name: 'Claude Code', icon: SiClaudecode },
+      { name: 'Cursor', icon: SiCursor },
+      { name: 'GitHub Copilot', icon: SiGithubcopilot },
+      { name: 'ChatGPT', icon: SiOpenai },
+      { name: 'Spec-driven', icon: LuFileText },
+      { name: 'Plan mode', icon: LuListChecks },
+      { name: 'Subagents', icon: LuBot },
+      { name: 'Skills', icon: LuWand },
+      { name: 'Git worktrees', icon: LuGitFork },
+      { name: 'CLAUDE.md', icon: LuFileText },
+      { name: 'AGENTS.md', icon: LuFileText },
+      { name: 'MCP', icon: SiModelcontextprotocol },
+      { name: 'Playwright MCP', icon: SiModelcontextprotocol },
+      { name: 'Figma MCP', icon: SiModelcontextprotocol },
+      { name: 'GitHub MCP', icon: SiModelcontextprotocol },
+      { name: 'AI SDK', icon: LuSparkles },
+      { name: 'Whisper', icon: LuCaptions },
+      { name: 'BirdNET', icon: LuBird },
+      { name: 'YAMNet', icon: LuEar },
+    ],
+  },
+  {
+    label: 'Languages',
+    tools: [
+      { name: 'JavaScript', icon: SiJavascript },
+      { name: 'TypeScript', icon: SiTypescript },
+      { name: 'Swift', icon: SiSwift },
+      { name: 'PHP', icon: SiPhp },
+    ],
+  },
+  {
+    label: 'Frameworks',
+    tools: [
+      { name: 'React', icon: SiReact },
+      { name: 'Next.js', icon: SiNextdotjs },
+      { name: 'Vue', icon: SiVuedotjs },
+      { name: 'Nuxt', icon: SiNuxtdotjs },
+      { name: 'SwiftUI', icon: SiSwift },
+      { name: 'Node', icon: SiNodedotjs },
+    ],
+  },
+  {
+    label: 'Data',
+    tools: [
+      { name: 'GraphQL', icon: SiGraphql },
+      { name: 'Apollo Client', icon: SiApollographql },
+      { name: 'TanStack Query', icon: SiReactquery },
+      { name: 'Pinia', icon: LuBoxes },
+      { name: 'Zod', icon: SiZod },
+      { name: 'Supabase', icon: SiSupabase },
+      { name: 'Firebase', icon: SiFirebase },
+      { name: 'Prisma', icon: SiPrisma },
+      { name: 'S3', icon: SiAmazons3 },
+    ],
+  },
+  {
+    label: 'Style',
+    tools: [
+      // design systems and their tooling, then component libraries, then styling approaches
+      { name: 'Design systems', icon: LuLayers },
+      { name: 'Design tokens', icon: LuSwatchBook },
+      { name: 'Storybook', icon: SiStorybook },
+      { name: 'Chromatic', icon: SiChromatic },
+      { name: 'Radix UI', icon: SiRadixui },
+      { name: 'shadcn/ui', icon: SiShadcnui },
+      { name: 'Tailwind', icon: SiTailwindcss },
+      { name: 'SCSS / CSS Modules', icon: SiSass },
+      { name: 'styled-components', icon: SiStyledcomponents },
+      { name: 'Emotion', icon: LuSmile },
+    ],
+  },
+  {
+    label: 'Design',
+    tools: [
+      { name: 'Figma', icon: SiFigma },
+      { name: 'FigJam', icon: SiFigma },
+      { name: 'Sketch', icon: SiSketch },
+    ],
+  },
+  {
+    label: 'Planning',
+    tools: [
+      { name: 'Agile', icon: LetterAIcon },
+      { name: 'Scrum', icon: LuUsers },
+      { name: 'Kanban', icon: LuKanban },
+      { name: 'GTD', icon: LuInbox },
+      { name: 'Jira', icon: SiJira },
+      { name: 'Linear', icon: SiLinear },
+      { name: 'Trello', icon: SiTrello },
+      { name: 'Confluence', icon: SiConfluence },
+      { name: 'Obsidian', icon: SiObsidian },
+    ],
+  },
+  {
+    label: 'Ship',
+    tools: [
+      { name: 'Vitest', icon: SiVitest },
+      { name: 'Jest', icon: SiJest },
+      { name: 'Testing Library', icon: SiTestinglibrary },
+      { name: 'Playwright', icon: LuDrama },
+      { name: 'Cypress', icon: SiCypress },
+      { name: 'Vite', icon: SiVite },
+      { name: 'npm', icon: SiNpm },
+      { name: 'pnpm', icon: SiPnpm },
+      { name: 'Monorepos', icon: LuListTree },
+      { name: 'Lerna', icon: SiLerna },
+      { name: 'Nx', icon: SiNx },
+      { name: 'ESLint', icon: SiEslint },
+      { name: 'Prettier', icon: SiPrettier },
+      { name: 'Stylelint', icon: SiStylelint },
+      { name: 'GitHub', icon: SiGithub },
+      { name: 'Docker', icon: SiDocker },
+      { name: 'Vercel', icon: SiVercel },
+      { name: 'Datadog', icon: SiDatadog },
+      { name: 'Xcode', icon: SiXcode },
+      { name: 'ffmpeg', icon: SiFfmpeg },
+    ],
+  },
+  // Retired or mostly retired, each one used in real work (see the timeline and the
+  // résumé), nothing padded in. Several have no mark in react-icons, so they use Lucide
+  // line icons: the same ones the timeline uses for Flash and ActionScript.
+  {
+    label: 'Legacy',
+    muted: true,
+    tools: [
+      // CMS and server side
+      // frontend libraries and frameworks
+      // build tools
+      // CSS
+      // testing
+      // tools and early web
+      { name: 'WordPress', icon: SiWordpress },
+      { name: 'WP REST API', icon: SiWordpress },
+      { name: 'WP-CLI', icon: LuTerminal },
+      { name: 'Advanced Custom Fields', icon: LuTextCursorInput },
+      { name: 'Drupal', icon: SiDrupal },
+      { name: 'Composer', icon: SiComposer },
+      { name: 'MySQL', icon: SiMysql },
+      { name: 'phpMyAdmin', icon: SiPhpmyadmin },
+      { name: 'Perl', icon: SiPerl },
+      { name: 'Bootstrap', icon: SiBootstrap },
+      { name: 'Less', icon: SiLess },
+      { name: 'Stylus', icon: SiStylus },
+      { name: 'Compass', icon: LuCompass },
+      { name: 'Susy', icon: LuRuler },
+      { name: 'BEM', icon: LuBlocks },
+      { name: 'normalize.css', icon: SiNormalizedotcss },
+      { name: 'jQuery', icon: SiJquery },
+      { name: 'jQuery UI', icon: LuBoxes },
+      { name: 'AngularJS', icon: SiAngular },
+      { name: 'Ember', icon: SiEmberdotjs },
+      { name: 'Redux', icon: SiRedux },
+      { name: 'Redux Thunk', icon: SiRedux },
+      { name: 'Vuex', icon: SiVuedotjs },
+      { name: 'PropTypes', icon: LuShieldCheck },
+      { name: 'Create React App', icon: SiCreatereactapp },
+      { name: 'Axios', icon: SiAxios },
+      { name: 'Lodash', icon: SiLodash },
+      { name: 'Moment.js', icon: LuCalendar },
+      { name: 'Harvey.js', icon: LuMonitorSmartphone },
+      { name: 'Jasmine', icon: SiJasmine },
+      { name: 'Karma', icon: LuTestTube },
+      { name: 'Enzyme', icon: LuFlaskConical },
+      { name: 'Grunt', icon: SiGrunt },
+      { name: 'Gulp', icon: SiGulp },
+      { name: 'Bower', icon: SiBower },
+      { name: 'Yarn', icon: SiYarn },
+      { name: 'Webpack', icon: SiWebpack },
+      { name: 'Babel', icon: SiBabel },
+      { name: 'SVN', icon: SiSubversion },
+      { name: 'Apache', icon: SiApache },
+      { name: 'cPanel', icon: SiCpanel },
+      { name: 'DigitalOcean', icon: SiDigitalocean },
+      { name: 'FTP', icon: LuFolderUp },
+      { name: 'Flash', icon: FlashIcon },
+      { name: 'ActionScript', icon: LuBraces },
+      { name: 'Silverlight', icon: LuMonitorPlay },
+      { name: 'Dreamweaver', icon: SiAdobedreamweaver },
+    ],
+  },
+];
+
+// Tools that belong to one project rather than to the stack: not listed above, but found by
+// name, so the project's card can show them
+const projectTools: Tool[] = [
+  { name: 'MapLibre', icon: SiMaplibre },
+  { name: 'WaveSurfer', icon: LuAudioWaveform },
+  { name: 'MapKit', icon: LuMap },
+  { name: 'StoreKit', icon: LuShoppingBag },
+  { name: 'SF Symbols', icon: LuShapes },
+  { name: 'WidgetKit', icon: LuAppWindow },
+  { name: 'Combine', icon: LuGitMerge },
+  { name: 'TensorFlow', icon: SiTensorflow },
+];
+
+const allTools = [...toolGroups.flatMap(({ tools }) => tools), ...projectTools];
+
+// Look tools up by name, so the timeline and the work cards reuse the chips above: one
+// name and one icon per tool. Throws on a name that is not in the stack.
+export const pickTools = (...names: string[]): Tool[] =>
+  names.map((name) => {
+    const tool = allTools.find((t) => t.name === name);
+    if (!tool) throw new Error(`Unknown tool: ${name}`);
+    return tool;
+  });

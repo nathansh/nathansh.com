@@ -2,16 +2,31 @@
 @include variables.global-variables;
 
 html {
-  font-size: 16px; /* Base font size */
+  background: var(--ink-900);
+  // Anchors land below the sticky bar
+  scroll-padding-top: variables.$tile;
 }
 
+// A hairline grid of 56px tiles. Vertical lines sit at the start of a tile and horizontal
+// lines at the end, so a box that starts on a line and carries a bottom rule drawn inside
+// it lands on one. Widths are whole tiles (CSS round() in Shell and the columns) and
+// every ruled band rounds its height up to a whole tile with calc-size() (see snap in
+// variables.scss), so nothing measures or sets a size in script. The shell's left edge is
+// a multiple of 56px, so the grid's origin is the page's.
 body {
+  // the spotlight layer is positioned against the whole document
+  position: relative;
+  background-color: var(--ink-900);
+  background-image:
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px),
+    linear-gradient(0deg, var(--rule) 1px, transparent 1px);
+  background-size: var(--tile) var(--tile);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 28px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  background-color: variables.$color-background;
-  color: variables.$color-foreground;
-  padding-bottom: 5rem;
 }
 
 *,
@@ -27,25 +42,23 @@ a {
   text-decoration: none;
 }
 
-p {
-  line-height: 1.45rem;
-
-  & + p {
-    margin-top: 1rem;
-  }
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
 }
 
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 400;
+h3 {
+  font-weight: 500;
+  text-wrap: balance;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+ul {
+  list-style: none;
+}
+
+svg {
   display: block;
 }

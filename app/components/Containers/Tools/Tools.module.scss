@@ -1,0 +1,56 @@
+@use '@/style/variables';
+
+.stack {
+  @include variables.table;
+}
+
+.group {
+  @include variables.row;
+  @include variables.row-accent;
+
+  & {
+    // A group's height rounds up to a whole tile, so a two-line group is taller than its
+    // chips. The chips stay at the top, so the first line starts at the same offset in every
+    // group and any spare space falls at the bottom.
+    align-content: start;
+    // The label sits level with the first line of chips, not the middle of the group:
+    // one line of chips centres it, and a taller group leaves it beside the first line
+    align-items: start;
+    // a row of chips is 28px per line, so 14px above and below is a whole number of lines
+    padding-block: 14px;
+  }
+}
+
+.label {
+  @include variables.label;
+  // exactly one line of chips (28px), so it centres on the first line
+  display: flex;
+  align-items: center;
+  height: var(--line);
+  color: var(--fg-mid);
+
+  // Like the timeline's dates: on wider screens the label stays pinned under the section's
+  // title bar while a tall group scrolls past, at the same 14px it sits below the group's top
+  // rule, and comes to rest at the bottom of its group. On phones it sits above the chips.
+  @include variables.row-up {
+    position: sticky;
+    top: calc(var(--tile) * 2 + 14px + env(safe-area-inset-top, 0px));
+  }
+}
+
+.dim {
+  color: var(--fg-dim);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+// The lead row takes the gradient on its label; its chips take it through Chip's lead
+.lead {
+  .label {
+    @include variables.gradient-text;
+  }
+}

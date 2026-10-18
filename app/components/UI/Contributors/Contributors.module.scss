@@ -1,0 +1,48 @@
+.contributors {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+// Two circles, the human overlapping the agent. Each has a ring in the page's ground
+// colour, so where they overlap there is a clean cut between them.
+.stack {
+  display: inline-flex;
+  align-items: center;
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ink-900);
+}
+
+// the human sits on top, overlapping the agent beside it
+.human {
+  position: relative;
+  z-index: 1;
+  background: var(--grad);
+}
+
+// the photo takes its colour from the gradient, as the avatar in the hero does
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  mix-blend-mode: luminosity;
+  filter: contrast(1.08);
+}
+
+.agent {
+  margin-left: -7px;
+  // a plain circle in the page gradient. The shared gradient is near-horizontal, which barely
+  // shows across 22px, so it runs corner to corner here.
+  background: linear-gradient(135deg, #ff2d95 0%, #b23cf0 55%, #4f5bff 100%);
+}

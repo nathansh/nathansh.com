@@ -1,23 +1,26 @@
+import { FaEnvelope } from 'react-icons/fa';
+
 import Section from '@/components/Layout/Section';
-import SectionHeader from '@/components/UI/Typography/SectionHeader';
-import ContactMethods from '@/components/UI/ContactMethods';
+import ContactMethods, { EMAIL } from '@/components/UI/ContactMethods';
+import CopyButton from '@/components/UI/CopyButton';
+
+import styles from './Contact.module.scss';
 
 const Contact = () => {
   return (
-    <Section isNarrow>
-      <SectionHeader text="Contact" />
-
-      <p>
-        If you’re looking for a frontend developer to help with your next
-        project, let’s connect! Whether you’re looking for extra support to
-        finish an epic or sprint, need a UI system built, or are interested in
-        creating a component library, I’d love to collaborate. I’m comfortable
-        working in teams or independently, and I’m always eager to bring fresh
-        ideas and high-quality code to the table. Feel free to reach out to
-        discuss how we can work together!
+    <Section id="contact" title="Contact" meta="Let’s yap">
+      <p className={styles.copy}>
+        Email is the best way to reach me. Always happy to talk frontend
+        architecture, design systems, and agentic engineering.
       </p>
 
-      <ContactMethods />
+      <p className={styles.address}>
+        <FaEnvelope className={styles.icon} aria-hidden="true" />
+        <span>{EMAIL}</span>
+        <CopyButton text={EMAIL} />
+      </p>
+
+      <ContactMethods variant="links" />
     </Section>
   );
 };

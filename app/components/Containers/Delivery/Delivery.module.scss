@@ -1,0 +1,35 @@
+@use '@/style/variables';
+
+.steps {
+  @include variables.table;
+}
+
+.step {
+  @include variables.row;
+  @include variables.row-accent;
+}
+
+.label {
+  @include variables.label;
+  @include variables.type(11px);
+  @include variables.gradient-text;
+
+  // the numeral stays a flat near-white even though the label text is gradient
+  i {
+    margin-right: 0.5rem;
+    font-style: normal;
+    color: var(--fg);
+    -webkit-text-fill-color: var(--fg);
+  }
+}
+
+.body {
+  @include variables.type(16px);
+  min-width: 0;
+  color: var(--fg-mid);
+
+  b {
+    font-weight: 500;
+    color: var(--fg);
+  }
+}
