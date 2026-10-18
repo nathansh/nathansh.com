@@ -54,20 +54,24 @@ const CodePad = ({
 
   return (
     <aside className={styles.panel} aria-label="Profile source">
-      <div className={styles.bar}>
-        <div className={styles.dots} aria-hidden="true">
-          <i />
-          <i />
-          <i />
+      {/* The bar and the code share a wrapper so the sticky bar comes to rest above the
+          footer instead of riding over it */}
+      <div className={styles.body}>
+        <div className={styles.bar}>
+          <div className={styles.dots} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <span className={styles.file}>{filename}</span>
+          <span className={styles.branch}>
+            <LuGitBranch aria-hidden="true" />
+            {branch}
+          </span>
         </div>
-        <span className={styles.file}>{filename}</span>
-        <span className={styles.branch}>
-          <LuGitBranch aria-hidden="true" />
-          {branch}
-        </span>
-      </div>
 
-      <CodeLines lines={lines.map(highlight)} caretLine={caretLine} />
+        <CodeLines lines={lines.map(highlight)} caretLine={caretLine} />
+      </div>
 
       <div className={styles.foot}>
         <span>ts · {lines.length} lines</span>
