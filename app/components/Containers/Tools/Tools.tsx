@@ -8,7 +8,7 @@ import { toolGroups } from './toolsData';
 
 const Tools = () => {
   return (
-    <Section id="stack" title="Stack" meta="what I use">
+    <Section id="stack" title="Stack" meta="Evolving Toolbox">
       <div className={styles.stack}>
         {toolGroups.map(({ label, lead, muted, tools }) => (
           <div

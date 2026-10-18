@@ -8,47 +8,66 @@ const steps = [
     label: 'Spec',
     body: (
       <>
-        Nothing gets built until it is written down:{' '}
-        <b>
-          what the user sees, what is out of scope, how we will know it works.
-        </b>{' '}
-        Everything after is judged against it.
+        Work starts as a written spec:{' '}
+        <b>feature definition, bounds of scope, and acceptance criteria.</b>{' '}
+        Spec-driven engineering settles open questions before any code exists,
+        and every later phase validates against it.
       </>
     ),
   },
   {
     n: '02',
-    label: 'Build',
+    label: 'Plan',
     body: (
       <>
-        Small, typed, testable pieces, built on the design system rather than
-        around it. <b>When something is wrong I fix it at the source,</b> not
-        screen by screen.
+        Engineering effort goes where experience and taste matter most:{' '}
+        <b>robust technical architecture and a clear implementation plan,</b>{' '}
+        built on proven frameworks and patterns, and weighed against existing
+        systems, customer needs, and business goals.
       </>
     ),
   },
   {
     n: '03',
-    label: 'Test',
+    label: 'Build',
     body: (
       <>
-        Tests are cheap now. Before a pull request exists, the change has passed{' '}
-        <b>unit tests, end-to-end tests and extensive agent-driven testing</b>{' '}
-        against the spec’s own success criteria.
+        Agents take on the rote implementation: the boilerplate and repetitive
+        code engineers used to type and retype. Running in parallel, they turn a
+        good plan into working software fast,{' '}
+        <b>and free the engineer for higher-level thinking:</b> directing the
+        work, catching problems early, and keeping applications coherent as they
+        grow.
       </>
     ),
   },
   {
     n: '04',
+    label: 'Verify',
+    body: (
+      <>
+        Verification is what makes agent-written code trustworthy. Every change
+        is validated against the acceptance criteria with{' '}
+        <b>
+          unit tests for logic, end-to-end tests for user flows, and visual
+          regression for the interface.
+        </b>{' '}
+        Agents make tests cheap to write, so coverage goes well past what a
+        deadline used to allow.
+      </>
+    ),
+  },
+  {
+    n: '05',
     label: 'Review',
     body: (
       <>
-        Pull requests small enough to review properly, with{' '}
+        Pull requests are built for confident review:{' '}
         <b>
-          a summary, QA steps, screencasts and the spec and tests called out.
+          clear context, evidence that it works, and a trail back to the spec.
         </b>{' '}
-        I review and test teammates’ work too: speed only counts if the team can
-        approve with confidence.
+        Agent review handles the mechanical pass, so human review, on my work
+        and teammates’ alike, can focus on design and judgement.
       </>
     ),
   },

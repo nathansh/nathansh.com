@@ -41,8 +41,16 @@
     // The other chips light up in the tool's own colour (--brand, set from its name), or
     // the accent pink when it has none
     &:not(.lead):hover {
-      background: color-mix(in srgb, var(--brand, var(--signal)) 14%, transparent);
-      border-color: color-mix(in srgb, var(--brand, var(--signal)) 65%, transparent);
+      background: color-mix(
+        in srgb,
+        var(--brand, var(--signal)) 14%,
+        transparent
+      );
+      border-color: color-mix(
+        in srgb,
+        var(--brand, var(--signal)) 65%,
+        transparent
+      );
 
       .icon {
         color: var(--brand, var(--signal));

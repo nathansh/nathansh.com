@@ -16,7 +16,7 @@ const plexSans = IBM_Plex_Sans({
 });
 
 const description =
-  'Senior frontend engineer in Berlin: product UI and design systems in TypeScript, React and Vue. I do the thinking, agents do the typing, I own the result.';
+  'Senior frontend engineer in Berlin: product frontends and design systems in TypeScript, React, and Vue, connecting deep engineering experience with the multiplier of modern agentic engineering.';
 
 const person = {
   '@context': 'https://schema.org',
@@ -36,12 +36,13 @@ const person = {
   ],
   knowsAbout: [
     'Frontend engineering',
+    'Frontend architecture',
     'Design systems',
     'TypeScript',
     'React',
     'Vue',
     'Next.js',
-    'AI coding agents',
+    'Agentic engineering',
   ],
 };
 
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     siteName: 'nathansh.com',
-    locale: 'en',
+    locale: 'en_GB',
     title: 'Nathan Shubert-Harbison | Senior agentic product engineer',
     description,
   },
@@ -92,7 +93,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plexMono.variable} ${plexSans.variable}`}>
+    <html lang="en-GB" className={`${plexMono.variable} ${plexSans.variable}`}>
       <body>
         <script
           type="application/ld+json"

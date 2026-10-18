@@ -31,6 +31,14 @@
     font-weight: 500;
     color: var(--fg);
   }
+
+  a {
+    color: var(--signal);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
 .groups {
@@ -86,7 +94,7 @@
   border-bottom: 1px solid var(--rule-lit);
   border-left: 1px solid var(--rule-lit);
 
-  // The name and the logo share the first line; the note takes the full width below it
+  // The name and the logo share the first line; the title takes the full width below it
   .head {
     display: flex;
     align-items: center;
@@ -122,8 +130,8 @@
     opacity: 1;
   }
 
-  // The name and the note stop short of the logo (--logo-w is the logo's width; with no logo
-  // the variable is unset and the padding comes to zero)
+  // The text stops short of the logo (--logo-w is the logo's width; with no logo the
+  // variable is unset and the padding comes to zero)
   .head,
   em {
     padding-right: calc(var(--logo-w, -8px) + 8px);

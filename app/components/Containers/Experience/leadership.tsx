@@ -1,14 +1,14 @@
-// Every line is something done in a role on the résumé or LinkedIn: MEC, Thinkific, Domain7,
-// Carter Hales and Highspot.
+// Grounded in roles on the résumé and LinkedIn. Rows name employers where the example is strong and
+// recent; the culture row describes how the work is done instead.
 export const leadership = [
   {
     label: 'Set direction',
     body: (
       <>
-        Set the architecture for mec.ca and{' '}
-        <b>led the move of more of its JavaScript to React and Redux.</b> At
-        Thinkific, defined the design system roadmap with design and the
-        business, and spoke for frontend strategy on the team.
+        Led frontend architecture for mec.ca and its migration to React and
+        Redux. At Thinkific, went from a regular contributor to{' '}
+        <b>the design system’s full-time owner,</b> setting its roadmap with
+        design and business stakeholders.
       </>
     ),
   },
@@ -16,18 +16,19 @@ export const leadership = [
     label: 'Grow people',
     body: (
       <>
-        <b>Interviewed, onboarded and trained</b> frontend, UX and UI hires at
-        Domain7 and MEC, and mentored teammates at Highspot.
+        <b>Interviewing, onboarding, and training</b> frontend hires at
+        Thinkific, MEC, and Domain7, and leading a small web team at Carter
+        Hales. Mentoring runs through every role.
       </>
     ),
   },
   {
-    label: 'Hold standards',
+    label: 'Build culture',
     body: (
       <>
-        <b>Introduced code review</b> at Domain7, where I was also the
-        self-appointed CSS specificity cop. Defined team process at Carter
-        Hales, down to the staging servers.
+        <b>Fostering collaborative, communicative, and effective teams:</b>{' '}
+        reviews that teach rather than gatekeep, decisions made in the open, and
+        room for quieter voices.
       </>
     ),
   },
@@ -35,9 +36,10 @@ export const leadership = [
     label: 'Connect teams',
     body: (
       <>
-        <b>The link between engineering and design at Thinkific</b>, and between
-        MEC’s frontend and its agencies and partners. At Carter Hales, I also
-        ran client content workshops and joined sales calls.
+        <b>The conduit between design, engineering, and the business,</b>{' '}
+        bringing deep engineering experience and a designer’s eye to translating
+        intent, constraints, and goals, so trade-offs are made together instead
+        of discovered late.
       </>
     ),
   },

@@ -37,14 +37,14 @@ const projects: Project[] = [
       <>
         A public map of field recordings:{' '}
         <b>
-          filter by place, subject and year, then play whatever you filtered.
+          filter by place, subject, and year, then play back the filtered set.
         </b>{' '}
-        Each recording shows its weather, sun and moon, and the animals BirdNET
-        heard in it.
+        Each recording is enriched with weather, sun and moon data, and the bird
+        species detected in the audio.
       </>,
       <>
-        Built end to end with agents: the app, a token-driven design system in
-        Storybook, and the field-recordist pipeline that converts, uploads and
+        Built end to end with agents: the app, a token-driven design system, and
+        an ingestion pipeline for field recordists that transcodes, uploads, and
         enriches the audio. <b>Launching soon.</b>
       </>,
     ],
@@ -71,9 +71,9 @@ const projects: Project[] = [
         symbolism behind each flag.
       </>,
       <>
-        Home screen widgets and a quiz make it playful. I wrote all of the
-        content,{' '}
-        <b>designed and built the marketing site, and ran the TikTok launch.</b>
+        Ships with home screen widgets and a quiz mode. Owned everything around
+        the code too:{' '}
+        <b>the content, the marketing site, and the TikTok launch.</b>
       </>,
     ],
   },
@@ -91,17 +91,13 @@ const projects: Project[] = [
     ),
     body: [
       <>
-        The home of my music:{' '}
-        <b>
-          a page for every release, a press kit, bios, touring and session
-          recording
-        </b>
-        , with the press quotes next to the records they are about.
+        The site for my music:{' '}
+        <b>release pages, an EPK, bios, touring, and session recording</b>, with
+        press quotes placed next to the records they review.
       </>,
       <>
-        Six dependencies, content driven from config, structured data and a
-        generated sitemap for search, and cover art fetched by a script.{' '}
-        <b>It is how I build now: small, typed, and built with agents.</b>
+        Config-driven content, generated SEO metadata, and a deliberately short
+        dependency list. <b>Lean, typed, and built with agents.</b>
       </>,
     ],
   },
@@ -109,7 +105,7 @@ const projects: Project[] = [
 
 const Portfolio = () => {
   return (
-    <Section id="work" title="Selected work" meta="solo, end to end">
+    <Section id="projects" title="Projects" meta="Built solo">
       {projects.map(({ name, href, linkLabel, platform, tech, body }) => (
         <div key={name} className={styles.work}>
           <div className={styles.id}>

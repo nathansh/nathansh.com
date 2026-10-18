@@ -9,7 +9,7 @@ const profileObject = `const nathansh = useTalent({
   focus: [
     "Frontend architecture",
     "Design systems",
-    "Product UI at SaaS scale",
+    "SaaS product frontends",
   ],
   stack: [
     "TypeScript",

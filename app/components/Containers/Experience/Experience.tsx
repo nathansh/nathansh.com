@@ -18,13 +18,23 @@ const emptyAfter = (count: number, columns: number) =>
 
 const Experience = () => {
   return (
-    <Section id="experience" title="Experience" meta="saas · agency · leading">
+    <Section id="experience" title="Experience" meta="Building and shipping">
       <div className={styles.now}>
         <p className={styles.nowLabel}>Now</p>
         <p className={styles.nowBody}>
-          <b>Frontend Engineer at reteach, Berlin.</b> Vue 3 and TypeScript
-          across the admin and academy products, the shared Storybook component
-          library, multi-language courses and AI course generation.
+          <b>
+            Frontend Engineer at{' '}
+            <a
+              href="https://www.reteach.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              reteach
+            </a>
+            , Berlin.
+          </b>{' '}
+          Vue and TypeScript across its LMS: product development, design system
+          ownership, and user-facing AI features.
         </p>
       </div>
 
@@ -34,10 +44,12 @@ const Experience = () => {
             <div key={title}>
               <h3 className={styles.groupTitle}>{title}</h3>
               <ul className={styles.cells}>
-                {companies.map(({ name, note, logo, current }, index) => (
+                {companies.map(({ name, title, logo, current }, index) => (
                   <li
                     key={name}
-                    className={clsx(styles.cell, { [styles.current]: current })}
+                    className={clsx(styles.cell, {
+                      [styles.current]: current,
+                    })}
                     data-edge=""
                     style={
                       {
@@ -61,7 +73,7 @@ const Experience = () => {
                     <div className={styles.head}>
                       <strong>{name}</strong>
                     </div>
-                    <em>{note}</em>
+                    <em>{title}</em>
                     {logo && (
                       <span
                         className={styles.logo}

@@ -8,10 +8,10 @@ import styles from './Contact.module.scss';
 
 const Contact = () => {
   return (
-    <Section id="contact" title="Contact" meta="email first">
+    <Section id="contact" title="Contact" meta="Let’s yap">
       <p className={styles.copy}>
-        Email is the best way to reach me. Frontend, design systems and working
-        with agents are all fair game.
+        Email is the best way to reach me. Always happy to talk frontend
+        architecture, design systems, and agentic engineering.
       </p>
 
       <p className={styles.address}>

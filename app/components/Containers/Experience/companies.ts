@@ -9,7 +9,8 @@ export type Logo = {
 
 export type Company = {
   name: string;
-  note: string;
+  // the job title, from the résumé
+  title: string;
   // Sits beside the name, never instead of it; each file is cropped to its artwork
   logo?: Logo;
   // The role I'm in now: the one cell that stands out from the rest
@@ -33,8 +34,8 @@ export type CompanyGroup = {
   companies: Company[];
 };
 
-// Deliberately undated, but each group runs newest first by when the work happened. Notes
-// follow the resume and LinkedIn where they cover the role.
+// Deliberately undated, but each group runs newest first by when the work happened. Titles
+// follow the résumé.
 export const companyGroups: CompanyGroup[] = [
   {
     title: 'Product & SaaS',
@@ -42,38 +43,38 @@ export const companyGroups: CompanyGroup[] = [
       {
         name: 'reteach',
         logo: logo('reteach', 338.5, 90),
-        note: 'learning platform · current',
+        title: 'frontend engineer',
         current: true,
       },
       {
         name: 'Lightspeed Commerce',
         logo: logo('lightspeed', 130, 29.89),
-        note: 'commerce · merchant features',
+        title: 'senior frontend engineer',
       },
       {
         name: 'Aplos',
         logo: logo('aplos', 253.78, 67.96),
-        note: 'nonprofit · donations',
+        title: 'senior frontend engineer',
       },
       {
         name: 'Highspot',
         logo: logo('highspot', 208.6, 45.4),
-        note: 'sales tools · Ember to React',
+        title: 'senior frontend engineer',
       },
       {
         name: '1Password',
         logo: logo('1password', 906.19, 173.59),
-        note: 'extension · desktop app',
+        title: 'senior frontend engineer',
       },
       {
         name: 'Thinkific',
         logo: logo('thinkific', 461.01, 52.21),
-        note: 'courses · design systems',
+        title: 'staff frontend engineer',
       },
       {
         name: 'MEC',
         logo: logo('mec-mark', 46.5, 61.9, 24),
-        note: 'outdoor retail · led frontend, UX',
+        title: 'senior frontend developer',
       },
     ],
   },
@@ -83,15 +84,21 @@ export const companyGroups: CompanyGroup[] = [
       {
         name: 'Invoke',
         logo: logo('invoke', 859.5, 148.7),
-        note: 'agency · Vue, freelance',
+        title: 'contract developer',
       },
       {
         name: 'Carter Hales Design Lab',
         logo: logo('chdl', 329.5, 63.2),
-        note: 'agency · led team, IA, sales',
+        title: 'senior web developer',
       },
-      { name: 'Domain7', note: 'agency · responsive, components' },
-      { name: 'LiFT Studios', note: 'interaction design · Drupal, jQuery' },
+      {
+        name: 'Domain7',
+        title: 'web developer',
+      },
+      {
+        name: 'LiFT Studios',
+        title: 'web developer',
+      },
     ],
   },
 ];

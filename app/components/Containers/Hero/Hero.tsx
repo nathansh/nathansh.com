@@ -8,7 +8,7 @@ import profileObject from './profileObject';
 
 const meta = [
   ['name', 'Nathan Shubert-Harbison'],
-  ['location', 'Berlin, originally from Canada'],
+  ['location', 'Berlin, from Canada'],
   ['role', 'Senior Frontend Engineer'],
 ];
 
@@ -24,9 +24,10 @@ const Hero = () => {
           product engineer.
         </h1>
         <p className={styles.lede}>
-          Frontend engineer in Berlin. I build product UI and design systems in{' '}
-          <b>TypeScript, React and Vue</b>, and I work with coding agents: I do
-          the thinking, they do the typing, and I own the result.
+          Frontend engineer in Berlin. I build product frontends and design
+          systems in <b>TypeScript, React, and Vue</b>, connecting deep
+          engineering experience with the multiplier of modern agentic
+          engineering.
         </p>
         <ContactMethods variant="buttons" />
         <dl className={styles.meta}>
