@@ -74,11 +74,23 @@ export const metadata: Metadata = {
     locale: 'en_GB',
     title: 'Nathan Shubert-Harbison | Senior agentic product engineer',
     description,
+    // Static JPEG, no query string. LinkedIn drops the generated
+    // /opengraph-image?hash PNG (alpha channel, hashed URL).
+    images: [
+      {
+        url: '/og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Nathan Shubert-Harbison, senior agentic product engineer',
+        type: 'image/jpeg',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Nathan Shubert-Harbison | Senior agentic product engineer',
     description,
+    images: ['/og.jpg'],
   },
 };
 
