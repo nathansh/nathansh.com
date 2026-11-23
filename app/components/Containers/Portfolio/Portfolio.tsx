@@ -105,7 +105,7 @@ const projects: Project[] = [
 
 const Portfolio = () => {
   return (
-    <Section id="projects" title="Projects" meta="Built solo">
+    <Section id="projects" title="Projects" meta="solo builds">
       {projects.map(({ name, href, linkLabel, platform, tech, body }) => (
         <div key={name} className={styles.work}>
           <div className={styles.id}>
