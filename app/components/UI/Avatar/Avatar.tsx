@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef } from 'react';
 import Image from 'next/image';
 
+import usePointerDrift from '@/hooks/usePointerDrift';
+
 import styles from './Avatar.module.scss';
 
 // Halftone grid: one dot per cell on a 45 degree lattice, in CSS pixels
@@ -92,8 +94,7 @@ const drawHalftone = (
 
 // An updated take on the old avatar: a duotone halftone of the photo on a gradient, with a
 // second outline square behind it, and the layers drift against each other as the mouse
-// moves. The position goes to CSS variables once per frame instead of through React
-// state. Mouse only, and still for reduced motion.
+// moves (see usePointerDrift). Mouse only, and still for reduced motion.
 const Avatar = () => {
   const ref = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -137,39 +138,7 @@ const Avatar = () => {
     };
   }, [paintDots]);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const canHover = matchMedia('(hover: hover) and (pointer: fine)');
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    if (!canHover.matches || reduceMotion.matches) return;
-
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-
-    const paint = () => {
-      frame = 0;
-      el.style.setProperty('--ax', x.toFixed(3));
-      el.style.setProperty('--ay', y.toFixed(3));
-    };
-
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return;
-      // -1 to 1 from the middle of the window
-      x = (event.clientX / window.innerWidth - 0.5) * 2;
-      y = (event.clientY / window.innerHeight - 0.5) * 2;
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-
-    window.addEventListener('pointermove', onMove, { passive: true });
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('pointermove', onMove);
-    };
-  }, []);
+  usePointerDrift(ref);
 
   return (
     <div ref={ref} className={styles.avatar}>

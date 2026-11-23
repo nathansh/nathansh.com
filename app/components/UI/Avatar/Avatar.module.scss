@@ -14,7 +14,7 @@
   margin-bottom: 28px;
 
   // The -1px top margin puts the top border on a grid line; the net height is two tiles,
-  // so the eyebrow follows on the next tile line
+  // so the headline follows on a tile line
   @include variables.desktop {
     width: 113px;
     height: 113px;

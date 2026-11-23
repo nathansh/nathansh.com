@@ -1,0 +1,55 @@
+// The page gradient widened at both ends: warm orange before the pink and the avatar's
+// indigo after the violet. It runs at 1.6 times the word's width, so the word always
+// shows a clear sweep of colour, and the mouse slides it: warmer to the left, cooler to
+// the right.
+.word {
+  --ax: 0;
+  --ay: 0;
+  --word-grad: linear-gradient(
+    100deg,
+    #ff7a2f 0%,
+    #ff2d95 26%,
+    #de3fc9 50%,
+    #b23cf0 72%,
+    #4f5bff 100%
+  );
+  position: relative;
+  display: inline-block;
+  // keeps the glow's negative z-index behind the word, not behind the page
+  isolation: isolate;
+}
+
+.text {
+  background: var(--word-grad);
+  background-size: 160% 100%;
+  background-position: calc(50% + var(--ax) * 50%) 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 0.2s ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// A warm yellow halo behind the word, set off against its pinks and violets, that leans
+// a few pixels towards the mouse
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #ffc94a;
+  -webkit-text-fill-color: #ffc94a;
+  filter: blur(18px);
+  opacity: 0.65;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(calc(var(--ax) * 8px), calc(var(--ay) * 8px));
+  transition: transform 0.2s ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

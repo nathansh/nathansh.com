@@ -9,7 +9,7 @@ const profileObject = `const nathansh = useTalent({
   focus: [
     "Frontend architecture",
     "Design systems",
-    "SaaS product frontends",
+    "SaaS product engineering",
   ],
   stack: [
     "TypeScript",
@@ -18,9 +18,9 @@ const profileObject = `const nathansh = useTalent({
     "Next.js",
   ],
   agentic: [
-    "Claude Code",
-    "Cursor",
-    "MCP",
+    "Spec-driven engineering",
+    "Custom skills",
+    "MCP servers",
   ],
 });
 

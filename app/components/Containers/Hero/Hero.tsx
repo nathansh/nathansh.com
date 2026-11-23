@@ -2,6 +2,7 @@ import Avatar from '@/components/UI/Avatar';
 import CodePad from '@/components/UI/CodePad';
 import ContactMethods from '@/components/UI/ContactMethods';
 import Contributors from '@/components/UI/Contributors';
+import GradientWord from '@/components/UI/GradientWord';
 
 import styles from './Hero.module.scss';
 import profileObject from './profileObject';
@@ -17,9 +18,8 @@ const Hero = () => {
     <div className={styles.hero} id="top" data-snap>
       <div className={styles.copy} data-snap>
         <Avatar />
-        <p className={styles.eyebrow}>frontend · design systems · agents</p>
         <h1 className={styles.title}>
-          Senior <span className={styles.highlight}>agentic</span>
+          Senior <GradientWord>agentic</GradientWord>
           <br />
           product engineer.
         </h1>

@@ -36,28 +36,22 @@
   }
 }
 
-.eyebrow {
-  @include variables.type(11px);
-  // half a rem of air under the avatar, taken back out of the gap to the headline
-  // (see .title) so the headline stays on its tile line
-  margin-top: 0.5rem;
-  font-family: var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-}
-
-// Two balanced lines at 48px on 56px leading (one tile), so each baseline sits on a
-// drawn grid line. The gradient sits on "agentic", the differentiator; "Senior" and the
-// role stay plain so the headline still reads as a senior product engineer.
+// Two balanced lines at 48px on 56px leading (one tile). The type mixin puts each
+// baseline on a drawn grid line; the translate then lifts the headline by a tile less
+// its 34px cap height, so the top of the capitals meets the line above instead. A
+// visual shift only, so the lede and everything after keep their place on the grid.
+// The gradient sits on "agentic", the differentiator (UI/GradientWord); "Senior" and the
+// role stay plain so the headline still reads as a senior product engineer. A tile of
+// air below the avatar on desktop, where it has no bottom margin.
 .title {
   @include variables.type(48px, 56px, 56px);
-  margin: calc(28px - 0.5rem) 0 0;
+  margin: 0;
   letter-spacing: -0.03em;
-}
+  translate: 0 -22px;
 
-.highlight {
-  @include variables.gradient-text;
+  @include variables.desktop {
+    margin-top: 56px;
+  }
 }
 
 .lede {
