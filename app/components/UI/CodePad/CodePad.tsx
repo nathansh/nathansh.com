@@ -1,4 +1,5 @@
 import { LuGitBranch } from 'react-icons/lu';
+import { TbFileTypeTs } from 'react-icons/tb';
 import CodeLines from './CodeLines';
 import styles from './CodePad.module.scss';
 
@@ -58,12 +59,10 @@ const CodePad = ({
           footer instead of riding over it */}
       <div className={styles.body}>
         <div className={styles.bar}>
-          <div className={styles.dots} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <span className={styles.file}>{filename}</span>
+          <span className={styles.file}>
+            <TbFileTypeTs aria-hidden="true" />
+            {filename}
+          </span>
           <span className={styles.branch}>
             <LuGitBranch aria-hidden="true" />
             {branch}

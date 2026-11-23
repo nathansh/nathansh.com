@@ -45,20 +45,21 @@
   }
 }
 
+// The file name after its file-type mark, as in an editor tab
 .file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-right: auto;
   color: var(--fg-mid);
-}
 
-.dots {
-  display: flex;
-  gap: 5px;
-
-  i {
-    display: block;
-    width: 6px;
-    height: 6px;
-    border: 1px solid var(--rule-lit);
+  // a line icon like the branch mark, a little larger so the "TS" on it reads
+  svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    stroke-width: 1.5;
+    color: var(--fg-dim);
   }
 }
 
