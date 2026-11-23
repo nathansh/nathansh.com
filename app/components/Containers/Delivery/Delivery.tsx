@@ -1,3 +1,8 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { LuCheck, LuListChecks } from 'react-icons/lu';
+
 import Section from '@/components/Layout/Section';
 
 import styles from './Delivery.module.scss';
@@ -73,20 +78,87 @@ const steps = [
   },
 ];
 
+type State = 'pending' | 'active' | 'done';
+
+// Where a step counts as being read: this far down the viewport
+const READ_LINE = 0.55;
+
+// Laid out like an agent's task list: a panel with a progress count, and a status box on
+// each phase. As the page scrolls, the step crossing the reading line is in progress and
+// the ones above it are done, so the plan ticks through in order. Before the script runs
+// every step is pending, which reads fine on its own.
 const Delivery = () => {
+  const listRef = useRef<HTMLUListElement>(null);
+  // index of the step in progress; steps.length once all are done
+  const [current, setCurrent] = useState(-1);
+  const done = Math.max(0, Math.min(current, steps.length));
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const rows = Array.from(list.children) as HTMLElement[];
+
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const line = window.innerHeight * READ_LINE;
+      let next = -1;
+      rows.forEach((row, i) => {
+        const { top, bottom } = row.getBoundingClientRect();
+        if (top <= line) next = bottom <= line ? i + 1 : i;
+      });
+      setCurrent(next);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
+  const stateOf = (i: number): State =>
+    i < current ? 'done' : i === current ? 'active' : 'pending';
+
   return (
     <Section id="process" title="How I work" meta="spec to product">
-      <ul className={styles.steps}>
-        {steps.map(({ n, label, body }) => (
-          <li key={n} className={styles.step}>
-            <p className={styles.label}>
-              <i>{n}</i>
-              {label}
-            </p>
-            <p className={styles.body}>{body}</p>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.panel}>
+        <div className={styles.bar}>
+          <span className={styles.name}>
+            <LuListChecks aria-hidden="true" />
+            Plan
+          </span>
+          <span className={styles.count}>
+            {done}/{steps.length} done
+          </span>
+          <span
+            className={styles.meter}
+            style={{ '--done': done / steps.length } as React.CSSProperties}
+            aria-hidden="true"
+          />
+        </div>
+
+        <ul ref={listRef} className={styles.steps}>
+          {steps.map(({ n, label, body }, i) => (
+            <li key={n} className={styles.step} data-state={stateOf(i)}>
+              <p className={styles.label}>
+                <span className={styles.box} aria-hidden="true">
+                  <LuCheck />
+                </span>
+                {label}
+              </p>
+              <p className={styles.body}>{body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 };

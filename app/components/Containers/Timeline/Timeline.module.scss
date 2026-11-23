@@ -4,6 +4,32 @@
   @include variables.table;
 }
 
+// Holds the list and the rail's fill (TimelineRail), which is placed over the entries'
+// grey rails: their 19px / 167px, plus the list's 1px side rule
+.rail {
+  position: relative;
+}
+
+// The gradient that runs down the rail as the page scrolls. It is sized to the whole rail
+// and clipped from the bottom, so the colours stay fixed to the timeline instead of
+// squeezing as it grows. It sits under the dots (their strip is z-index 1).
+.fill {
+  position: absolute;
+  left: 20px;
+  width: 1px;
+  pointer-events: none;
+  // violet in the early years, warming to the "now" dot's hot pink where the rail ends;
+  // the lit dots mix the same two colours by their place on it
+  background: linear-gradient(to bottom, var(--violet), #ff2d95);
+  box-shadow: 0 0 6px rgba(255, 45, 149, 0.45);
+  // the negative sides keep the glow
+  clip-path: inset(0 -8px calc((1 - var(--fill, 0)) * 100%) -8px);
+
+  @include variables.row-up {
+    left: 168px;
+  }
+}
+
 // Each entry is a whole number of 28px lines. Inside it:
 //   top     a 56px first row holding the date and the title, both bottom-aligned so
 //           their baselines sit together on the drawn grid line at y = 55 (the same
@@ -122,9 +148,28 @@
   border: 1px solid var(--fg-dim);
   border-radius: 50%;
   background: var(--ink-900);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 
   @include variables.row-up {
     left: 163px;
+  }
+
+  // once the fill has reached it, in the rail's colour at that point (see .fill)
+  [data-lit] & {
+    border-color: transparent;
+    background: color-mix(
+      in srgb,
+      #ff2d95 calc(var(--at, 0) * 100%),
+      var(--violet)
+    );
+    box-shadow: 0 0 8px rgba(255, 45, 149, 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 

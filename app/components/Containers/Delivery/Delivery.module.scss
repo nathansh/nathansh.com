@@ -1,32 +1,195 @@
 @use '@/style/variables';
 
-.steps {
+// A task list panel: the side rules like the other sections' tables, the same glass as
+// the hero's code panel, and a title bar with the plan's progress
+.panel {
   @include variables.table;
+  background: color-mix(in srgb, var(--ink-800) 55%, transparent);
 }
 
-.step {
-  @include variables.row;
-  @include variables.row-accent;
-}
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--tile);
+  padding: 0 20px;
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-dim);
 
-.label {
-  @include variables.label;
-  @include variables.type(11px);
-  @include variables.gradient-text;
-
-  // the numeral stays a flat near-white even though the label text is gradient
-  i {
-    margin-right: 0.5rem;
-    font-style: normal;
-    color: var(--fg);
-    -webkit-text-fill-color: var(--fg);
+  // Pinned under the section's own title bar while the steps scroll past, so the count
+  // and progress line stay in view. Glass like the other pinned bars.
+  @include variables.row-up {
+    position: sticky;
+    top: calc(var(--tile) * 2 + env(safe-area-inset-top, 0px));
+    z-index: 4;
+    background: color-mix(in srgb, var(--ink-800) 72%, transparent);
+    backdrop-filter: blur(10px);
   }
 }
 
-.body {
-  @include variables.type(16px);
-  min-width: 0;
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--fg-mid);
+
+  svg {
+    width: 13px;
+    height: 13px;
+    stroke-width: 1.75;
+  }
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+// The progress bar, drawn over the bar's bottom rule
+.meter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #ff2d95, var(--violet));
+  transform: scaleX(var(--done, 0));
+  transform-origin: left;
+  transition: transform 0.4s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Rows keep their natural height in whole 28px lines, so short phases stay short; the
+// list as a whole is rounded up to whole tiles, and the last row takes up the difference
+.steps {
+  @include variables.snap(min-height, max-content);
+  display: flex;
+  flex-direction: column;
+}
+
+// One row per phase: the status line on top and the paragraph under it, indented to the
+// phase name. No label column, so the text runs the panel's width and rows stay short.
+// No top padding: the 28px status line is the space above.
+.step {
+  @include variables.hoverable;
+  @include variables.row-accent;
+  padding: 0 20px 28px;
+
+  box-shadow: inset 0 -1px 0 var(--rule-lit);
+
+  // The tint and glowing edge stay hover only. The step in progress shows it in its box
+  // and name alone, so the two never look alike.
+  &:last-child {
+    flex: 1;
+  }
+}
+
+// Status box then the phase name. Pending phases are dim; the name takes the gradient
+// once the plan reaches it.
+.label {
+  @include variables.label;
+  @include variables.type(11px);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--fg-dim);
+  transition: color 0.2s ease;
+
+  [data-state='active'] &,
+  [data-state='done'] & {
+    @include variables.gradient-text;
+    // the gradient stops at the text: the box has its own colours
+    width: fit-content;
+  }
+}
+
+// An empty box while pending, a pulsing square while in progress, and a gradient fill with
+// a check once done
+.box {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--fg-dim);
+  color: var(--ink-900);
+  -webkit-text-fill-color: var(--ink-900);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+
+  // the in-progress square
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--signal);
+    opacity: 0;
+  }
+
+  svg {
+    width: 10px;
+    height: 10px;
+    stroke-width: 3.5;
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  [data-state='active'] & {
+    border-color: var(--signal);
+
+    &::before {
+      opacity: 1;
+      animation: working 1.4s ease-in-out infinite;
+    }
+  }
+
+  [data-state='done'] & {
+    border-color: transparent;
+    background: linear-gradient(135deg, #ff2d95, var(--violet));
+
+    svg {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    svg {
+      transition: none;
+    }
+
+    [data-state='active'] &::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes working {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+// From the row breakpoint up, indented past the box (13px) and its gap (0.75rem) to line
+// up with the phase name; full width on phones, where every pixel of measure counts
+.body {
+  @include variables.type(15px);
+  color: var(--fg-mid);
+
+  @include variables.row-up {
+    padding-left: calc(13px + 0.75rem);
+  }
 
   b {
     font-weight: 500;

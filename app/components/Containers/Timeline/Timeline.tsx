@@ -3,6 +3,7 @@ import Chip from '@/components/UI/Chip';
 import Sonar from '@/components/UI/Sonar';
 
 import styles from './Timeline.module.scss';
+import TimelineRail from './TimelineRail';
 import { timeline } from './timelineData';
 
 // The era labels are uppercase, which turns the plural of a decade into "2020S". The
@@ -21,7 +22,8 @@ const decade = (era: string) => {
 const Timeline = () => {
   return (
     <Section id="history" title="Timeline" meta="html to agents">
-      <ul className={styles.timeline}>
+      <TimelineRail>
+        <ul className={styles.timeline}>
         {timeline.map(({ era, title, body, tech }, index) => (
           <li key={era} className={styles.entry}>
             <div className={styles.pin}>
@@ -50,7 +52,8 @@ const Timeline = () => {
             </ul>
           </li>
         ))}
-      </ul>
+        </ul>
+      </TimelineRail>
     </Section>
   );
 };
