@@ -34,7 +34,8 @@ const Experience = () => {
             , Berlin.
           </b>{' '}
           Vue and TypeScript across its LMS: product development, design system
-          ownership, AI Course Generation, and the team's Claude Code skills.
+          ownership, AI Course Generation, and the team&apos;s Claude Code
+          skills.
         </p>
       </div>
 
