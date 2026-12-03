@@ -10,7 +10,7 @@ import profileObject from './profileObject';
 const meta = [
   ['name', 'Nathan Shubert-Harbison'],
   ['location', 'Berlin, from Canada'],
-  ['role', 'Senior Frontend Engineer'],
+  ['role', 'Senior Agentic Product Engineer'],
 ];
 
 const Hero = () => {
@@ -24,8 +24,8 @@ const Hero = () => {
           product engineer.
         </h1>
         <p className={styles.lede}>
-          Frontend engineer in Berlin. I build product frontends and design
-          systems in <b>TypeScript, React, and Vue</b>, connecting deep
+          Senior product engineer in Berlin. I build product frontends and
+          design systems in <b>TypeScript, React, and Vue</b>, connecting deep
           engineering experience with the multiplier of modern agentic
           engineering.
         </p>

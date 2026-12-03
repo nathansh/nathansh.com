@@ -23,7 +23,7 @@ const Experience = () => {
         <p className={styles.nowLabel}>Now</p>
         <p className={styles.nowBody}>
           <b>
-            Frontend Engineer at{' '}
+            Senior Frontend Engineer at{' '}
             <a
               href="https://www.reteach.com"
               target="_blank"
@@ -34,7 +34,7 @@ const Experience = () => {
             , Berlin.
           </b>{' '}
           Vue and TypeScript across its LMS: product development, design system
-          ownership, and user-facing AI features.
+          ownership, AI Course Generation, and the team's Claude Code skills.
         </p>
       </div>
 

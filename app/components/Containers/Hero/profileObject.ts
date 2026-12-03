@@ -5,7 +5,7 @@ const profileObject = `const nathansh = useTalent({
   name: "Nathan Shubert-Harbison",
   location: "Berlin, Germany",
   origin: "Canada",
-  role: "Senior frontend engineer",
+  role: "Senior Agentic Product Engineer",
   focus: [
     "Frontend architecture",
     "Design systems",

@@ -43,13 +43,13 @@ export const companyGroups: CompanyGroup[] = [
       {
         name: 'reteach',
         logo: logo('reteach', 338.5, 90),
-        title: 'frontend engineer',
+        title: 'senior frontend engineer',
         current: true,
       },
       {
         name: 'Lightspeed Commerce',
         logo: logo('lightspeed', 130, 29.89),
-        title: 'senior frontend engineer',
+        title: 'senior software developer',
       },
       {
         name: 'Aplos',
@@ -59,17 +59,17 @@ export const companyGroups: CompanyGroup[] = [
       {
         name: 'Highspot',
         logo: logo('highspot', 208.6, 45.4),
-        title: 'senior frontend engineer',
+        title: 'senior frontend developer',
       },
       {
         name: '1Password',
         logo: logo('1password', 906.19, 173.59),
-        title: 'senior frontend engineer',
+        title: 'senior frontend developer',
       },
       {
         name: 'Thinkific',
         logo: logo('thinkific', 461.01, 52.21),
-        title: 'staff frontend engineer',
+        title: 'staff engineer, design systems',
       },
       {
         name: 'MEC',

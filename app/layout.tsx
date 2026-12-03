@@ -16,13 +16,13 @@ const plexSans = IBM_Plex_Sans({
 });
 
 const description =
-  'Senior frontend engineer in Berlin: product frontends and design systems in TypeScript, React, and Vue, connecting deep engineering experience with the multiplier of modern agentic engineering.';
+  'Senior agentic product engineer in Berlin: product frontends and design systems in TypeScript, React, and Vue, connecting deep engineering experience with the multiplier of modern agentic engineering.';
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Nathan Shubert-Harbison',
-  jobTitle: 'Senior Frontend Engineer',
+  jobTitle: 'Senior Agentic Product Engineer',
   url: 'https://nathansh.com',
   description,
   address: {
@@ -57,6 +57,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Nathan Shubert-Harbison', url: 'https://nathansh.com' }],
   creator: 'Nathan Shubert-Harbison',
   keywords: [
+    'senior agentic product engineer',
     'senior frontend engineer',
     'agentic engineering',
     'design systems',
