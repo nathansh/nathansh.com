@@ -66,9 +66,9 @@ const projects: Project[] = [
     ),
     body: [
       <>
-        An iOS reference app for flags:{' '}
+        An iPhone and iPad reference app for flags:{' '}
         <b>a world map and a searchable database</b>, with the history and
-        symbolism behind each flag.
+        symbolism behind each flag, including more than 500 regional flags.
       </>,
       <>
         Ships with home screen widgets and a quiz mode. Owned everything around
