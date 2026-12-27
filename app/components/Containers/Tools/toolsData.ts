@@ -279,11 +279,6 @@ export const toolGroups: ToolGroup[] = [
     muted: true,
     tools: [
       // CMS and server side
-      // frontend libraries and frameworks
-      // build tools
-      // CSS
-      // testing
-      // tools and early web
       { name: 'WordPress', icon: SiWordpress },
       { name: 'WP REST API', icon: SiWordpress },
       { name: 'WP-CLI', icon: LuTerminal },
@@ -293,6 +288,7 @@ export const toolGroups: ToolGroup[] = [
       { name: 'MySQL', icon: SiMysql },
       { name: 'phpMyAdmin', icon: SiPhpmyadmin },
       { name: 'Perl', icon: SiPerl },
+      // CSS
       { name: 'Bootstrap', icon: SiBootstrap },
       { name: 'Less', icon: SiLess },
       { name: 'Stylus', icon: SiStylus },
@@ -300,6 +296,7 @@ export const toolGroups: ToolGroup[] = [
       { name: 'Susy', icon: LuRuler },
       { name: 'BEM', icon: LuBlocks },
       { name: 'normalize.css', icon: SiNormalizedotcss },
+      // Frontend libraries and frameworks
       { name: 'jQuery', icon: SiJquery },
       { name: 'jQuery UI', icon: LuBoxes },
       { name: 'AngularJS', icon: SiAngular },
@@ -313,15 +310,18 @@ export const toolGroups: ToolGroup[] = [
       { name: 'Lodash', icon: SiLodash },
       { name: 'Moment.js', icon: LuCalendar },
       { name: 'Harvey.js', icon: LuMonitorSmartphone },
+      // Testing
       { name: 'Jasmine', icon: SiJasmine },
       { name: 'Karma', icon: LuTestTube },
       { name: 'Enzyme', icon: LuFlaskConical },
+      // Build tools
       { name: 'Grunt', icon: SiGrunt },
       { name: 'Gulp', icon: SiGulp },
       { name: 'Bower', icon: SiBower },
       { name: 'Yarn', icon: SiYarn },
       { name: 'Webpack', icon: SiWebpack },
       { name: 'Babel', icon: SiBabel },
+      // Version control, servers, and early web
       { name: 'SVN', icon: SiSubversion },
       { name: 'Apache', icon: SiApache },
       { name: 'cPanel', icon: SiCpanel },

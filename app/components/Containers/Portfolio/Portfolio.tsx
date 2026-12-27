@@ -1,7 +1,7 @@
 import { LuGlobe } from 'react-icons/lu';
 import { SiApple } from 'react-icons/si';
 
-import { pickTools, type Tool } from '@/components/Containers/Tools/toolsData';
+import { type Tool, pickTools } from '@/components/Containers/Tools/toolsData';
 import Section from '@/components/Layout/Section';
 import Chip from '@/components/UI/Chip';
 

@@ -23,12 +23,12 @@
 // on a tile line, so its two baselines land on drawn grid lines and the lede and meta
 // baselines on the half-tile grid between.
 .copy {
-  @include variables.snap(min-height, max-content);
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding: 56px 16px 28px;
   border-bottom: 1px solid var(--rule-lit);
+  @include variables.snap(min-height, max-content);
 
   @include variables.desktop {
     padding: 168px 28px 56px 55px;

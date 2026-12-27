@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef } from 'react';
 
 import { sections } from '@/sections';
 
@@ -17,21 +17,26 @@ const slugOf = (pathname: string) => pathname.split('/')[1] || 'top';
 // state, so it follows the scroll without re-rendering, and the nav scrolls its own row (on
 // phones it overflows sideways) to keep the active link in sight.
 const markCurrent = (id: string) => {
-  document.querySelectorAll<HTMLAnchorElement>('[data-nav-slug]').forEach((link) => {
-    const active = link.dataset.navSlug === id;
-    if (active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-nav-slug]')
+    .forEach((link) => {
+      const active = link.dataset.navSlug === id;
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
 
-    const nav = link.parentElement;
-    if (active && nav && nav.scrollWidth > nav.clientWidth) {
-      const navBox = nav.getBoundingClientRect();
-      const linkBox = link.getBoundingClientRect();
-      // Only scroll when the link is clipped, leaving it where it is otherwise
-      if (linkBox.left < navBox.left || linkBox.right > navBox.right) {
-        nav.scrollTo({ left: nav.scrollLeft + (linkBox.left - navBox.left) - 16, behavior: 'instant' });
+      const nav = link.parentElement;
+      if (active && nav && nav.scrollWidth > nav.clientWidth) {
+        const navBox = nav.getBoundingClientRect();
+        const linkBox = link.getBoundingClientRect();
+        // Only scroll when the link is clipped, leaving it where it is otherwise
+        if (linkBox.left < navBox.left || linkBox.right > navBox.right) {
+          nav.scrollTo({
+            left: nav.scrollLeft + (linkBox.left - navBox.left) - 16,
+            behavior: 'instant',
+          });
+        }
       }
-    }
-  });
+    });
 };
 
 // The whole page is rendered on every section route. The path decides where to scroll on
@@ -50,7 +55,9 @@ const SectionScroller = () => {
   const forget = useRef(0);
 
   const scrollTo = (id: string) => {
-    const instant = first.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const instant =
+      first.current ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     first.current = false;
 
     const target = document.getElementById(id);
@@ -100,7 +107,9 @@ const SectionScroller = () => {
       frame = 0;
       if (locked.current) return;
 
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
       let current = ids[0];
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -114,7 +123,11 @@ const SectionScroller = () => {
       written.current.add(current);
       window.clearTimeout(forget.current);
       forget.current = window.setTimeout(() => written.current.clear(), 500);
-      window.history.replaceState(window.history.state, '', current === 'top' ? '/' : `/${current}`);
+      window.history.replaceState(
+        window.history.state,
+        '',
+        current === 'top' ? '/' : `/${current}`,
+      );
     };
 
     const onScroll = () => {

@@ -10,7 +10,6 @@ export const brandColors: Record<string, string> = {
   Chai: '#D2423C',
   Underscore: '#3A9AD9',
   Handlebars: '#F0772B',
-  'Google Tag Manager': '#4E8DF0',
   'Font Awesome': '#528DD7',
   Autoprefixer: '#DD3735',
   Trello: '#2E9BDF',

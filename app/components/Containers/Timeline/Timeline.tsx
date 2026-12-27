@@ -24,34 +24,34 @@ const Timeline = () => {
     <Section id="history" title="Timeline" meta="html to agents">
       <TimelineRail>
         <ul className={styles.timeline}>
-        {timeline.map(({ era, title, body, tech }, index) => (
-          <li key={era} className={styles.entry}>
-            <div className={styles.pin}>
-              <div className={styles.pinInner}>
-                <p className={styles.era}>{decade(era)}</p>
-                {index === timeline.length - 1 ? (
-                  <Sonar variant="timeline" className={styles.nowDot} />
-                ) : (
-                  <span className={styles.dot} aria-hidden="true" />
-                )}
+          {timeline.map(({ era, title, body, tech }, index) => (
+            <li key={era} className={styles.entry}>
+              <div className={styles.pin}>
+                <div className={styles.pinInner}>
+                  <p className={styles.era}>{decade(era)}</p>
+                  {index === timeline.length - 1 ? (
+                    <Sonar variant="timeline" className={styles.nowDot} />
+                  ) : (
+                    <span className={styles.dot} aria-hidden="true" />
+                  )}
+                </div>
               </div>
-            </div>
-            <div className={styles.top}>
-              <h3 className={styles.title}>{title}</h3>
-              <p className={styles.body}>{body}</p>
-            </div>
-            <ul className={styles.tech}>
-              {tech.map(({ name, icon }) => (
-                <Chip
-                  key={name}
-                  name={name}
-                  icon={icon}
-                  lead={index === timeline.length - 1}
-                />
-              ))}
-            </ul>
-          </li>
-        ))}
+              <div className={styles.top}>
+                <h3 className={styles.title}>{title}</h3>
+                <p className={styles.body}>{body}</p>
+              </div>
+              <ul className={styles.tech}>
+                {tech.map(({ name, icon }) => (
+                  <Chip
+                    key={name}
+                    name={name}
+                    icon={icon}
+                    lead={index === timeline.length - 1}
+                  />
+                ))}
+              </ul>
+            </li>
+          ))}
         </ul>
       </TimelineRail>
     </Section>

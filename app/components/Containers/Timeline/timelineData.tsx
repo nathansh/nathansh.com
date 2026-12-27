@@ -1,5 +1,29 @@
 import type { IconType } from 'react-icons';
 import {
+  LuAtom,
+  LuBraces,
+  LuBug,
+  LuCodeXml,
+  LuColumns3,
+  LuCompass,
+  LuEraser,
+  LuFileCode,
+  LuFileImage,
+  LuFlaskConical,
+  LuImage,
+  LuMonitor,
+  LuMonitorSmartphone,
+  LuMousePointerClick,
+  LuPackage,
+  LuPanelTop,
+  LuRefreshCw,
+  LuServer,
+  LuSlidersHorizontal,
+  LuTerminal,
+  LuTestTube,
+  LuType,
+} from 'react-icons/lu';
+import {
   SiAdobedreamweaver,
   SiAdobeillustrator,
   SiAdobephotoshop,
@@ -44,39 +68,14 @@ import {
   SiWebpack,
   SiWordpress,
 } from 'react-icons/si';
-import {
-  LuAtom,
-  LuBraces,
-  LuBug,
-  LuCodeXml,
-  LuColumns3,
-  LuCompass,
-  LuEraser,
-  LuFileCode,
-  LuFileImage,
-  LuFlaskConical,
-  LuImage,
-  LuMonitor,
-  LuMonitorSmartphone,
-  LuMousePointerClick,
-  LuPackage,
-  LuPanelTop,
-  LuRefreshCw,
-  LuServer,
-  LuSlidersHorizontal,
-  LuTerminal,
-  LuTestTube,
-  LuType,
-} from 'react-icons/lu';
 
+import { pickTools as stack } from '@/components/Containers/Tools/toolsData';
 import {
   FlashIcon,
   SiClaudecode,
   SiCursor,
   SiModelcontextprotocol,
 } from '@/components/UI/BrandIcons';
-
-import { pickTools as stack } from '@/components/Containers/Tools/toolsData';
 
 export type TimelineEntry = {
   era: string;
@@ -85,8 +84,8 @@ export type TimelineEntry = {
   tech: { name: string; icon: IconType }[];
 };
 
-// Eras marked approximate ("Late 1990s", "Mid 2010s") come from Nathan, not from
-// a dated record. Years on roles match the resume and LinkedIn.
+// Eras marked approximate ("Late 1990s", "Mid 2010s") are from memory, not from a
+// dated record. Years on roles match the resume and LinkedIn.
 export const timeline: TimelineEntry[] = [
   {
     era: 'Late 1990s',

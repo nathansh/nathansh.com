@@ -1,7 +1,6 @@
 @use '@/style/variables';
 
 .now {
-  @include variables.snap;
   display: grid;
   align-content: start;
   gap: 0 20px;
@@ -10,6 +9,7 @@
   border-inline: 1px solid var(--rule-lit);
   box-shadow: inset 0 -1px 0 var(--rule-lit);
   background: var(--raised);
+  @include variables.snap;
 
   @include variables.row-up {
     grid-template-columns: var(--label-col) 1fr;
@@ -80,10 +80,6 @@
 }
 
 .cell {
-  @include variables.hoverable;
-  // the lit edge lies on this cell's own left and bottom rules and on the neighbours' (above
-  // and right), so a cell lights as a whole box
-  @include variables.edge-glow(150px, -1px -1px 0 0);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -93,6 +89,10 @@
   padding: 0 14px;
   border-bottom: 1px solid var(--rule-lit);
   border-left: 1px solid var(--rule-lit);
+  @include variables.hoverable;
+  // the lit edge lies on this cell's own left and bottom rules and on the neighbours' (above
+  // and right), so a cell lights as a whole box
+  @include variables.edge-glow(150px, -1px -1px 0 0);
 
   // The name and the logo share the first line; the title takes the full width below it
   .head {
