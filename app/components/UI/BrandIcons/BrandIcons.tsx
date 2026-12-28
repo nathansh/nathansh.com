@@ -1,5 +1,5 @@
-import { GenIcon } from 'react-icons/lib';
 import type { IconType } from 'react-icons';
+import { GenIcon } from 'react-icons/lib';
 
 // Marks from Simple Icons (CC0) that the installed react-icons (5.5) does not have yet:
 // they arrived in 5.7. Same shape as the library's own icons, so they drop into Chip

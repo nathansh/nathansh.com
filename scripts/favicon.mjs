@@ -38,7 +38,9 @@ const gradientAt = (x, y) => {
 // A dot's colour: the ink multiplied into the gradient under it, at the avatar's opacity
 const dotColour = (x, y) => {
   const g = gradientAt(x, y);
-  const rgb = g.map((v, j) => Math.round(v * (1 - INK_ALPHA) + ((v * INK[j]) / 255) * INK_ALPHA));
+  const rgb = g.map((v, j) =>
+    Math.round(v * (1 - INK_ALPHA) + ((v * INK[j]) / 255) * INK_ALPHA),
+  );
   return `rgb(${rgb.join(',')})`;
 };
 

@@ -67,20 +67,20 @@
 // Rows keep their natural height in whole 28px lines, so short phases stay short; the
 // list as a whole is rounded up to whole tiles, and the last row takes up the difference
 .steps {
-  @include variables.snap(min-height, max-content);
   display: flex;
   flex-direction: column;
+  @include variables.snap(min-height, max-content);
 }
 
 // One row per phase: the status line on top and the paragraph under it, indented to the
 // phase name. No label column, so the text runs the panel's width and rows stay short.
 // No top padding: the 28px status line is the space above.
 .step {
-  @include variables.hoverable;
-  @include variables.row-accent;
   padding: 0 20px 28px;
 
   box-shadow: inset 0 -1px 0 var(--rule-lit);
+  @include variables.hoverable;
+  @include variables.row-accent;
 
   // The tint and glowing edge stay hover only. The step in progress shows it in its box
   // and name alone, so the two never look alike.

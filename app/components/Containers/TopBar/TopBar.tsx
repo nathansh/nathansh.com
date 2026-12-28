@@ -1,7 +1,7 @@
-import { sections } from '@/sections';
-import SectionLink from '@/components/UI/SectionLink';
 import BerlinClock from '@/components/UI/BerlinClock';
+import SectionLink from '@/components/UI/SectionLink';
 import Sonar from '@/components/UI/Sonar';
+import { sections } from '@/sections';
 
 import styles from './TopBar.module.scss';
 

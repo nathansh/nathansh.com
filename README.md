@@ -26,8 +26,12 @@ npm install
 npm run dev     # http://localhost:3000
 npm run build   # production build
 npm run lint
+npm run typecheck
+npm run format:check
 ```
+
+GitHub Actions runs the same checks on every pull request.
 
 ## Licence
 
-No licence is granted. The code is public to read; the design, copy, and images are not for reuse.
+The code is [MIT licensed](LICENSE). The written copy, photographs, favicon, share image, name, and branding are not: all rights reserved. Company logos belong to their owners.

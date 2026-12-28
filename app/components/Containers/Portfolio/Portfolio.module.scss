@@ -2,9 +2,6 @@
 
 // Value column starts on tile line 7: 56 + 1 border + 20 padding + 295 + 20 gap = 392
 .work {
-  @include variables.hoverable;
-  @include variables.row-accent;
-  @include variables.snap;
   display: grid;
   grid-template-columns: 1fr;
   align-content: start;
@@ -12,6 +9,9 @@
   padding: 28px 20px;
   border-inline: 1px solid var(--rule-lit);
   box-shadow: inset 0 -1px 0 var(--rule-lit);
+  @include variables.hoverable;
+  @include variables.row-accent;
+  @include variables.snap;
 
   @include variables.row-up {
     grid-template-columns: 295px 1fr;

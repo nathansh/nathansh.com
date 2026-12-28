@@ -30,8 +30,12 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
 
 // Section gutters: 16px on phones, 55px from the row breakpoint up so content starts on
 // tile line 1 wherever the grid is in use (the shell is rounded to whole tiles from there)
+// The `& {}` blocks in these three mixins keep Sass from warning when a mixin lands after
+// another mixin's nested rules
 @mixin gutter {
-  padding-inline: 16px;
+  & {
+    padding-inline: 16px;
+  }
 
   @include row-up {
     padding-inline: 55px;
@@ -46,6 +50,8 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
 @function baseline-shift($size, $line-height, $period: 28px) {
   $shift: ($period - 1px) - (math.div($line-height, 2) + $size * 0.375);
 
+  @return math.round($shift);
+
   @while $shift > math.div($period, 2) {
     $shift: $shift - $period;
   }
@@ -53,8 +59,6 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
   @while $shift < -1 * math.div($period, 2) {
     $shift: $shift + $period;
   }
-
-  @return math.round($shift);
 }
 
 @mixin type($size, $line-height: 28px, $period: 28px) {
@@ -142,7 +146,9 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
 // position inside it). $inset moves the ring: -1px lays it over the box's own border.
 // Mouse only.
 @mixin edge-glow($radius: 64px, $inset: -1px) {
-  position: relative;
+  & {
+    position: relative;
+  }
 
   &::after {
     content: '';
@@ -184,7 +190,9 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
 // left edge with a soft pink glow, over the table's left rule. For the full-width rows
 // (process, timeline, work, leadership, stack).
 @mixin row-accent {
-  position: relative;
+  & {
+    position: relative;
+  }
 
   &::after {
     content: '';
@@ -208,7 +216,6 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
 }
 
 @mixin row {
-  @include hoverable;
   display: grid;
   grid-template-columns: 1fr;
   align-content: start;
@@ -217,6 +224,7 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
   // text is centred in it. The rule is drawn inside the box, so it adds no height.
   padding: 28px 20px;
   box-shadow: inset 0 -1px 0 var(--rule-lit);
+  @include hoverable;
   @include snap;
 
   @include row-up {
@@ -261,7 +269,6 @@ $bp-shell: 1233px; // shell reaches full width, columns lock to grid lines
       var(--violet) 100%
     );
     --grad-dim: linear-gradient(100deg, #7d2a55 0%, #6a2a8f 100%);
-
 
     // Syntax colours: keywords take the accent, calls its violet end, keys and
     // punctuation stay quiet. Strings and numbers are the only off-palette hues.

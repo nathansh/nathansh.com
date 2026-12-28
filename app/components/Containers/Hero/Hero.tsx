@@ -15,8 +15,8 @@ const meta = [
 
 const Hero = () => {
   return (
-    <div className={styles.hero} id="top" data-snap>
-      <div className={styles.copy} data-snap>
+    <div className={styles.hero} id="top">
+      <div className={styles.copy}>
         <Avatar />
         <h1 className={styles.title}>
           Senior <GradientWord>agentic</GradientWord>
